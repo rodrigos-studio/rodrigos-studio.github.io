@@ -89,9 +89,11 @@ section{padding:90px 0}@media(max-width:700px){section{padding:64px 0}}
 @keyframes drop{from{transform:translateY(-80px);opacity:0}}
 .cup .base{width:150px;height:110px;margin-top:-20px;clip-path:polygon(0 0,100% 0,82% 100%,18% 100%);background:repeating-linear-gradient(45deg,#E2A85E 0 10px,#D0924A 10px 20px)}
 .cup .base.cupb{background:var(--pk);clip-path:polygon(4% 0,96% 0,86% 100%,14% 100%)}
-.tot{display:flex;justify-content:space-between;align-items:center;margin-top:16px;padding-top:16px;border-top:2px dashed var(--line);font-weight:800;width:100%}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:2px dashed var(--line);font-weight:800;width:100%}
 .tot b{font-family:"Fraunces",serif;font-size:34px;color:var(--pk);white-space:nowrap}
-.cup .real{width:100%;max-width:300px;aspect-ratio:3/4;object-fit:cover;border-radius:22px;background:var(--stage)}
+.pics{display:grid;grid-template-columns:repeat(var(--n,1),1fr);gap:8px;width:100%;max-width:320px}
+.pics img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:18px;background:var(--stage);animation:drop .35s cubic-bezier(.3,1.5,.5,1)}
+.pics[style*="--n:1"] img{border-radius:22px}
 .picked{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;min-height:36px}
 .picked span{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;border:1px solid var(--line);background:var(--bg2);font-weight:700;font-size:14px;animation:drop .35s cubic-bezier(.3,1.5,.5,1)}
 .picked i{width:14px;height:14px;border-radius:50%}
@@ -191,7 +193,7 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
     <div class="ex" id="ex"></div>
    </div>
    <div class="card cup" id="cupc">
-    <img class="real" src="../assets/ice-cream/f1/120.webp" alt="Two scoops in a waffle cup"><div class="picked" id="stack"></div>
+    <div class="pics" id="pics"><img src="../assets/ice-cream/f1/120.webp" alt="Two scoops in a waffle cup"></div><div class="picked" id="stack"></div>
     <div class="tot"><span id="sum">Scoop එකක් තෝරන්න</span><b id="tt">Rs 0</b></div>
     <form id="of" style="width:100%;margin-top:16px" novalidate>
      <div class="f"><input id="nm" autocomplete="name" placeholder="ඔයාගේ නම"></div>
@@ -256,9 +258,10 @@ function drawB(scoop){[...$('base').children].forEach((b,i)=>b.setAttribute('ari
   if(scoop||picks.length!==last){$('stack').innerHTML=picks.map(i=>`<span><i style="background:${FL[i][1]}"></i>${FL[i][0]}</span>`).join('');last=picks.length}
  const cupT=picks.length?(base>-1?BASES[base][1]:0)+picks.length*SCOOP+TOPS[tp][1]:0,t=cupT+qty[0]*EX[0][1]+qty[1]*EX[1][1];
  const parts=[];if(picks.length)parts.push(base>-1?`${BASES[base][0]} · scoops ${picks.length}`:`Scoops ${picks.length}`);qty.forEach((q,i)=>{if(q)parts.push(`${EX[i][0]} ×${q}`)});
- $('sum').textContent=parts.length?parts.join(' · '):'දෙයක් තෝරන්න';
+ $('sum').innerHTML=parts.length?parts.join('<br>'):'දෙයක් තෝරන්න';
  [...$('ex').querySelectorAll('.q b')].forEach((b,i)=>b.textContent=qty[i]);
- const want=(picks.length||base>-1)?'../assets/ice-cream/f1/120.webp':qty[1]&&!qty[0]?IMG[1]:qty[0]?IMG[0]:'../assets/ice-cream/f1/120.webp';const ri=document.querySelector('#cupc .real');if(ri&&!ri.src.endsWith(want.replace('../','')))ri.src=want;$('tt').textContent='Rs '+t.toLocaleString('en-US');return t}
+ const L=[];if(picks.length||base>-1)L.push(['../assets/ice-cream/f1/120.webp','Ice cream cup']);if(qty[0])L.push([IMG[0],'Chocolate sundae']);if(qty[1])L.push([IMG[1],'Pink milk']);if(!L.length)L.push(['../assets/ice-cream/f1/120.webp','Two scoops in a waffle cup']);
+ const key=L.map(x=>x[0]).join('|'),pc=$('pics');if(pc.dataset.k!==key){pc.dataset.k=key;pc.style.setProperty('--n',L.length);pc.innerHTML=L.map(x=>`<img src="${x[0]}" alt="${x[1]}">`).join('')}$('tt').textContent='Rs '+t.toLocaleString('en-US');return t}
 $('ex').innerHTML=EX.map((e,i)=>`<div class="exr"><img src="${IMG[i]}" alt=""><span>${e[0]}<small>Rs ${e[1]}</small></span><div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="less">−</button><b>0</b><button type="button" data-i="${i}" data-d="1" aria-label="more">+</button></div></div>`).join('');
 $('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));drawB()};
 drawB();
