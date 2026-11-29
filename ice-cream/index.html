@@ -154,8 +154,8 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
   <div class="txt">
    <span class="ey">Signature</span>
    <h2>Chocolate <em>sundae</em></h2>
-   <p class="lead">Vanilla scoops දෙකක් උඩට උණු chocolate sauce, roasted peanuts, cherry එකක්.</p>
-   <p class="step" data-s="sun" data-at="0">🍫 Chocolate sauce</p>
+   <p class="lead">Vanilla scoops දෙකක් උඩට උණු chocolate syrup, roasted peanuts, cherry එකක්.</p>
+   <p class="step" data-s="sun" data-at="0">🍫 Chocolate syrup</p>
    <p class="step" data-s="sun" data-at=".9">🍒 Peanuts + cherry</p>
    <div class="price">Sundae · <b>Rs 890</b></div>
   </div>
@@ -247,7 +247,7 @@ const FL=[['Strawberry','#F28AAE','fresh berries'],['Vanilla','#FFE7B0','Madagas
 $('flv').innerHTML=FL.map(([n,c,s])=>`<div class="card fl"><i style="background:${c}"></i><span><b>${n}</b><small>${s}</small></span></div>`).join('');
 /* builder */
 const IMG=['../assets/ice-cream/sundae.webp','../assets/ice-cream/f3/096.webp'];
-const BASES=[['Waffle cone',150],['Cup',100]],TOPS=[['නෑ',0],['Chocolate sauce',120],['Peanuts',90],['Sprinkles',80]],SCOOP=350;
+const BASES=[['Waffle cone',150],['Cup',100]],TOPS=[['නෑ',0],['Chocolate syrup',120],['Peanuts',90],['Sprinkles',80]],SCOOP=350;
 let base=-1,tp=0,picks=[];const EX=[['Chocolate sundae',890,'SUN'],['Pink milk',450,'PNK']],qty=[0,0];
 function chips(id,arr,get,set){const w=$(id);w.innerHTML='';arr.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='ch';b.innerHTML=a[0]+(a[1]?` <small>+Rs ${a[1]}</small>`:'');b.onclick=()=>{set(i);drawB()};w.appendChild(b)})}
 chips('base',BASES,()=>base,i=>base=(base===i?-1:i));chips('tops',TOPS,()=>tp,i=>tp=i);
