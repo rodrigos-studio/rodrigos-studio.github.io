@@ -95,6 +95,11 @@ section{padding:90px 0}@media(max-width:700px){section{padding:64px 0}}
 .picked{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px;min-height:36px}
 .picked span{display:flex;align-items:center;gap:6px;padding:6px 12px;border-radius:30px;border:1px solid var(--line);background:var(--bg2);font-weight:700;font-size:14px;animation:drop .35s cubic-bezier(.3,1.5,.5,1)}
 .picked i{width:14px;height:14px;border-radius:50%}
+.ex{display:flex;flex-direction:column;gap:10px}
+.exr{display:flex;align-items:center;gap:12px;padding:10px 12px;border:2px solid var(--line);border-radius:18px;background:var(--bg2)}
+.exr img{width:52px;height:52px;object-fit:cover;border-radius:12px;background:var(--stage);flex:none}
+.exr span{flex:1;font-weight:800;line-height:1.25}.exr span small{display:block;color:var(--pk);font-weight:800}
+.q{display:flex;align-items:center;gap:8px}.q button{width:36px;height:36px;border-radius:50%;border:2px solid var(--line);font-weight:800;font-size:20px;line-height:1}.q b{min-width:20px;text-align:center}
 .f{margin-bottom:12px}.f input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2)}
 .err{color:var(--pk2);font-weight:800;font-size:14px;min-height:20px}
 .ok{text-align:center}.ok .ref{font-family:"Fraunces",serif;font-size:36px;color:var(--pk)}
@@ -182,6 +187,8 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
     <div class="chips" id="pick"></div>
     <div class="lab">3 · Topping</div>
     <div class="chips" id="tops"></div>
+    <div class="lab">4 · Sundae / Pink milk එකතු කරන්න</div>
+    <div class="ex" id="ex"></div>
    </div>
    <div class="card cup" id="cupc">
     <img class="real" src="../assets/ice-cream/f1/120.webp" alt="Two scoops in a waffle cup"><div class="picked" id="stack"></div>
@@ -237,8 +244,9 @@ requestAnimationFrame(tick);addEventListener('resize',()=>SEQ.forEach(s=>s.cur=-
 const FL=[['Strawberry','#F28AAE','fresh berries'],['Vanilla','#FFE7B0','Madagascar style'],['Chocolate','#6B3A22','dark cocoa'],['Mango','#FFB740','Karthakolomban'],['Pistachio','#B8CF84','roasted nuts'],['Cookies & cream','#E9E1D6','choc biscuits'],['Coconut','#FFF6EA','king coconut'],['Faluda','#F7A8C4','rose + vermicelli']];
 $('flv').innerHTML=FL.map(([n,c,s])=>`<div class="card fl"><i style="background:${c}"></i><span><b>${n}</b><small>${s}</small></span></div>`).join('');
 /* builder */
+const IMG=['../assets/ice-cream/sundae.webp','../assets/ice-cream/f3/096.webp'];
 const BASES=[['Waffle cone',150],['Cup',100]],TOPS=[['නෑ',0],['Chocolate sauce',120],['Peanuts',90],['Sprinkles',80]],SCOOP=350;
-let base=0,tp=0,picks=[];
+let base=0,tp=0,picks=[];const EX=[['Chocolate sundae',890,'SUN'],['Pink milk',450,'PNK']],qty=[0,0];
 function chips(id,arr,get,set){const w=$(id);w.innerHTML='';arr.forEach((a,i)=>{const b=document.createElement('button');b.type='button';b.className='ch';b.innerHTML=a[0]+(a[1]?` <small>+Rs ${a[1]}</small>`:'');b.onclick=()=>{set(i);drawB()};w.appendChild(b)})}
 chips('base',BASES,()=>base,i=>base=i);chips('tops',TOPS,()=>tp,i=>tp=i);
 const pw=$('pick');FL.forEach(([n,c],i)=>{const b=document.createElement('button');b.type='button';b.className='ch';b.innerHTML=`<i style="background:${c}"></i>${n}`;b.onclick=()=>{const k=picks.indexOf(i);if(k>-1)picks.splice(k,1);else if(picks.length<3)picks.push(i);drawB(true)};pw.appendChild(b)});
@@ -246,12 +254,17 @@ let last=0;
 function drawB(scoop){[...$('base').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===base));[...$('tops').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===tp));
  [...pw.children].forEach((b,i)=>{b.setAttribute('aria-pressed',picks.includes(i));b.disabled=!picks.includes(i)&&picks.length>=3});
   if(scoop||picks.length!==last){$('stack').innerHTML=picks.map(i=>`<span><i style="background:${FL[i][1]}"></i>${FL[i][0]}</span>`).join('');last=picks.length}
- const t=picks.length?BASES[base][1]+picks.length*SCOOP+TOPS[tp][1]:0;
- $('sum').textContent=picks.length?`Scoops ${picks.length} · ${BASES[base][0]}`:'Scoop එකක් තෝරන්න';$('tt').textContent='Rs '+t.toLocaleString('en-US');return t}
+ const cupT=picks.length?BASES[base][1]+picks.length*SCOOP+TOPS[tp][1]:0,t=cupT+qty[0]*EX[0][1]+qty[1]*EX[1][1];
+ const parts=[];if(picks.length)parts.push(`Cup: scoops ${picks.length}`);qty.forEach((q,i)=>{if(q)parts.push(`${EX[i][0]} ×${q}`)});
+ $('sum').textContent=parts.length?parts.join(' · '):'දෙයක් තෝරන්න';
+ [...$('ex').querySelectorAll('.q b')].forEach((b,i)=>b.textContent=qty[i]);$('tt').textContent='Rs '+t.toLocaleString('en-US');return t}
+$('ex').innerHTML=EX.map((e,i)=>`<div class="exr"><img src="${IMG[i]}" alt=""><span>${e[0]}<small>Rs ${e[1]}</small></span><div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="less">−</button><b>0</b><button type="button" data-i="${i}" data-d="1" aria-label="more">+</button></div></div>`).join('');
+$('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));drawB()};
 drawB();
-$('of').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim();if(!picks.length){$('er').textContent='අඩුම තරමේ scoop එකක් තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}$('er').textContent='';
+$('of').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim();if(!picks.length&&!qty[0]&&!qty[1]){$('er').textContent='Scoop එකක් හරි sundae / pink milk එකක් හරි තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}$('er').textContent='';
  const t=drawB(),ref='SS'+String(Date.now()).slice(-4);
- const msg=`Hello Swirl & Scoop! Order ${ref}\nName: ${nm}\n${BASES[base][0]} · ${picks.map(i=>FL[i][0]).join(', ')}\nTopping: ${TOPS[tp][0]}\nTotal: Rs ${t.toLocaleString('en-US')}`;
+ const L=[];if(picks.length)L.push(`${BASES[base][0]} · ${picks.map(i=>FL[i][0]).join(', ')} · Topping: ${TOPS[tp][0]}`);qty.forEach((q,i)=>{if(q)L.push(`${EX[i][0]} × ${q}`)});
+ const msg=`Hello Swirl & Scoop! Order ${ref}\nName: ${nm}\n${L.join('\n')}\nTotal: Rs ${t.toLocaleString('en-US')}`;
  $('of').innerHTML=`<div class="ok"><div style="font-size:40px">🍨</div><p>Order number</p><div class="ref">${ref}</div><p style="margin:8px 0 16px">Total <b>Rs ${t.toLocaleString('en-US')}</b></p><a class="btn w" href="https://wa.me/94724996667?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" style="width:100%">WhatsApp එකෙන් යවන්න</a></div>`};
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(x=>io.observe(x));
