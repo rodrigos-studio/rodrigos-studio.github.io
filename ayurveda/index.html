@@ -46,31 +46,35 @@ header .btn{padding:10px 18px;font-size:15px}
 .pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
 @keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
 section{padding:90px 0}@media(max-width:700px){section{padding:64px 0}}
-/* shelf tour */
-#tour{height:820vh;padding:0;background:#1d140d}
-.stk{position:sticky;top:58px;height:calc(100vh - 58px);height:calc(100svh - 58px);overflow:hidden}
-.stk canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.glow{position:absolute;inset:0;pointer-events:none}
-.glow i{position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,150,.95),rgba(255,200,90,0) 70%);animation:tw 2.6s ease-in-out infinite alternate}
-@keyframes tw{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.25)}}
-.intro{position:absolute;left:0;right:0;top:0;padding:26px 0;transition:opacity .3s}
-.intro .ic{max-width:640px;padding:24px 28px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);backdrop-filter:blur(8px)}
-.intro h1{max-width:760px}
-.intro .lead{margin-top:8px}
-.pc{position:absolute;top:50%;width:min(420px,calc(100% - 40px));padding:24px 26px;opacity:0;pointer-events:none;transition:opacity .35s,transform .35s}
-.pc.on{opacity:1;pointer-events:auto}
-.pc .n{font-family:"Cormorant Garamond","Noto Sans Sinhala",serif;font-size:36px;font-weight:700;line-height:1.05}
+/* shelf tour: tap a product to zoom in */
+#tour{padding:0;position:relative;height:calc(100vh - 58px);height:calc(100svh - 58px);min-height:520px;overflow:hidden;background:#2a1b10 url(../assets/ayurveda/bg-xmas.webp) center/cover}
+#tour:before{content:"";position:absolute;inset:-30px;background:inherit;filter:blur(18px) brightness(.75);animation:drift 40s ease-in-out infinite alternate}
+#cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hs{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:rgba(255,252,246,.94);color:var(--gr2);font-size:26px;font-weight:800;line-height:44px;text-align:center;box-shadow:0 6px 16px rgba(0,0,0,.35);transition:opacity .3s}
+.hs:before{content:"";position:absolute;inset:-8px;border-radius:50%;border:3px solid rgba(255,252,246,.85);animation:ring 1.8s ease-out infinite}
+@keyframes ring{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.hs span{position:absolute;left:50%;top:52px;transform:translateX(-50%);white-space:nowrap;font-size:13px;font-weight:800;color:#fff;text-shadow:0 2px 6px rgba(0,0,0,.8);line-height:1.2}
+.zoomed .hs{opacity:0;pointer-events:none}
+.intro{position:absolute;left:0;right:0;top:0;padding:18px 0;z-index:2;pointer-events:none;transition:opacity .35s,transform .35s}
+.intro .ic{pointer-events:auto;max-width:520px;padding:18px 22px;background:var(--card);border:1px solid var(--line);border-radius:26px;box-shadow:var(--sh);backdrop-filter:blur(8px)}
+.intro .lead{margin-top:6px;font-size:16px}.intro h1{font-size:clamp(34px,4vw,52px)}
+.zoomed .intro{opacity:0;transform:translateY(-20px);pointer-events:none}
+.tap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);z-index:4;background:rgba(30,19,11,.82);color:#fff;font-weight:800;padding:10px 18px;border-radius:30px;white-space:nowrap;font-size:15px;transition:opacity .3s}
+.zoomed .tap{opacity:0}
+.pc{position:absolute;z-index:5;top:50%;width:min(400px,calc(100% - 40px));padding:22px 24px;opacity:0;pointer-events:none;transition:opacity .35s}
+.zoomed .pc{opacity:1;pointer-events:auto}
+.pc .n{font-family:"Cormorant Garamond","Noto Sans Sinhala",serif;font-size:36px;font-weight:700;line-height:1.05;padding-right:40px}
 .pc .si{color:var(--gr);font-weight:800;margin-top:4px}
 .pc p{color:var(--ink2);margin-top:8px;font-size:16px}
 .pc .row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px}
 .pc .pr{font-family:"Cormorant Garamond",serif;font-size:34px;font-weight:700;color:var(--rd);white-space:nowrap}
 .pc .k{font-size:13px;font-weight:800;letter-spacing:.14em;color:var(--mut)}
-.dots{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);display:flex;gap:8px}
-.dots i{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);transition:.3s}.dots i.on{background:#fff;width:26px;border-radius:9px}
-.hint{position:absolute;left:50%;bottom:44px;transform:translateX(-50%);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.6);animation:bob 1.6s ease-in-out infinite}
-@keyframes bob{50%{transform:translate(-50%,6px)}}
+.pc .x{position:absolute;right:14px;top:14px;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);font-size:20px;font-weight:800;line-height:1}
+.pc .nav{display:flex;gap:10px;margin-top:14px}
+.pc .nav button{flex:1;padding:10px;border-radius:30px;border:2px solid var(--line);font-weight:800;font-size:15px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
-@media(max-width:760px){.pc{top:auto;bottom:62px;left:50%!important;right:auto!important;transform:translateX(-50%);padding:16px 18px}.pc .n{font-size:28px}.pc p{font-size:14px;margin-top:4px}.pc .pr{font-size:28px}.pc .row{margin-top:8px}.intro h1{font-size:36px}.intro .lead{font-size:15px}}
+@media(max-width:760px){.pc{top:auto;bottom:14px;left:50%!important;right:auto!important;transform:translateX(-50%)!important;padding:14px 16px}.pc .n{font-size:27px}.pc p{font-size:14px;margin-top:4px}.pc .pr{font-size:27px}.pc .row,.pc .nav{margin-top:8px}.pc .nav button{padding:8px;font-size:14px}
+ .intro .ic{padding:16px 18px}.intro h1{font-size:32px}.intro .lead{font-size:15px}.hs{width:36px;height:36px;line-height:36px;font-size:22px;margin:-18px 0 0 -18px}.hs span{display:none}}
 /* gift box / order */
 .gb{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:start;margin-top:26px}
 @media(max-width:900px){.gb{grid-template-columns:1fr}}
@@ -100,9 +104,11 @@ section{padding:90px 0}@media(max-width:700px){section{padding:64px 0}}
 .wy .card{padding:22px}.wy b{display:block;font-family:"Cormorant Garamond",serif;font-size:26px;line-height:1.1;margin-bottom:6px}.wy p{color:var(--ink2)}
 footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
 .wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.tz .wfab{opacity:0;pointer-events:none}
+.wfab{transition:opacity .3s}
 .wfab svg{width:32px;height:32px;fill:#fff}
 .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.pb>.pbg,.hint,.glow i{animation:none}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pb>.pbg,#tour:before,.hs:before{animation:none}.rv{opacity:1;transform:none}}
 </style></head><body>
 <div class="ribbon">මේක sample website එකක් (ඇත්ත shop එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
 <header><div class="wrap">
@@ -112,20 +118,18 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
 </div></header>
 <main id="top">
 
-<section id="tour">
- <div class="stk">
+<section id="tour" aria-label="Osu Gedara shelf">
   <canvas id="cv" role="img" aria-label="Osu Gedara herbal shelf decorated for Christmas, with hair oil, balm, herbal tea, neem powder, herbal soaps and massage oil"></canvas>
-  <div class="glow" id="glow"></div>
+  <div id="hs"></div>
   <div class="intro" id="intro"><div class="wrap"><div class="ic">
    <span class="ey">ඔසු ගෙදර · Kotte · Christmas 🎄</span>
    <h1>මේ Christmas එකට <em>සොබාදහමේ</em> තෑග්ගක්</h1>
-   <p class="lead">අතින් හදපු herbal oil, balm, tea, soap. Scroll කරලා shelf එකේ හැම එකක්ම ළඟින් බලන්න 👇</p>
+   <p class="lead">අතින් හදපු herbal oil, balm, tea, soap. Shelf එකේ product එකක් tap කරලා ළඟින් බලන්න.</p>
   </div></div></div>
-  <div class="card pc" id="pc"><span class="k" id="pk">01 / 06</span><div class="n" id="pn"></div><div class="si" id="ps"></div><p id="pd"></p>
-   <div class="row"><span class="pr" id="pp"></span><button class="btn g" type="button" id="padd">Gift box එකට +</button></div></div>
-  <div class="dots" id="dots"></div>
-  <span class="hint" id="hint">Scroll ↓</span>
- </div>
+  <span class="tap">👆 Product එකක් tap කරන්න</span>
+  <div class="card pc" id="pc" aria-live="polite"><button class="x" type="button" id="px" aria-label="Shelf එකට ආපහු">✕</button><span class="k" id="pk">01 / 06</span><div class="n" id="pn"></div><div class="si" id="ps"></div><p id="pd"></p>
+   <div class="row"><span class="pr" id="pp"></span><button class="btn g" type="button" id="padd">Gift box එකට +</button></div>
+   <div class="nav"><button type="button" id="pv">‹ කලින් එක</button><button type="button" id="nx">ඊළඟ එක ›</button></div></div>
 </section>
 
 <section class="pb" id="gift"><div class="pbg" style="background-image:url(../assets/ayurveda/bg-xmas.webp)"></div><div class="pov o2"></div>
@@ -179,52 +183,38 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
 const $=id=>document.getElementById(id);
 /* products: box = where it stands on the shelf photo (fraction of image width/height) */
 const P=[
- {n:'Kesha hair oil',s:'කෙස් වලට herbal oil එක',d:'බෙලි මල්, කරපිංචා, පොල්තෙල්. නාන්න පැයකට කලින් හිසේ තවරන්න.',p:1250,u:'100 ml',b:[.072,.272,.155,.712]},
+ {n:'Kesha hair oil',s:'කේශ තෛලය · කෙස්වලට',d:'බෙලි මල්, කරපිංචා, පොල්තෙල්. නාන්න පැයකට කලින් හිසේ තවරන්න.',p:1250,u:'100 ml',b:[.072,.272,.155,.712]},
  {n:'Venivel balm',s:'වෙනිවැල් balm එක',d:'වෙනිවැල්, කපුරු, ඉඟුරු. මහන්සි උරහිසට, කකුල්වලට massage කරන්න.',p:950,u:'50 g මැටි බඳුන',b:[.172,.425,.328,.712]},
  {n:'Ranawara tea',s:'රණවරා herbal tea',d:'රණවරා මල්, ඉඟුරු, කුරුඳු. උදේට හරි රෑට හරි උණු tea cup එකක්.',p:650,u:'කෝප්ප 20ක්',b:[.326,.25,.51,.71]},
  {n:'Kohomba face powder',s:'කොහොඹ face pack',d:'කොහොඹ, කහ, වෙනිවැල් කුඩු. වතුර ටිකක් එක්ක face pack එකක් කරගන්න.',p:550,u:'100 g',b:[.51,.455,.682,.71]},
  {n:'Herbal soap trio',s:'අතින් හදපු soap 3ක්',d:'කොහොඹ, කහ, ගොටුකොළ. Chemical සුවඳ නෑ, ඔසු සුවඳ විතරයි.',p:1050,u:'Soap 3ක් · jar එක්ක',b:[.688,.335,.832,.71]},
  {n:'Osu massage oil',s:'ඔසු massage oil එක',d:'තල තෙල්, සියඹලා, ඉඟුරු. උණුකරලා ඇඟට massage කරන්න.',p:1450,u:'200 ml',b:[.862,.195,.962,.712]}
 ];
-/* ---- shelf tour: one photo, a camera that moves and zooms ---- */
-const cv=$('cv'),ctx=cv.getContext('2d'),img=new Image();img.decoding='async';img.src='../assets/ayurveda/shelf.webp';
-const sm=x=>x*x*(3-2*x),cl=(x,a,b)=>Math.max(a,Math.min(b,x));
-let IW=3344,IH=1882;img.onload=()=>{IW=img.naturalWidth;IH=img.naturalHeight;draw(true)};
-const N=P.length,SEG=1/(N+1.4); // intro, then 6 products, then out
-function rectFor(i,W,H){const A=W/H;
- if(i<0){ // whole shelf (cover)
-  let h=IH,w=h*A;if(w>IW){w=IW;h=w/A}return [IW/2,IH*.52,w]}
+/* ---- shelf tour: whole shelf first; tap a product and the camera glides in to it ---- */
+const tour=$('tour'),cv=$('cv'),ctx=cv.getContext('2d'),img=new Image();img.decoding='async';img.src='../assets/ayurveda/shelf.webp';
+const sm=x=>x*x*(3-2*x),cl=(x,a,b)=>Math.max(a,Math.min(b,x)),N=P.length;
+let IW=3344,IH=1882,W=1,H=1,cur=-1,cam=null,from=null,to=null,t0=0;
+function view(i){const A=W/H,mob=W<760*(devicePixelRatio>1?Math.min(2,devicePixelRatio):1);
+ if(i<0){ // whole shelf: cover on wide screens, full width on phones (blurred photo behind)
+  if(A>=1.2){let h=IH,w=h*A;if(w>IW){w=IW}return [IW/2,IH*.5,w]}
+  return [IW/2,IH*.47,IW*1.02]}
  const b=P[i].b,cx=(b[0]+b[2])/2*IW,cy=(b[1]+b[3])/2*IH,ph=(b[3]-b[1])*IH,pw=(b[2]-b[0])*IW;
- const mob=W<760;let h=mob?ph*1.75:ph*1.45,w=h*A;if(!mob&&w<pw*3)w=pw*3;
- if(mob){w=Math.max(w,pw*1.35);h=w/A}else h=w/A;
- let x=cx,y=cy;if(mob)y=cy+h*.16;else x=cx+(i<3?w*.24:-w*.24);
- return [x,y,w]}
-function clampR(x,y,w,A){w=Math.min(w,IW,IH*A);const h=w/A;x=cl(x,w/2,IW-w/2);y=cl(y,h/2,IH-h/2);return [x,y,w]}
-let prog=0,lastKey='';
-function draw(force){const r=cv.getBoundingClientRect(),d=Math.min(2,devicePixelRatio||1),W=Math.round(r.width*d),H=Math.round(r.height*d);
- if(cv.width!==W||cv.height!==H){cv.width=W;cv.height=H;force=true}
- const t=prog/SEG-0.7; // <0 intro hold; k = product index
- let a,bI,u;if(t<0){a=-1;bI=-1;u=0}else{const k=Math.floor(t);const f=t-k;
-  if(k>=N){a=N-1;bI=-1;u=sm(cl((t-N)/.6,0,1))}else{a=k-1;bI=k;u=sm(cl(f/.55,0,1))}}
- const A=W/H,R0=clampR(...rectFor(a,W,H),A),R1=clampR(...rectFor(bI,W,H),A);
- const x=R0[0]+(R1[0]-R0[0])*u,y=R0[1]+(R1[1]-R0[1])*u,w=R0[2]*Math.pow(R1[2]/R0[2],u),h=w/A;
- const key=[W,H,x|0,y|0,w|0].join();if(!force&&key===lastKey)return;lastKey=key;
- if(img.complete&&img.naturalWidth)ctx.drawImage(img,x-w/2,y-h/2,w,h,0,0,W,H);
- // product card
- const on=t>=0&&t<N?Math.floor(t):-1,show=on>-1&&(t-on)>.45;
- $('pc').classList.toggle('on',show);
- if(on>-1&&$('pc').dataset.i!=on){const p=P[on];$('pc').dataset.i=on;$('pk').textContent=`0${on+1} / 0${N}`;$('pn').textContent=p.n;$('ps').textContent=p.s;$('pd').textContent=p.d;$('pp').textContent=`Rs ${p.p.toLocaleString('en-US')}`;
-  const pc=$('pc');if(innerWidth>=760){if(on<3){pc.style.left='';pc.style.right='6%'}else{pc.style.right='';pc.style.left='6%'}pc.style.transform='translateY(-50%)'}}
- $('intro').style.opacity=t<0?1:Math.max(0,1-(t+0.001)*4);
- $('hint').style.opacity=t<-.2?1:0;
- [...$('dots').children].forEach((d,i)=>d.classList.toggle('on',i===on));
-}
-$('dots').innerHTML=P.map(()=>'<i></i>').join('');
-/* twinkle on the fairy lights (only visible at the start, they sit on the garland) */
-$('glow').innerHTML=Array.from({length:18},(_,i)=>`<i style="left:${4+i*5.3}%;top:${14+((i*37)%13)}%;animation-delay:${(i*0.37)%2.6}s"></i>`).join('');
-function tick(){const el=$('tour'),r=el.getBoundingClientRect(),span=r.height-innerHeight;prog=cl(-r.top/span,0,1);draw();
- $('glow').style.opacity=Math.max(0,1-prog/SEG*1.5);requestAnimationFrame(tick)}
-requestAnimationFrame(tick);addEventListener('resize',()=>draw(true));
+ if(A<1.2){const h=ph*1.9,w=Math.max(h*A,pw*1.5);return [cx,cy+(w/A)*.17,w]}
+ let w=Math.max(ph*1.5*A,pw*2.8);const off=i<3?w*.22:-w*.22;return [cx+off,cy,w]}
+function clampV([x,y,w]){const A=W/H,h=w/A;if(w<=IW)x=cl(x,w/2,IW-w/2);else x=IW/2;if(h<=IH)y=cl(y,h/2,IH-h/2);return [x,y,w]}
+function draw(){ctx.clearRect(0,0,W,H);if(!cam||!img.naturalWidth)return;const [x,y,w]=cam,s=W/w;ctx.drawImage(img,(-x+w/2)*s,(-y+w/(W/H)/2)*s,IW*s,IH*s);placeHS()}
+function placeHS(){const [x,y,w]=cam,s=W/w,d=W/cv.clientWidth;[...$('hs').children].forEach((h,i)=>{const b=P[i].b;h.style.left=((((b[0]+b[2])/2*IW)-x+w/2)*s/d)+'px';h.style.top=(((b[1]+.55*(b[3]-b[1]))*IH-y+w/(W/H)/2)*s/d)+'px'})}
+function size(){const d=Math.min(2,devicePixelRatio||1);W=Math.round(cv.clientWidth*d);H=Math.round(cv.clientHeight*d);cv.width=W;cv.height=H;cam=clampV(view(cur));draw()}
+function go(i){cur=i;from=cam?cam.slice():clampV(view(-1));to=clampV(view(i));t0=performance.now();tour.classList.toggle('zoomed',i>=0);document.body.classList.toggle('tz',i>=0);
+ if(i>=0){const p=P[i],pc=$('pc');$('pk').textContent=`0${i+1} / 0${N}`;$('pn').textContent=p.n;$('ps').textContent=p.s;$('pd').textContent=p.d;$('pp').textContent=`Rs ${p.p.toLocaleString('en-US')}`;
+  if(innerWidth>=760){if(i<3){pc.style.left='';pc.style.right='5%'}else{pc.style.right='';pc.style.left='5%'}pc.style.transform='translateY(-50%)'}}
+ requestAnimationFrame(anim)}
+function anim(now){const u=sm(cl((now-t0)/650,0,1));cam=[from[0]+(to[0]-from[0])*u,from[1]+(to[1]-from[1])*u,from[2]*Math.pow(to[2]/from[2],u)];draw();if(u<1)requestAnimationFrame(anim)}
+$('hs').innerHTML=P.map((p,i)=>`<button class="hs" type="button" aria-label="${p.n} ළඟින් බලන්න">+<span>${p.n}</span></button>`).join('');
+[...$('hs').children].forEach((h,i)=>h.onclick=()=>go(i));
+$('px').onclick=()=>go(-1);$('pv').onclick=()=>go((cur-1+N)%N);$('nx').onclick=()=>go((cur+1)%N);
+addEventListener('keydown',e=>{if(cur<0)return;if(e.key==='Escape')go(-1);if(e.key==='ArrowRight')go((cur+1)%N);if(e.key==='ArrowLeft')go((cur-1+N)%N)});
+img.onload=()=>{IW=img.naturalWidth;IH=img.naturalHeight;size()};addEventListener('resize',size);size();
 /* ---- gift box / order ---- */
 const qty=P.map(()=>0);const IM=i=>`../assets/ayurveda/p${i+1}.webp`;
 $('list').innerHTML=P.map((p,i)=>`<div class="it"><img src="${IM(i)}" alt="${p.n}"><span>${p.n}<small>${p.u} · <em>Rs ${p.p.toLocaleString('en-US')}</em></small></span><div class="q"><button type="button" data-i="${i}" data-d="-1" aria-label="අඩු කරන්න">−</button><b>0</b><button type="button" data-i="${i}" data-d="1" aria-label="වැඩි කරන්න">+</button></div></div>`).join('');
@@ -236,7 +226,7 @@ function drawO(){const {c,s,off,t}=calc();[...$('list').querySelectorAll('.q b')
  $('sum').innerHTML=c?`Products ${c}${off?`<br><small style="color:var(--rd)">10% off −Rs ${off.toLocaleString('en-US')}</small>`:''}`:'මුකුත් තෝරලා නෑ';
  $('tt').innerHTML=(off?`<s>Rs ${s.toLocaleString('en-US')}</s>`:'')+'Rs '+t.toLocaleString('en-US');}
 $('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;qty[i]=Math.max(0,Math.min(9,qty[i]+ +b.dataset.d));$('er').textContent='';drawO()};
-$('padd').onclick=()=>{const i=+$('pc').dataset.i;qty[i]=Math.min(9,qty[i]+1);drawO();const b=$('padd');b.textContent='Box එකට දැම්මා ✓';setTimeout(()=>b.textContent='Gift box එකට +',1200)};
+$('padd').onclick=()=>{const i=cur;if(i<0)return;qty[i]=Math.min(9,qty[i]+1);drawO();const b=$('padd');b.textContent='Box එකට දැම්මා ✓';setTimeout(()=>b.textContent='Gift box එකට +',1200)};
 drawO();
 $('of').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim(),{c,s,off,t}=calc();
  if(!c){$('er').textContent='Product එකක් හරි තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}
