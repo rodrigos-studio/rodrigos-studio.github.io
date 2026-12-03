@@ -174,7 +174,7 @@ function draw(){
  $('box3').classList.toggle('off',!st.g);
  const m=$('msg').value.trim(),fr=$('fromi').value.trim();$('mc').textContent=$('msg').value.length;
  $('nmsg').textContent=m||'Merry Christmas! 🎄';$('nfrom').textContent=fr?'– '+fr:'';
- $('sum').innerHTML=`${F[st.f].n} ${S[st.z].n} ${R(price())}${st.g?'<br>Gift box Rs 2,500':''}`;$('tt').textContent=R(total());
+ $('sum').innerHTML=`${F[st.f].n} · ${S[st.z].n}<br><span style="white-space:nowrap">${R(price())}</span>${st.g?'<br><span style="white-space:nowrap">Gift box Rs 2,500</span>':''}`;$('tt').textContent=R(total());
 }
 for(const [id,k] of [['fl','f'],['sz','z'],['wr','w'],['sl','l']])$(id).onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;st[k]=+b.dataset.i;$('er').textContent='';draw()};
 $('gb').onchange=e=>{st.g=e.target.checked;draw()};$('msg').oninput=draw;$('fromi').oninput=draw;
