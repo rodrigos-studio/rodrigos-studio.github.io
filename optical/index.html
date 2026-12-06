@@ -1,0 +1,233 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nayana Optics · demo</title>
+<meta name="description" content="Demo website for an optical shop: look through the lenses, build your glasses with a live price, and book a Christmas-holiday eye test on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Nayana Optics · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Optical shop demo: try the lenses, glasses price builder, eye test booking, WhatsApp.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/optical/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Nayana Optics: sample optical shop (not a real business). Light: clear ice white, deep teal, Christmas red; dark: night teal with candle gold.
+   Feature: look through the lenses (a glasses-shaped clear view over a blurred eye chart, lens types change what you see), a glasses price builder and an eye test booking. Every section has a slowly moving real photo. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#F3F8F8;--bg2:#FFFFFF;--ink:#0E2A2E;--ink2:#3C5A5E;--mut:#7D9599;--tl:#0F6B6F;--tl2:#0A5256;--rd:#B3263A;--gd:#C49A3C;--line:rgba(14,42,46,.13);--card:rgba(255,255,255,.92);--ov:rgba(243,248,248,.72);--ov2:rgba(243,248,248,.87);--wa:#1FAF5A;--sh:0 16px 36px rgba(10,60,64,.16)}
+@media (prefers-color-scheme: dark){:root{--bg:#081A1C;--bg2:#0F2629;--ink:#E9F6F6;--ink2:#BFD8DA;--mut:#8FB0B3;--tl:#6FD3CF;--tl2:#9BE3DF;--rd:#FF8D98;--gd:#F2C46A;--line:rgba(233,246,246,.14);--card:rgba(15,38,41,.9);--ov:rgba(8,26,28,.74);--ov2:rgba(8,26,28,.87);--sh:0 16px 36px rgba(0,0,0,.5)}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Sora","Noto Sans Sinhala",sans-serif;font-weight:800;line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(36px,5.6vw,68px)}h2{font-size:clamp(30px,4.2vw,48px)}
+h1 em,h2 em{font-style:normal;color:var(--tl)}
+.ey{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--rd);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:580px;font-size:18px}
+.ribbon{background:var(--tl2);color:#F3F8F8;font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+@media (prefers-color-scheme: dark){.ribbon{color:#081A1C}}
+.ribbon a{text-decoration:underline;font-weight:800}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Sora",sans-serif;font-weight:800;font-size:24px;white-space:nowrap;display:flex;align-items:center;gap:8px}.logo i{font-style:normal;color:var(--tl)}
+.logo svg{width:34px;height:18px;stroke:var(--tl);fill:none;stroke-width:2.4}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--tl)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--tl);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#081A1C}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:420px){.logo{font-size:19px}header .btn{padding:9px 13px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+/* hero */
+#top{padding:0}.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .pbg{background-image:url(../assets/optical/hero.webp);filter:none}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:600px;padding:26px 28px}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:color-mix(in srgb,var(--tl) 14%,var(--bg2));color:var(--tl)}
+.chips span.r{background:color-mix(in srgb,var(--rd) 14%,var(--bg2));color:var(--rd)}
+/* lens view */
+.lv{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin-top:26px}@media(max-width:900px){.lv{grid-template-columns:minmax(0,1fr)}}
+.view{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:1497/697;background:#eee;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:var(--sh);border:6px solid var(--bg2)}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.view .blr{filter:blur(var(--blur,7px));transform:scale(1.04)}
+.view .clr{--r:min(13vw,92px);-webkit-mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--r)*1.12) var(--y),#000 97%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--r)*1.12) var(--y),#000 97%,transparent 100%);mask:radial-gradient(circle var(--r) at calc(var(--x) - var(--r)*1.12) var(--y),#000 97%,transparent 100%),radial-gradient(circle var(--r) at calc(var(--x) + var(--r)*1.12) var(--y),#000 97%,transparent 100%);transition:filter .5s}
+@media(max-width:900px){.view{aspect-ratio:4/3}.view .clr{--r:12vw}.fr{--rr:12vw!important}}
+.fr{position:absolute;left:var(--x);top:var(--y);width:calc(var(--rr)*4.9);transform:translate(-50%,-50%);pointer-events:none;--rr:min(13vw,92px);filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+@media(max-width:900px){.fr{--rr:15vw}}
+.fr svg{display:block;width:100%;overflow:visible}
+.vtag{position:absolute;left:12px;top:12px;background:rgba(8,26,28,.75);color:#fff;font-weight:800;font-size:13px;padding:6px 12px;border-radius:20px}
+.hint{position:absolute;right:12px;bottom:12px;background:rgba(255,255,255,.9);color:#0E2A2E;font-weight:800;font-size:13px;padding:6px 12px;border-radius:20px;transition:opacity .4s}
+.lt{padding:22px}.lt b.h{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.lb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.lb button{padding:12px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);text-align:left;font-weight:800;line-height:1.25}
+.lb button small{display:block;color:var(--mut);font-size:13px;font-weight:700;margin-top:2px}
+.lb button.on,.op button.on,.dt button.on,.tm button.on,.wh button.on{border-color:var(--tl);box-shadow:0 0 0 3px color-mix(in srgb,var(--tl) 25%,transparent)}
+.lnote{margin-top:14px;color:var(--ink2);font-size:15px;min-height:48px}
+.rng{margin-top:12px}.rng label{display:flex;justify-content:space-between;font-weight:800;font-size:14px;color:var(--ink2)}.rng input{width:100%;accent-color:var(--tl)}
+/* builder */
+.bd{display:grid;grid-template-columns:1fr 1.1fr;gap:28px;align-items:start;margin-top:26px}@media(max-width:900px){.bd{grid-template-columns:minmax(0,1fr)}}
+.bpic{border-radius:22px;overflow:hidden;position:relative;aspect-ratio:4/3;box-shadow:var(--sh)}
+.bpic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 6s ease-out}.bpic:hover img{transform:scale(1.05)}
+.bpic .rc{position:absolute;left:14px;right:14px;bottom:14px;background:var(--card);border-radius:16px;padding:12px 16px;font-size:15px;line-height:1.5;backdrop-filter:blur(8px)}
+.bpic .rc b{font-family:"Sora";font-size:30px;color:var(--tl);display:block;line-height:1.1}
+.opts{padding:22px}.grp{margin-bottom:18px}.grp>b{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:10px}
+.op{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op button{padding:10px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:left;font-weight:800;font-size:15px;line-height:1.25}
+.op button small{display:block;color:var(--mut);font-weight:700;font-size:13px}
+.xm{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--rd) 10%,var(--bg2));border:2px dashed color-mix(in srgb,var(--rd) 45%,transparent);font-size:15px}
+.xm b{color:var(--rd)}
+/* booking */
+.bk{max-width:760px;margin:26px auto 0;padding:24px}
+.dt,.tm,.wh{display:flex;gap:8px;flex-wrap:wrap}
+.dt button,.tm button,.wh button{padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:15px;line-height:1.2;min-width:72px}
+.dt button small,.tm button small{display:block;color:var(--mut);font-size:12px;font-weight:700}
+.tm button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.f input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px}
+.err{color:var(--rd);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:10px}.ok .ref{font-family:"Sora";font-size:40px;color:var(--tl)}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Sora","Noto Sans Sinhala";font-size:21px;line-height:1.2;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත shop එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 34 18"><circle cx="8" cy="10" r="6.5"/><circle cx="26" cy="10" r="6.5"/><path d="M14.5 9.5q2.5-2 5 0"/></svg>Nayana <i>Optics</i></a>
+ <nav><a href="#look">Lens බලන්න</a><a href="#build">Glasses හදන්න</a><a href="#test">Eye test</a><a href="#visit">Visit</a></nav>
+ <a class="btn a" href="#test">Eye test 👓</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Optician · Kotte · Christmas 🎄</span>
+  <h1>School එකට කලින් <em>ඇස් test</em> එකක් කරමු</h1>
+  <p class="lead">January වලට කලින් ඔයාගේයි දරුවන්ගෙයි ඇස් check කරගන්න. මේ Christmas එකට frame එකක් ගත්තොත් eye test එක free.</p>
+  <div class="row"><a class="btn a" href="#look">Lens එකෙන් බලන්න</a><a class="btn o" href="#test">Eye test book කරන්න</a></div>
+  <div class="chips"><span>Glasses දවස් 3න් ready</span><span>Kids frames</span><span class="r">🎄 Eye test free · Dec 31 වෙනකම්</span></div>
+ </div></div>
+</section>
+
+<section class="pb d2" id="look"><div class="pbg" style="background-image:url(../assets/optical/lens.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Lens එකෙන් බලන්න</span><h2>Glasses නැතුව <em>පේන්නේ මෙහෙමද?</em></h2>
+  <div class="lv">
+   <div class="view rv" id="view"><img class="blr" src="../assets/optical/chart.webp" alt="Eye chart, blurred"><img class="clr" id="clr" src="../assets/optical/chart.webp" alt="Eye chart through the lenses">
+    <div class="fr" id="fr"><svg viewBox="0 0 490 200"><g fill="none" stroke="#14262A" stroke-width="12"><circle cx="135" cy="100" r="92"/><circle cx="355" cy="100" r="92"/><path d="M222 82q23-18 46 0"/><path d="M43 92 L4 78M447 92 L486 78"/></g><g fill="none" stroke="#C49A3C" stroke-width="3" opacity=".8"><circle cx="135" cy="100" r="85"/><circle cx="355" cy="100" r="85"/></g></svg></div>
+    <span class="vtag" id="vtag">Clear lens</span><span class="hint" id="hint">👆 Glasses එක ඇදලා බලන්න</span></div>
+   <div class="card lt rv">
+    <b class="h">Lens වර්ගය</b>
+    <div class="lb" id="lb"></div>
+    <p class="lnote" id="lnote"></p>
+    <div class="rng"><label><span>ඔයාට පේන විදිය (blur)</span><span id="bv">මධ්‍යම</span></label><input type="range" id="bl" min="2" max="12" value="7" aria-label="How blurry without glasses"></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="build"><div class="pbg" style="background-image:url(../assets/optical/frames.webp)"></div><div class="pov"></div>
+ <div class="wrap">
+  <span class="ey">Glasses එක හදමු</span><h2>Frame එකයි lens එකයි <em>තෝරන්න</em></h2>
+  <div class="bd">
+   <div class="bpic rv"><img id="bimg" src="../assets/optical/frames.webp" alt="Frames on the shop wall"><div class="rc"><span id="bsum"></span><b id="btot">Rs 0</b></div></div>
+   <div class="card opts rv">
+    <div class="grp"><b>1 · Frame</b><div class="op" id="fr1"></div></div>
+    <div class="grp"><b>2 · Lens</b><div class="op" id="ln1"></div></div>
+    <div class="grp"><b>3 · Eye test</b><div class="xm"><span>🎄</span><span><b>Christmas offer:</b> frame එකක් ගන්නවා නම් eye test එක free (සාමාන්‍යයෙන් Rs 1,500). Dec 31 වෙනකම්.</span></div></div>
+    <a class="btn a" href="#test" style="width:100%">Eye test එකක් book කරන්න</a>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb d2" id="test"><div class="pbg" style="background-image:url(../assets/optical/test.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Eye test booking</span><h2>Christmas නිවාඩුවේ <em>eye test</em> එකක්</h2>
+  <p class="lead">විනාඩි 20යි. Computer එකෙන් power එක බලලා, optometrist කෙනෙක් check කරනවා.</p>
+  <div class="card bk rv"><form id="bf" novalidate>
+   <div class="grp"><b>කාටද?</b><div class="wh" id="wh"></div></div>
+   <div class="grp"><b>දවස</b><div class="dt" id="dt"></div></div>
+   <div class="grp"><b>වෙලාව</b><div class="tm" id="tm"></div></div>
+   <div class="grp f"><input id="nm" autocomplete="name" placeholder="ඔයාගේ නම"></div>
+   <div class="err" id="er"></div>
+   <button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් book කරන්න</button>
+  </form></div>
+ </div>
+</section>
+
+<section class="pb" id="why"><div class="pbg" style="background-image:url(../assets/optical/sunwin.webp)"></div><div class="pov"></div>
+ <div class="wrap rv"><span class="ey">Nayana Optics ගැන</span><h2>ඇස් බලන්නේ <em>හිමින්</em>, හරියට</h2>
+  <div class="wy">
+   <div class="card"><b>👁️ Computer eye test</b><p>Power එක machine එකෙන් බලලා, ඊට පස්සේ optometrist කෙනෙක් ආයෙත් check කරනවා.</p></div>
+   <div class="card"><b>⏱️ දවස් 3න් ready</b><p>සාමාන්‍ය lens දවස් 3යි. Progressive lens නම් දවස් 7ක් යනවා. Ready වුණාම SMS එකක් එවනවා.</p></div>
+   <div class="card"><b>🧒 Kids frames</b><p>නැවෙන, කැඩෙන්නේ නැති frames. School යන දරුවන්ට අවුරුද්දක warranty.</p></div>
+  </div></div>
+</section>
+
+<section class="pb d2" id="visit"><div class="pbg" style="background-image:url(../assets/florist/bg-lights.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Visit us</span><h2>Shop එක <em>තියෙන්නේ</em></h2>
+  <div class="wy">
+   <div class="card"><b>📍 කොහෙද</b><p>Nayana Optics, Kotte (sample address)</p></div>
+   <div class="card"><b>🕘 කවදාද</b><p>සඳුදා – සෙනසුරාදා 9:00 – 7:00 · ඉරිදා 10:00 – 2:00 · Dec 25 වහලා</p></div>
+   <div class="card"><b>💬 Booking</b><p>WhatsApp: 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">Nayana Optics කියන්නේ sample shop එකක්. ඔයාගේ shop එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+n.toLocaleString('en-US');
+/* lens view */
+const LZ=[{n:'Clear',s:'සාමාන්‍ය lens',f:'none',t:'Clear lens',d:'සාමාන්‍ය single vision lens. කියවන්නයි දුර බලන්නයි.'},
+ {n:'Blue-cut',s:'Phone / computer',f:'sepia(.22) saturate(1.15) hue-rotate(-6deg)',t:'Blue-cut lens',d:'Phone, laptop එකේ නිල් එළිය අඩු කරනවා. ඇස් රිදෙන එක අඩුයි.'},
+ {n:'Photochromic',s:'එළියට ගියාම අඳුරු',f:'brightness(.62) contrast(1.05)',t:'Photochromic (එළියේ)',d:'ගෙදර ඇතුලේ clear. හිරු එළියට ගියාම තනියම අඳුරු වෙනවා.'},
+ {n:'Sun tint',s:'Power සහිත sunglasses',f:'brightness(.5) sepia(.55) saturate(1.3)',t:'Sun tint lens',d:'ඔයාගේ power එකම තියෙන sunglasses. Drive කරනකොට හොඳයි.'}];
+let lz=0;const view=$('view'),clr=$('clr');
+$('lb').innerHTML=LZ.map((l,i)=>`<button type="button" data-i="${i}">${l.n}<small>${l.s}</small></button>`).join('');
+function lens(){[...$('lb').children].forEach((b,i)=>b.classList.toggle('on',i===lz));clr.style.filter=LZ[lz].f;$('vtag').textContent=LZ[lz].t;$('lnote').textContent=LZ[lz].d}
+$('lb').onclick=e=>{const b=e.target.closest('button');if(b){lz=+b.dataset.i;lens()}};lens();
+const BL=['ටිකක්','ටිකක්','ටිකක්','මධ්‍යම','මධ්‍යම','මධ්‍යම','වැඩියි','වැඩියි','වැඩියි','ගොඩක්','ගොඩක්'];
+$('bl').oninput=e=>{view.style.setProperty('--blur',e.target.value+'px');$('bv').textContent=BL[e.target.value-2]};
+let px=.5,py=.5,user=false,t0=performance.now();
+const fr=$('fr');
+function setP(){clr.style.setProperty('--x',(px*100)+'%');clr.style.setProperty('--y',(py*100)+'%');fr.style.left=(px*100)+'%';fr.style.top=(py*100)+'%'}
+function mv(e){const r=view.getBoundingClientRect();px=Math.min(.82,Math.max(.18,(e.clientX-r.left)/r.width));py=Math.min(.8,Math.max(.2,(e.clientY-r.top)/r.height));setP()}
+view.addEventListener('pointerdown',e=>{user=true;$('hint').style.opacity=0;view.setPointerCapture(e.pointerId);mv(e)});
+view.addEventListener('pointermove',e=>{if(e.buttons||e.pointerType==='mouse'){if(e.pointerType==='mouse'&&!e.buttons&&!user)return;mv(e)}});
+(function loop(t){if(!user){const k=(t-t0)/1000;px=.5+Math.sin(k*.7)*.26;py=.5+Math.sin(k*1.1)*.16;setP()}requestAnimationFrame(loop)})(t0);
+/* builder */
+const FR=[{n:'Basic frame',s:'Plastic',p:3500},{n:'Metal frame',s:'සැහැල්ලුයි',p:6500},{n:'Designer frame',s:'Premium',p:12500},{n:'Kids flexi',s:'නැවෙන frame',p:4500}];
+const LN=[{n:'Clear',s:'Single vision',p:4000},{n:'Blue-cut',s:'Phone / computer',p:6500},{n:'Photochromic',s:'එළියට අඳුරු',p:9500},{n:'Progressive',s:'ළඟ + දුර',p:18000}];
+const b={f:0,l:0};
+$('fr1').innerHTML=FR.map((x,i)=>`<button type="button" data-i="${i}">${x.n}<small>${x.s} · ${R(x.p)}</small></button>`).join('');
+$('ln1').innerHTML=LN.map((x,i)=>`<button type="button" data-i="${i}">${x.n}<small>${x.s} · ${R(x.p)}</small></button>`).join('');
+function bdraw(){[...$('fr1').children].forEach((x,i)=>x.classList.toggle('on',i===b.f));[...$('ln1').children].forEach((x,i)=>x.classList.toggle('on',i===b.l));
+ $('bsum').innerHTML=`${FR[b.f].n} ${R(FR[b.f].p)} + ${LN[b.l].n} lens ${R(LN[b.l].p)} · Eye test <s>Rs 1,500</s> free 🎄`;$('btot').textContent=R(FR[b.f].p+LN[b.l].p)}
+$('fr1').onclick=e=>{const x=e.target.closest('button');if(x){b.f=+x.dataset.i;bdraw()}};$('ln1').onclick=e=>{const x=e.target.closest('button');if(x){b.l=+x.dataset.i;bdraw()}};bdraw();
+/* booking */
+const WH=['මට','දරුවට','දෙන්නටම'],DT=['Dec 20','Dec 21','Dec 22','Dec 23','Dec 24','Dec 27','Dec 28','Dec 29','Dec 30'],WD=['ඉරිදා','සඳුදා','අඟහරුවාදා','බදාදා','බ්‍රහස්පතින්දා','ඉරිදා','සඳුදා','අඟහරුවාදා','බදාදා'];
+const TM=['9:30','11:00','2:00','4:30','6:00'],FULL={1:[1,3],3:[0,2,4],4:[0,1,2,3]};
+const s={w:-1,d:-1,t:-1},SUN=i=>[0,5].includes(s.d)&&i!==1;   // Sunday 10-2: only the 11:00 slot
+$('wh').innerHTML=WH.map((x,i)=>`<button type="button" data-i="${i}">${x}</button>`).join('');
+$('dt').innerHTML=DT.map((x,i)=>`<button type="button" data-i="${i}">${x}<small>${WD[i]}</small></button>`).join('');
+function tdraw(){const full=FULL[s.d]||[];$('tm').innerHTML=TM.map((x,i)=>`<button type="button" data-i="${i}" ${full.includes(i)||SUN(i)?'disabled':''}>${x}<small>${full.includes(i)?'පිරිලා':SUN(i)?'වහලා':(i<2?'උදේ':'හවස')}</small></button>`).join('');
+ if(s.t>=0&&$('tm').children[s.t].disabled)s.t=-1;mark()}
+function mark(){for(const [id,k] of [['wh','w'],['dt','d'],['tm','t']])[...$(id).children].forEach((x,i)=>x.classList.toggle('on',i===s[k]))}
+for(const [id,k] of [['wh','w'],['dt','d'],['tm','t']])$(id).onclick=e=>{const x=e.target.closest('button');if(!x||x.disabled)return;s[k]=+x.dataset.i;$('er').textContent='';k==='d'?tdraw():mark()};
+tdraw();
+$('bf').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim();
+ if(s.w<0){$('er').textContent='කාටද කියලා තෝරන්න.';return}if(s.d<0){$('er').textContent='දවසක් තෝරන්න.';return}if(s.t<0){$('er').textContent='වෙලාවක් තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}
+ const ref='NO'+String(Date.now()).slice(-4);
+ const msg=`Nayana Optics eye test ${ref}\nනම: ${nm}\nකාටද: ${WH[s.w]}\nදවස: ${DT[s.d]} (${WD[s.d]}) · ${TM[s.t]}\nGlasses: ${FR[b.f].n} + ${LN[b.l].n} lens = ${R(FR[b.f].p+LN[b.l].p)} (eye test free 🎄)`;
+ const u='https://wa.me/94724996667?text='+encodeURIComponent(msg);
+ $('bf').innerHTML=`<div class="ok"><p>Booking එක හැදුවා 👓</p><div class="ref">${ref}</div><p style="color:var(--ink2)">${DT[s.d]} · ${TM[s.t]}. WhatsApp open වුණේ නැත්නම් පහළ button එක ඔබන්න.</p><a class="btn w" style="margin-top:14px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;
+ window.open(u,'_blank','noopener')};
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
