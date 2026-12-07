@@ -1,0 +1,201 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Akura Books · demo</title>
+<meta name="description" content="Demo website for a bookshop and stationery shop: pick the grade, tick what you already have, and get the January school pack ready to collect.">
+<meta property="og:type" content="website"><meta property="og:title" content="Akura Books · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Bookshop demo: school pack builder by grade, live total, pick-up slot, WhatsApp order.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/books/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Akura Books: sample bookshop + stationery (not a real business). Light: paper cream, ink navy, pencil yellow, Christmas red; dark: night library with warm lamp gold.
+   Feature: school pack builder (pick a grade, the list fills in, untick what you already have, live total, pick-up slot, WhatsApp). Every section has a slowly moving real photo. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#FBF7EE;--bg2:#FFFFFF;--ink:#1B2238;--ink2:#46506B;--mut:#7E8599;--ac:#1F3A8A;--yl:#F2B705;--rd:#B3263A;--line:rgba(27,34,56,.13);--card:rgba(255,255,255,.93);--ov:rgba(251,247,238,.6);--ov2:rgba(251,247,238,.78);--wa:#1FAF5A;--sh:0 16px 36px rgba(27,34,56,.16)}
+@media (prefers-color-scheme: dark){:root{--bg:#14215A;--bg2:#1E2E72;--ink:#FFFFFF;--ink2:#DCE3FF;--mut:#A9B5E8;--ac:#FFD23F;--yl:#FFD23F;--rd:#FF8FA3;--line:rgba(255,255,255,.18);--card:rgba(30,46,114,.9);--ov:rgba(20,33,90,.62);--ov2:rgba(20,33,90,.8);--sh:0 16px 36px rgba(5,10,40,.45)}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Fraunces","Noto Sans Sinhala",serif;font-weight:800;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,66px)}h2{font-size:clamp(30px,4.2vw,46px)}
+h1 em,h2 em{font-style:normal;color:var(--ac);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--yl) 55%,transparent) 62%)}
+@media (prefers-color-scheme: dark){h1 em,h2 em{background:none}}
+.ey{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--rd);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:580px;font-size:18px}
+.ribbon{background:var(--ac);color:#FBF7EE;font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+@media (prefers-color-scheme: dark){.ribbon{color:#14215A}}
+.ribbon a{text-decoration:underline;font-weight:800}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Fraunces",serif;font-weight:800;font-size:25px;white-space:nowrap;display:flex;align-items:center;gap:8px}.logo i{font-style:normal;color:var(--ac)}
+.logo b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--yl);color:#1B2238;font-size:19px;font-family:"Noto Sans Sinhala"}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#14215A}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:420px){.logo{font-size:20px}header .btn{padding:9px 13px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+#top{padding:0}.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .pbg{background-image:url(../assets/books/hero.webp);filter:blur(1.5px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:600px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:color-mix(in srgb,var(--ac) 12%,var(--bg2));color:var(--ac)}
+.chips span.r{background:color-mix(in srgb,var(--rd) 14%,var(--bg2));color:var(--rd)}
+/* pack builder */
+.pk{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+.gr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.gr button{min-width:52px;padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:15px;line-height:1.2}
+.gr button small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.gr button.al{padding-inline:16px;background:color-mix(in srgb,var(--rd) 12%,var(--bg2))}.st{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}.st[hidden]{display:none}.st button{padding:8px 14px;border-radius:20px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px}
+.st button.on,.gr button.on,.sl button.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.ls{padding:18px 20px}.ls h3{font-family:"Fraunces","Noto Sans Sinhala";font-size:22px;margin-bottom:4px}.ls .sub{color:var(--mut);font-size:14px;margin-bottom:10px}
+.it{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line);user-select:none;transition:opacity .25s}
+.it:last-child{border-bottom:0}.it img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:#eee}
+.q{display:flex;align-items:center;border:2px solid var(--line);border-radius:20px;flex:none}.q button{width:30px;height:30px;font-weight:900;font-size:18px;color:var(--ac)}.q b{min-width:22px;text-align:center;font-size:15px}
+
+.it .nm{flex:1;font-weight:700;font-size:15.5px;line-height:1.3}.it .nm small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+.it .pr{font-weight:800;font-size:15px;white-space:nowrap;min-width:72px;text-align:right}@media(max-width:420px){.it{gap:8px}.it img{width:46px;height:46px}.it .pr{min-width:62px;font-size:14px}}
+.it.off{opacity:.5}.it.off .nm{text-decoration:line-through}
+.it.new{animation:pop .45s ease}@keyframes pop{0%{transform:translateX(-14px);opacity:0}100%{transform:none;opacity:1}}
+.sm{padding:20px;position:sticky;top:90px}
+.sm .pic{border-radius:16px;overflow:hidden;aspect-ratio:16/10;margin-bottom:14px}.sm .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tot{font-family:"Fraunces";font-size:40px;color:var(--ac);line-height:1.1}.sv{color:#1F9D55;font-weight:800;font-size:14px}
+.sl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sl button{padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px;line-height:1.2}
+.sl button small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}.sl button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.f input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px;margin-top:6px}
+.err{color:var(--rd);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Fraunces";font-size:38px;color:var(--ac)}
+.lb{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tr{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}.strip figure{margin:0;width:150px;flex:none;text-align:center;font-weight:800;font-size:13px;color:var(--ink2)}.strip img{width:150px;height:142px;border-radius:16px;object-fit:cover;display:block;margin-bottom:6px;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}.stars.fr{z-index:3}
+#pack .wrap{position:relative;z-index:1}
+.sr{position:absolute;width:var(--z);height:var(--z);animation:fl var(--d) ease-in-out infinite alternate,tw var(--t) ease-in-out infinite;animation-delay:var(--dl),var(--dl)}
+.sr svg{width:100%;height:100%;display:block;fill:var(--c);filter:drop-shadow(0 0 6px var(--c))}
+@keyframes fl{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--x1),var(--y1)) rotate(25deg)}100%{transform:translate(var(--x2),var(--y2)) rotate(-20deg)}}
+@keyframes tw{0%,100%{opacity:.95;scale:1}50%{opacity:.35;scale:.7}}
+@media (prefers-reduced-motion:reduce){.sr{animation:none}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Fraunces","Noto Sans Sinhala";font-size:21px;line-height:1.2;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත shop එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><b>අ</b>Akura <i>Books</i></a>
+ <nav><a href="#pack">School pack</a><a href="#gifts">Christmas books</a><a href="#visit">Visit</a></nav>
+ <a class="btn a" href="#pack">School pack ✏️</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Books · Stationery · Kotte 🎄</span>
+  <h1>January school ලැයිස්තුව <em>අපි හදලා තියන්නම්</em></h1>
+  <p class="lead">Grade 1 ඉඳන් A/L වෙනකම්. Grade එක තෝරන්න, පොත්, pencils, calculator ඔක්කොම list එකට එනවා. ඕනේ ගාණ තෝරලා, pack එක shop එකෙන් අරන් යන්න.</p>
+  <div class="row"><a class="btn a" href="#pack">School pack හදන්න</a><a class="btn o" href="#gifts">Christmas පොත්</a></div>
+  <div class="chips"><span>Grade 1 – 11 + A/L</span><span>Book cover + label free</span><span class="r">🎄 Dec 31 වෙනකම් 10% off</span></div>
+ </div></div>
+</section>
+<div class="strip" aria-hidden="true"><div class="tr" id="tr"></div></div>
+
+<section class="pb d2" id="pack"><div class="pbg" style="background-image:url(../assets/books/supplies.webp)"></div><div class="pov o2"></div><div class="stars" id="sb"></div><div class="stars fr" id="sf"></div>
+ <div class="wrap">
+  <span class="ey">School pack builder</span><h2>Grade එක තෝරන්න, <em>list එක හැදෙනවා</em></h2>
+  <div class="pk">
+   <div>
+    <div class="gr" id="gr"></div><div class="st" id="st" hidden></div>
+    <div class="card ls rv"><h3 id="lt">Grade 3 pack</h3><div class="sub">ඕනේ ගාණ − / + ගහලා වෙනස් කරන්න. ගෙදර තියෙන ඒවා 0 කරන්න.</div><div id="its"></div></div>
+   </div>
+   <div class="card sm rv">
+    <div class="pic"><img src="../assets/books/bag.webp" alt="School items packed"></div>
+    <span class="lb">මුළු ගාණ</span><div class="tot" id="tot">Rs 0</div><div class="sv" id="sv"></div>
+    <form id="bf" novalidate>
+     <span class="lb">Pack එක ගන්න දවස</span><div class="sl" id="sl"></div>
+     <div class="f"><input id="nm" autocomplete="name" placeholder="දරුවගේ නම (label එකට)"></div>
+     <div class="err" id="er"></div>
+     <button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් order කරන්න</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="gifts"><div class="pbg" style="background-image:url(../assets/books/night.webp)"></div><div class="pov"></div>
+ <div class="wrap rv"><span class="ey">Christmas books 🎄</span><h2>Christmas එකට <em>පොතක් තෑග්ගට</em></h2>
+  <div class="wy">
+   <div class="card"><b>📚 ළමා කතා පොත්</b><p>අවුරුදු 3–12 දරුවන්ට. Gift wrap කරලා, නමත් ලියලා දෙනවා.</p></div>
+   <div class="card"><b>🎨 Colouring + crafts</b><p>Colour pencils, crayons, sticker books. නිවාඩුවට ගෙදර කරන්න.</p></div>
+   <div class="card"><b>🎁 Gift voucher</b><p>Rs 1,000 සිට. කැමති පොත තෝරගන්න පුළුවන්.</p></div>
+  </div></div>
+</section>
+
+<section class="pb d2" id="why"><div class="pbg" style="background-image:url(../assets/books/pencils.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Akura Books ගැන</span><h2>School එකට <em>ලෑස්ති වෙන්න</em> එක තැනක්</h2>
+  <div class="wy">
+   <div class="card"><b>✏️ පෝලිම් නෑ</b><p>List එක කලින් එවලා, ready වුණාම විනාඩි 5න් අරන් යන්න.</p></div>
+   <div class="card"><b>📘 Cover + label free</b><p>හැම exercise book එකකටම cover එකයි නම ලියපු label එකයි අපි දානවා.</p></div>
+   <div class="card"><b>🔁 මාරු කරන්න පුළුවන්</b><p>School එකේ list එක වෙනස් නම් දවස් 7ක් ඇතුලත මාරු කරලා දෙනවා.</p></div>
+  </div></div>
+</section>
+
+<section class="pb" id="visit"><div class="pbg" style="background-image:url(../assets/florist/bg-lights.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Visit us</span><h2>Shop එක <em>තියෙන්නේ</em></h2>
+  <div class="wy">
+   <div class="card"><b>📍 කොහෙද</b><p>Akura Books, Kotte (sample address)</p></div>
+   <div class="card"><b>🕘 කවදාද</b><p>සඳුදා – සෙනසුරාදා 8:30 – 7:30 · ඉරිදා 9:00 – 1:00 · Dec 25 වහලා</p></div>
+   <div class="card"><b>💬 Orders</b><p>WhatsApp: 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">Akura Books කියන්නේ sample shop එකක්. ගාණවල් උදාහරණ විතරයි. ඔයාගේ shop එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+n.toLocaleString('en-US');
+// sample prices
+const I={cr80:['Exercise book 80 pg','Single rule',140],cr120:['CR book 120 pg','Square rule',240],cr200:['CR book 200 pg','A/L notes',380,'cr80'],sq:['Square rule book','Maths',150,'cr80'],pen:['Pencils HB','12 ක pack',380],er:['Eraser + sharpener','',150],rl:['Ruler 30 cm','',90],cp:['Colour pencils','12 colours',520],cr:['Crayons','16 colours',420],gb:['Geometry box','',780],at:['Atlas','Sinhala',650],pe:['Pens (blue + red)','10 ක pack',450],hl:['Highlighters','4 ක',360],bag:['School bag','',3900],bt:['Water bottle','',950],lb:['Lunch box','',850],cv:['Book covers + labels','Free',0],calc:['Scientific calculator','A/L exam එකට අවසර ඇති',4500],calb:['Calculator','Accounting',1800,'calc'],fl:['Box files','2 ක',700],pp:['Past paper book','විෂයකට එකක්',650]};
+const img=k=>'../assets/books/i_'+(I[k][3]||(k==='cr120'?'cr80':k))+'.webp';
+const ST={Science:['calc','gb'],Maths:['calc','gb'],Commerce:['calb'],Arts:['at'],Technology:['calc','gb']};
+const G=(g,st)=>{if(g===12){return [['cr200',6],['pe',1],['hl',1],['pp',3],...ST[st].map(k=>[k,1]),['fl',1],['bag',1],['bt',1],['cv',1]]}
+ const L=[['cr80',g<6?6:8],['sq',g<3?2:3],['pen',1],['er',1],['rl',1],['cp',1],['bag',1],['bt',1],['lb',1],['cv',1]];
+ if(g<3)L.splice(4,0,['cr',1]);if(g>=3)L.splice(1,0,['cr120',g<6?2:4]);if(g>=6){L.splice(5,0,['gb',1],['at',1],['pe',1])}if(g>=9)L.splice(6,0,['hl',1]);return L};
+let g=3,st='Science',Q={},sl=-1;
+$('gr').innerHTML=[1,2,3,4,5,6,7,8,9,10,11].map(x=>`<button type="button" data-g="${x}">${x}<small>Grade</small></button>`).join('')+`<button type="button" class="al" data-g="12">A/L<small>12 – 13</small></button>`;
+$('st').innerHTML=Object.keys(ST).map(x=>`<button type="button" data-s="${x}">${x}</button>`).join('');
+function reset(){Q={};G(g,st).forEach(([k,q])=>Q[k]=q)}
+function draw(anim){const L=G(g,st);$('lt').textContent=g===12?`A/L ${st} pack`:`Grade ${g} pack`;$('st').hidden=g!==12;
+ $('its').innerHTML=L.map(([k],i)=>{const [n,s,p]=I[k];return `<div class="it ${Q[k]?'':'off'} ${anim?'new':''}" data-k="${k}" style="animation-delay:${i*.04}s"><img src="${img(k)}" alt="" loading="lazy"><span class="nm">${n}${s?`<small>${s}</small>`:''}</span><span class="q"><button type="button" data-d="-1" aria-label="අඩු කරන්න">−</button><b>${Q[k]}</b><button type="button" data-d="1" aria-label="වැඩි කරන්න">+</button></span><span class="pr">${p?R(p*Q[k]):'Free'}</span></div>`}).join('');
+ [...$('gr').children].forEach(b=>b.classList.toggle('on',+b.dataset.g===g));[...$('st').children].forEach(b=>b.classList.toggle('on',b.dataset.s===st));sum()}
+function sum(){let t=0,z=0;G(g,st).forEach(([k])=>{t+=I[k][2]*Q[k];if(!Q[k])z++});const d=Math.round(t*.1);
+ $('tot').textContent=R(t-d);$('sv').textContent=`Christmas 10% off: ${R(d)} ඉතුරුයි`+(z?` · ගෙදර තියෙන ඒවා ${z}ක් අයින් කළා`:'')}
+$('gr').onclick=e=>{const b=e.target.closest('button');if(!b)return;g=+b.dataset.g;reset();draw(true)};
+$('st').onclick=e=>{const b=e.target.closest('button');if(!b)return;st=b.dataset.s;reset();draw(true)};
+$('its').onclick=e=>{const b=e.target.closest('button[data-d]');if(!b)return;const r=b.closest('.it'),k=r.dataset.k;Q[k]=Math.max(0,Math.min(20,Q[k]+ +b.dataset.d));
+ r.querySelector('.q b').textContent=Q[k];r.querySelector('.pr').textContent=I[k][2]?R(I[k][2]*Q[k]):'Free';r.classList.toggle('off',!Q[k]);sum()};
+reset();draw(false);
+const SK=['cr80','pen','cp','gb','at','pe','hl','bag','bt','lb','calc','fl','cr','er'];const tr=SK.map(k=>`<figure><img src="${img(k)}" alt="">${I[k][0]}</figure>`).join('');$('tr').innerHTML=tr+tr;
+const SL=[['Dec 28','සඳුදා'],['Dec 29','අඟහරුවාදා'],['Dec 30','බදාදා'],['Jan 2','සිකුරාදා'],['Jan 3','සෙනසුරාදා']],FULL=[2];
+$('sl').innerHTML=SL.map((x,i)=>`<button type="button" data-i="${i}" ${FULL.includes(i)?'disabled':''}>${x[0]}<small>${FULL.includes(i)?'පිරිලා':x[1]}</small></button>`).join('');
+$('sl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;sl=+b.dataset.i;[...$('sl').children].forEach((x,i)=>x.classList.toggle('on',i===sl));$('er').textContent=''};
+$('bf').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim();
+ if(sl<0){$('er').textContent='Pack එක ගන්න දවසක් තෝරන්න.';return}if(!nm){$('er').textContent='Label එකට දරුවගේ නම දාන්න.';return}
+ const L=G(g,st).filter(([k])=>Q[k]),ref='AK'+String(Date.now()).slice(-4),gl=g===12?`A/L ${st}`:`Grade ${g}`;
+ const msg=`Akura Books school pack ${ref}\n${gl} · ${nm}\n`+L.map(([k])=>`- ${I[k][0]} x${Q[k]}`).join('\n')+`\nමුළු ගාණ: ${$('tot').textContent} (10% off)\nගන්නේ: ${SL[sl][0]} (${SL[sl][1]})`;
+ const u='https://wa.me/94724996667?text='+encodeURIComponent(msg);
+ $('bf').innerHTML=`<div class="ok"><p>Order එක හැදුවා ✏️</p><div class="ref">${ref}</div><p style="color:var(--ink2)">${gl} pack · ${SL[sl][0]}. WhatsApp open වුණේ නැත්නම් පහළ button එක ඔබන්න.</p><a class="btn w" style="margin-top:14px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;
+ window.open(u,'_blank','noopener')};
+// stars floating and twinkling around and inside the pack section (back layer behind the cards, a few in front at the card edges)
+{const C=['#F2B705','#FF6B8B','#3FA9F5','#7ED957','#FFD23F'],P='<svg viewBox="0 0 24 24"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z"/></svg>',r=(a,b)=>a+Math.random()*(b-a);
+ const mk=(n,front)=>Array.from({length:n},(_,i)=>{const z=front?r(16,26):r(14,46),x=front?(i%2?r(0,4):r(95,99)):r(1,97);return `<span class="sr" style="left:${x}%;top:${r(2,96)}%;--z:${z}px;--c:${C[Math.floor(r(0,C.length))]};--d:${r(5,11)}s;--t:${r(1.6,3.6)}s;--dl:-${r(0,8)}s;--x1:${r(-40,40)}px;--y1:${r(-50,50)}px;--x2:${r(-40,40)}px;--y2:${r(-50,50)}px">${P}</span>`}).join('');
+ document.getElementById('sb').innerHTML=mk(34,false);document.getElementById('sf').innerHTML=mk(10,true)}   // front stars only at the side edges, never over the list text
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
