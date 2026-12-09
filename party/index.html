@@ -1,0 +1,217 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lumi Party Decor · demo</title>
+<meta name="description" content="Demo website for a party and event decor business: pick a theme, set the guests, add decor with photos, see a live mood board and price, and book the date on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Lumi Party Decor · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Party decor demo: theme picker, guest count, decor add-ons, live mood board and price, date booking, WhatsApp.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/party/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Lumi Party Decor: sample party / event decor business (not real). Light: champagne cream, plum, gold, Christmas red; dark: night party plum with gold.
+   Feature: party builder (theme, guests, decor add-ons with photos, live mood board + price, date booking, WhatsApp). Every section has a slowly moving real photo. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#FBF5EE;--bg2:#FFFFFF;--ink:#2A1430;--ink2:#5A4560;--mut:#8E7E92;--ac:#7A2E8E;--yl:#E9B949;--rd:#C2283C;--line:rgba(42,20,48,.13);--card:rgba(255,255,255,.93);--ov:rgba(251,247,238,.6);--ov2:rgba(251,247,238,.78);--wa:#1FAF5A;--sh:0 16px 36px rgba(60,20,70,.16)}
+@media (prefers-color-scheme: dark){:root{--bg:#1C0F24;--bg2:#2A1836;--ink:#FFF6EC;--ink2:#E9D9EE;--mut:#B9A3C2;--ac:#F3C55E;--yl:#F3C55E;--rd:#FF8FA3;--line:rgba(255,255,255,.16);--card:rgba(42,24,54,.9);--ov:rgba(28,15,36,.6);--ov2:rgba(28,15,36,.8);--sh:0 16px 36px rgba(10,0,20,.5)}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Fraunces","Noto Sans Sinhala",serif;font-weight:800;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,66px)}h2{font-size:clamp(30px,4.2vw,46px)}
+h1 em,h2 em{font-style:normal;color:var(--ac);background:linear-gradient(transparent 62%,color-mix(in srgb,var(--yl) 55%,transparent) 62%)}
+@media (prefers-color-scheme: dark){h1 em,h2 em{background:none}}
+.ey{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--rd);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:580px;font-size:18px}
+.ribbon{background:var(--ac);color:#FBF7EE;font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+@media (prefers-color-scheme: dark){.ribbon{color:#1C0F24}}
+.ribbon a{text-decoration:underline;font-weight:800}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Fraunces",serif;font-weight:800;font-size:25px;white-space:nowrap;display:flex;align-items:center;gap:8px}.logo i{font-style:normal;color:var(--ac)}
+.logo b{display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,var(--yl) 60%,#b9862a);color:#2A1430;font-size:17px}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#1C0F24}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:420px){.logo{font-size:20px}header .btn{padding:9px 13px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+#top{padding:0}.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .pbg{background-image:url(../assets/party/hero.webp);filter:blur(1px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:600px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:color-mix(in srgb,var(--ac) 12%,var(--bg2));color:var(--ac)}
+.chips span.r{background:color-mix(in srgb,var(--rd) 14%,var(--bg2));color:var(--rd)}
+/* pack builder */
+.pk{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+.gr{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.gr button{min-width:52px;padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:15px;line-height:1.2}
+.gr button small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.gr button.al{padding-inline:16px;background:color-mix(in srgb,var(--rd) 12%,var(--bg2))}.st{display:flex;gap:8px;flex-wrap:wrap;margin:-6px 0 16px}.st[hidden]{display:none}.st button{padding:8px 14px;border-radius:20px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px}
+.st button.on,.gr button.on,.sl button.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 25%,transparent)}
+.ls{padding:18px 20px}.ls h3{font-family:"Fraunces","Noto Sans Sinhala";font-size:22px;margin-bottom:4px}.ls .sub{color:var(--mut);font-size:14px;margin-bottom:10px}
+.it{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px dashed var(--line);user-select:none;transition:opacity .25s}
+.it:last-child{border-bottom:0}.it img{width:56px;height:56px;border-radius:12px;object-fit:cover;flex:none;background:#eee}
+.q{display:flex;align-items:center;border:2px solid var(--line);border-radius:20px;flex:none}.q button{width:30px;height:30px;font-weight:900;font-size:18px;color:var(--ac)}.q b{min-width:22px;text-align:center;font-size:15px}
+
+.it .nm{flex:1;font-weight:700;font-size:15.5px;line-height:1.3}.it .nm small{display:block;font-weight:600;color:var(--mut);font-size:12.5px}
+.it .pr{font-weight:800;font-size:15px;white-space:nowrap;min-width:72px;text-align:right}@media(max-width:420px){.it{gap:8px}.it img{width:46px;height:46px}.it .pr{min-width:62px;font-size:14px}}
+.it.off{opacity:.5}.it.off .nm{text-decoration:line-through}
+.it.new{animation:pop .45s ease}@keyframes pop{0%{transform:translateX(-14px);opacity:0}100%{transform:none;opacity:1}}
+.sm{padding:20px;position:sticky;top:90px}
+.sm .pic{border-radius:16px;overflow:hidden;aspect-ratio:16/10;margin-bottom:14px}.sm .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.tot{font-family:"Fraunces";font-size:40px;color:var(--ac);line-height:1.1}.sv{color:#1F9D55;font-weight:800;font-size:14px}
+.sl{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.sl button{padding:9px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px;line-height:1.2}
+.sl button small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}.sl button:disabled{opacity:.45;text-decoration:line-through;cursor:not-allowed}
+.f input{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px;margin-top:6px}
+.err{color:var(--rd);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Fraunces";font-size:38px;color:var(--ac)}
+.lb{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:10px 0 4px}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tr{display:flex;gap:14px;width:max-content;animation:slide 40s linear infinite}.strip figure{margin:0;width:150px;flex:none;text-align:center;font-weight:800;font-size:13px;color:var(--ink2)}.strip img{width:150px;height:142px;border-radius:16px;object-fit:cover;display:block;margin-bottom:6px;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.stars{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}.stars.fr{z-index:3}@media(max-width:900px){.stars.fr{display:none}}
+#pack .wrap{position:relative;z-index:1}
+.sr{position:absolute;width:var(--z);height:var(--z);animation:fl var(--d) ease-in-out infinite alternate,tw var(--t) ease-in-out infinite;animation-delay:var(--dl),var(--dl)}
+.sr svg{width:100%;height:100%;display:block;fill:var(--c);filter:drop-shadow(0 0 6px var(--c))}
+@keyframes fl{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(var(--x1),var(--y1)) rotate(25deg)}100%{transform:translate(var(--x2),var(--y2)) rotate(-20deg)}}
+@keyframes tw{0%,100%{opacity:.95;scale:1}50%{opacity:.35;scale:.7}}
+@media (prefers-reduced-motion:reduce){.sr{animation:none}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Fraunces","Noto Sans Sinhala";font-size:21px;line-height:1.2;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}}
+
+/* party builder */
+.th{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}@media(max-width:700px){.th{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.th button{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;border:3px solid transparent;box-shadow:var(--sh);text-align:left}
+.th button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.th button:hover img{transform:scale(1.06)}
+.th button span{position:absolute;left:0;right:0;bottom:0;padding:22px 10px 8px;background:linear-gradient(transparent,rgba(20,5,25,.85));color:#fff;font-weight:800;font-size:15px;line-height:1.2}
+.th button span small{display:block;font-weight:600;font-size:12px;opacity:.85}
+.th button.on{border-color:var(--yl);box-shadow:0 0 0 4px color-mix(in srgb,var(--yl) 40%,transparent),var(--sh)}
+.gs{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:14px 18px;margin-bottom:16px}.gs b{font-size:15px}
+.gs input{flex:1;min-width:160px;accent-color:var(--ac)}.gs .n{font-family:"Fraunces";font-size:30px;color:var(--ac);min-width:70px;text-align:right}
+.ad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}@media(max-width:420px){.ad{grid-template-columns:minmax(0,1fr)}}
+.ad label{display:flex;gap:10px;align-items:center;padding:8px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);cursor:pointer;transition:border-color .2s}
+.ad label img{width:58px;height:58px;border-radius:12px;object-fit:cover;flex:none}.ad label span{flex:1;font-weight:800;font-size:14.5px;line-height:1.25}.ad label span small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+.ad input{width:20px;height:20px;accent-color:var(--ac);flex:none}.ad label:has(input:checked){border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.mb{display:grid;grid-template-columns:repeat(3,1fr);grid-auto-rows:70px;gap:6px;border-radius:16px;overflow:hidden;margin-bottom:14px;min-height:146px;background:color-mix(in srgb,var(--ac) 10%,var(--bg2))}
+.mb img{width:100%;height:100%;object-fit:cover;animation:mbi .5s ease}.mb img:first-child{grid-column:span 2;grid-row:span 2}@keyframes mbi{from{opacity:0;transform:scale(.9)}}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:8px 0}.cal b{font-size:11px;text-align:center;color:var(--mut)}
+.cal button{aspect-ratio:1;border-radius:10px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:13.5px}
+.cal button:disabled{opacity:.35;text-decoration:line-through;cursor:not-allowed}.cal button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+@media (prefers-color-scheme: dark){.cal button.on{color:#1C0F24}}
+.bk{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--rd) 18%,var(--bg2)) 0 5px,var(--bg2) 5px 10px)!important}
+.cf{position:fixed;inset:0;pointer-events:none;z-index:60;overflow:hidden}.cf i{position:absolute;top:-20px;width:9px;height:14px;border-radius:2px;animation:fall 1.6s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),110vh) rotate(var(--r))}}
+.lab{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:14px 0 6px}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත business එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><b>✦</b>Lumi <i>Party Decor</i></a>
+ <nav><a href="#build">Party එක හදන්න</a><a href="#work">අපේ වැඩ</a><a href="#visit">Contact</a></nav>
+ <a class="btn a" href="#build">Party හදන්න 🎉</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div><div class="stars" id="hs"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Party &amp; event decor · Colombo 🎄</span>
+  <h1>Christmas party එක <em>අපි ලස්සන කරන්නම්</em></h1>
+  <p class="lead">Theme එක තෝරන්න, කී දෙනෙක් එනවද කියන්න, ඕනේ decorations tick කරන්න. Party එක කොහොම පේනවද කියලා photos වලින් බලලා, ගාණත් එතනම දැනගන්න.</p>
+  <div class="row"><a class="btn a" href="#build">Party එක හදන්න</a><a class="btn o" href="#work">අපේ වැඩ බලන්න</a></div>
+  <div class="chips"><span>Christmas · New Year · Birthday</span><span>Setup + remove free</span><span class="r">🎄 Dec dates ඉක්මනට පිරෙනවා</span></div>
+ </div></div>
+</section>
+<div class="strip" aria-hidden="true"><div class="tr" id="tr"></div></div>
+
+<section class="pb d2" id="build"><div class="pbg" style="background-image:url(../assets/party/a_lights.webp)"></div><div class="pov o2"></div><div class="stars" id="sb"></div><div class="stars fr" id="sf"></div>
+ <div class="wrap">
+  <span class="ey">Party builder</span><h2>ඔයාගේ party එක <em>මෙතනම හදන්න</em></h2>
+  <div class="pk">
+   <div>
+    <span class="lab">1 · Theme එක</span><div class="th" id="th"></div>
+    <span class="lab">2 · කී දෙනෙක්ද?</span>
+    <div class="card gs"><b>Guests</b><input type="range" id="gu" min="10" max="150" step="5" value="40" aria-label="Guests"><span class="n" id="gn">40</span></div>
+    <span class="lab">3 · Decorations</span><div class="ad" id="ad"></div>
+   </div>
+   <div class="card sm rv">
+    <div class="mbt">ඔයාගේ party එක</div><div class="mb" id="mb"></div>
+    <span class="lb">මුළු ගාණ</span><div class="tot" id="tot">Rs 0</div><div class="sv" id="sv"></div>
+    <form id="bf" novalidate>
+     <span class="lb">දවස (December)</span><div class="cal" id="cal"></div>
+     <div class="f"><input id="nm" autocomplete="name" placeholder="ඔයාගේ නම"></div>
+     <div class="err" id="er"></div>
+     <button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් book කරන්න</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="work"><div class="pbg" style="background-image:url(../assets/party/venue2.webp)"></div><div class="pov"></div>
+ <div class="wrap rv"><span class="ey">අපේ වැඩ</span><h2>පොඩි ගෙදර party ඉඳන් <em>hall එකක් වෙනකම්</em></h2>
+  <div class="wy">
+   <div class="card"><b>🎄 Christmas parties</b><p>Office, family, school. Tree, candles, table setup ඔක්කොම.</p></div>
+   <div class="card"><b>🎈 Balloon arches</b><p>ඔයාගේ colours වලින්, නමත් එක්ක. Venue එකේදීම හදනවා.</p></div>
+   <div class="card"><b>📸 Photo corners</b><p>Fringe backdrop, props, lights. Party එකේ photos ලස්සනට එනවා.</p></div>
+  </div></div>
+</section>
+
+<section class="pb d2" id="visit"><div class="pbg" style="background-image:url(../assets/party/a_candles.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Contact</span><h2>කතා කරන්න <em>ලෑස්තියි</em></h2>
+  <div class="wy">
+   <div class="card"><b>📍 කොහෙද</b><p>Colombo, Kotte, Nugegoda වටේ (sample area)</p></div>
+   <div class="card"><b>🕘 කවදාද</b><p>හැමදාම 9:00 – 8:00 · Setup එක party එකට පැය 3කට කලින්</p></div>
+   <div class="card"><b>💬 Booking</b><p>WhatsApp: 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">Lumi Party Decor කියන්නේ sample business එකක්. ගාණවල් උදාහරණ විතරයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+n.toLocaleString('en-US'),P='../assets/party/';
+// sample prices
+const TH=[{k:'xmas',n:'Christmas party',s:'Red, gold, candles',img:'t_xmas',base:25000},{k:'ny',n:'New Year night',s:'Black, gold, balloons',img:'t_ny',base:28000},{k:'bday',n:'Birthday',s:'Balloon arch + cake table',img:'t_bday',base:18000},{k:'baby',n:'Baby shower',s:'Pastel, soft colours',img:'t_baby',base:20000}];
+const AD=[{k:'arch',n:'Balloon arch',s:'Rs 12,000',p:12000,img:'a_arch'},{k:'fringe',n:'Fringe backdrop',s:'Rs 6,500',p:6500,img:'a_fringe'},{k:'candles',n:'Table candles',s:'Rs 350 / table',p:350,per:1,img:'a_candles'},{k:'lights',n:'Fairy lights',s:'Rs 7,500',p:7500,img:'a_lights'},{k:'dessert',n:'Dessert table setup',s:'Rs 9,000',p:9000,img:'a_dessert'},{k:'booth',n:'Photo corner + props',s:'Rs 8,500',p:8500,img:'a_booth'},{k:'confetti',n:'Confetti cannons × 4',s:'Rs 4,800',p:4800,img:'a_confetti'},{k:'ny21',n:'Number balloons',s:'Rs 3,500',p:3500,img:'ny21'}];
+let th=0,gu=40,on=new Set(['arch','lights']),day=-1;
+$('th').innerHTML=TH.map((t,i)=>`<button type="button" data-i="${i}"><img src="${P+t.img}.webp" alt=""><span>${t.n}<small>${t.s}</small></span></button>`).join('');
+$('ad').innerHTML=AD.map(a=>`<label><img src="${P+a.img}.webp" alt=""><span>${a.n}<small>${a.s}</small></span><input type="checkbox" data-k="${a.k}" ${on.has(a.k)?'checked':''}></label>`).join('');
+const tables=()=>Math.ceil(gu/8);
+function sum(){const t=TH[th];let tot=t.base+gu*150;const pk=[];AD.forEach(a=>{if(on.has(a.k)){const p=a.per?a.p*tables():a.p;tot+=p;pk.push(a)}});
+ $('tot').textContent=R(tot);$('sv').textContent=`${t.n} · guests ${gu} (tables ${tables()}) · decorations ${pk.length}`;
+ $('mb').innerHTML=[`<img src="${P+t.img}.webp" alt="">`,...pk.slice(0,4).map(a=>`<img src="${P+a.img}.webp" alt="">`)].join('');
+ [...$('th').children].forEach((b,i)=>b.classList.toggle('on',i===th));return tot}
+function burst(){const c=document.createElement('div');c.className='cf';const C=['#E9B949','#C2283C','#7A2E8E','#F7D7E6','#FFFFFF'];
+ c.innerHTML=Array.from({length:50},()=>`<i style="left:${Math.random()*100}%;background:${C[Math.floor(Math.random()*C.length)]};--dx:${Math.random()*200-100}px;--r:${Math.random()*720}deg;animation-delay:${Math.random()*.4}s"></i>`).join('');
+ document.body.appendChild(c);setTimeout(()=>c.remove(),2200)}
+$('th').onclick=e=>{const b=e.target.closest('button');if(!b)return;th=+b.dataset.i;sum();burst()};
+$('gu').oninput=e=>{gu=+e.target.value;$('gn').textContent=gu;sum()};
+$('ad').onchange=e=>{const k=e.target.dataset.k;if(!k)return;e.target.checked?on.add(k):on.delete(k);sum()};
+sum();
+// December calendar: 1 Dec 2026 is a Tuesday; some dates already booked
+const BK=[5,12,13,19,20,24,25,31],today=10;
+$('cal').innerHTML=['ස','අ','බ','බ්‍ර','සි','සෙ','ඉ'].map(d=>`<b>${d}</b>`).join('')+'<span></span>'+Array.from({length:31},(_,i)=>{const d=i+1,dis=d<today||BK.includes(d);return `<button type="button" data-d="${d}" ${dis?'disabled':''} class="${BK.includes(d)?'bk':''}" title="${BK.includes(d)?'Booked':''}">${d}</button>`}).join('');
+$('cal').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=+b.dataset.d;[...$('cal').querySelectorAll('button')].forEach(x=>x.classList.toggle('on',+x.dataset.d===day));$('er').textContent=''};
+$('bf').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim();
+ if(day<0){$('er').textContent='Party එකේ දවස තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}
+ const tot=sum(),ref='LP'+String(Date.now()).slice(-4),pk=AD.filter(a=>on.has(a.k));
+ const msg=`Lumi Party Decor booking ${ref}\nනම: ${nm}\nTheme: ${TH[th].n}\nGuests: ${gu}\nDecorations: ${pk.map(a=>a.n).join(', ')||'-'}\nදවස: December ${day}\nගාණ: ${R(tot)}`;
+ const u='https://wa.me/94724996667?text='+encodeURIComponent(msg);
+ $('bf').innerHTML=`<div class="ok"><p>Booking එක හැදුවා 🎉</p><div class="ref">${ref}</div><p style="color:var(--ink2)">${TH[th].n} · December ${day}. WhatsApp open වුණේ නැත්නම් පහළ button එක ඔබන්න.</p><a class="btn w" style="margin-top:14px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;
+ burst();window.open(u,'_blank','noopener')};
+const SK=[...TH.map(t=>t.img),...AD.map(a=>a.img)];const tr=SK.map(k=>`<figure><img src="${P+k}.webp" alt=""></figure>`).join('');$('tr').innerHTML=tr+tr;
+// stars floating and twinkling around and inside the pack section (back layer behind the cards, a few in front at the card edges)
+{const C=['#E9B949','#F3C55E','#FFFFFF','#F7D7E6','#E9B949'],P='<svg viewBox="0 0 24 24"><path d="M12 0c.8 6.6 5.4 11.2 12 12-6.6.8-11.2 5.4-12 12-.8-6.6-5.4-11.2-12-12C6.6 11.2 11.2 6.6 12 0z"/></svg>',r=(a,b)=>a+Math.random()*(b-a);
+ const mk=(n,front)=>Array.from({length:n},(_,i)=>{const z=front?r(16,26):r(14,46),x=front?(i%2?r(0,4):r(95,99)):r(1,97);return `<span class="sr" style="left:${x}%;top:${r(2,96)}%;--z:${z}px;--c:${C[Math.floor(r(0,C.length))]};--d:${r(5,11)}s;--t:${r(1.6,3.6)}s;--dl:-${r(0,8)}s;--x1:${r(-40,40)}px;--y1:${r(-50,50)}px;--x2:${r(-40,40)}px;--y2:${r(-50,50)}px">${P}</span>`}).join('');
+ document.getElementById('sb').innerHTML=mk(34,false);document.getElementById('hs').innerHTML=mk(22,false);document.getElementById('sf').innerHTML=mk(10,true)}   // front stars only at the side edges, never over the list text
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
