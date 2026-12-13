@@ -1,0 +1,302 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://rodrigos-studio.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Kumbuk Home Furniture · demo</title>
+<meta name="description" content="Demo website for a furniture shop: build a living room set (sofa, fabric, coffee table, armchair, rug), check it fits your room on a live floor plan, pick an easy payment plan and a delivery day, order on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Kumbuk Home Furniture · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Furniture shop demo: living room set builder, room fit floor plan, instalment plans, delivery days, WhatsApp order.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/furniture/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Kumbuk Home Furniture: sample Maharagama furniture shop (not real). Light: warm linen, walnut, sage, brass; dark: espresso night with brass.
+   Feature: living room set builder + "will it fit?" floor plan drawn to scale from the room size + instalment plans + delivery days + WhatsApp.
+   Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#F7F2EA;--bg2:#FFFFFF;--ink:#2A1D14;--ink2:#5A4636;--mut:#8D7764;--ac:#7A4528;--sg:#4F6B4C;--br:#B88A3E;--line:rgba(42,29,20,.13);--card:rgba(255,255,255,.93);--ov:rgba(247,242,234,.56);--ov2:rgba(247,242,234,.84);--wa:#1FAF5A;--sh:0 16px 36px rgba(70,40,20,.15);--bad:#C0392B;--floor:#EFE4D2;--wall:#5A4636}
+@media (prefers-color-scheme: dark){:root{--bg:#17110D;--bg2:#251B15;--ink:#F6EDE2;--ink2:#E3D2C0;--mut:#B49C86;--ac:#E2B46A;--sg:#9CC49A;--br:#E2B46A;--line:rgba(255,255,255,.15);--card:rgba(37,27,21,.9);--ov:rgba(23,17,13,.6);--ov2:rgba(23,17,13,.84);--sh:0 16px 36px rgba(0,0,0,.5);--bad:#FF7A6B;--floor:#2E241C;--wall:#E3D2C0}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"DM Serif Display","Noto Sans Sinhala",serif;font-weight:400;line-height:1.12;text-wrap:balance}
+h1{font-size:clamp(38px,5.8vw,68px)}h2{font-size:clamp(30px,4.2vw,46px)}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+.ey{display:inline-block;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--sg);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:580px;font-size:18px}
+.ribbon{background:var(--ac);color:#FFF8EE;font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+@media (prefers-color-scheme: dark){.ribbon{color:#17110D}}
+.ribbon a{text-decoration:underline;font-weight:800}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"DM Serif Display",serif;font-size:26px;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;color:var(--ac)}
+.logo b{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#A8683E,#6B3A20);color:#FBE9CF;font-size:17px}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#17110D}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:21px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/furniture/hero.webp);filter:blur(.5px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:610px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:color-mix(in srgb,var(--sg) 12%,var(--bg2));color:var(--sg)}
+.chips span.r{background:color-mix(in srgb,var(--ac) 12%,var(--bg2));color:var(--ac)}
+/* floating dust in the light */
+.dust{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.dust i{position:absolute;bottom:-10px;border-radius:50%;background:radial-gradient(circle,rgba(255,226,170,.95),rgba(255,210,140,0) 70%);animation:up var(--d) linear infinite;animation-delay:var(--dl)}
+@keyframes up{to{transform:translate(var(--dx),-110vh)}}
+@media (prefers-reduced-motion:reduce){.dust{display:none}}
+#set .wrap{position:relative;z-index:1}
+.pk{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;letter-spacing:0;font-size:13px}
+@media (prefers-color-scheme: dark){.lab b{color:#17110D}}
+.sf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:700px){.sf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.sf button{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:4/5;border:3px solid transparent;box-shadow:var(--sh);text-align:left}
+.sf button img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}.sf button:hover img{transform:scale(1.06)}
+.sf button span{position:absolute;left:0;right:0;bottom:0;padding:26px 9px 8px;background:linear-gradient(transparent,rgba(25,12,5,.9));color:#fff;font-weight:800;font-size:14px;line-height:1.2}
+.sf button span small{display:block;font-weight:600;font-size:11.5px;opacity:.9}
+.sf button.on{border-color:var(--br);box-shadow:0 0 0 4px color-mix(in srgb,var(--br) 45%,transparent),var(--sh)}
+.row2{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.pill{padding:9px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px;line-height:1.2;text-align:left}
+.pill small{display:block;color:var(--mut);font-size:11.5px;font-weight:700}
+.pill.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.pill:disabled{opacity:.42;text-decoration:line-through;cursor:not-allowed}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.2)}
+.ad{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}@media(max-width:700px){.ad{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ad button{position:relative;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:var(--bg2);text-align:left;transition:transform .12s}
+.ad button:active{transform:scale(.97)}
+.ad img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.ad span{display:block;padding:7px 9px 9px;font-weight:800;font-size:13.5px;line-height:1.2}.ad span small{display:block;color:var(--mut);font-weight:700;font-size:12px}
+.ad button:after{content:"+";position:absolute;right:7px;top:7px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.92);color:var(--ac);font-weight:900;font-size:18px;box-shadow:0 4px 10px rgba(0,0,0,.2);transition:background .2s,transform .2s}
+.ad button.on{border-color:var(--sg);box-shadow:0 0 0 3px color-mix(in srgb,var(--sg) 30%,transparent)}
+.ad button.on:after{content:"✓";background:var(--sg);color:#fff;transform:rotate(360deg)}
+/* room fit */
+.fit{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:start}@media(max-width:700px){.fit{grid-template-columns:minmax(0,1fr)}}
+.plan{padding:14px;border-radius:20px;background:var(--bg2);border:1px solid var(--line)}
+.plan svg{display:block;width:100%;height:auto}
+.sl{margin-bottom:12px}.sl label{display:flex;justify-content:space-between;font-weight:800;font-size:14px}.sl label b{font-family:"DM Serif Display";font-weight:400;font-size:22px;color:var(--ac)}
+.sl input{width:100%;accent-color:var(--ac)}
+.verdict{padding:12px 14px;border-radius:14px;font-weight:800;font-size:14.5px;line-height:1.4;background:color-mix(in srgb,var(--sg) 14%,var(--bg2));color:var(--sg)}
+.verdict.bad{background:color-mix(in srgb,var(--bad) 12%,var(--bg2));color:var(--bad)}
+.verdict small{display:block;font-weight:700;font-size:12.5px;color:var(--ink2);margin-top:3px}
+.dy{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}@media(max-width:560px){.dy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dy button{padding:10px 6px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:center;line-height:1.15}
+.dy button b{display:block;font-family:"DM Serif Display";font-weight:400;font-size:23px}.dy button small{display:block;font-size:11.5px;font-weight:800;color:var(--sg);margin-top:3px}
+.dy button.lo small{color:var(--bad)}.dy button:disabled{opacity:.45;cursor:not-allowed}.dy button:disabled small{color:var(--mut)}
+.dy button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 10%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.sm{padding:20px;position:sticky;top:90px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.thumbs{display:flex;gap:6px;margin:4px 0 8px;flex-wrap:wrap}.thumbs img{width:46px;height:46px;border-radius:10px;object-fit:cover}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap}
+.ln.off b{color:var(--sg)}
+.tot{font-family:"DM Serif Display";font-size:40px;color:var(--ac);line-height:1.1;margin-top:10px}
+.mo{font-weight:800;color:var(--ink2);font-size:15px}
+.lb{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+.f input[type=text]{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"DM Serif Display";font-size:38px;color:var(--ac)}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tr{display:flex;gap:14px;width:max-content;animation:slide 44s linear infinite}.strip img{width:190px;height:142px;border-radius:16px;object-fit:cover;display:block;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"DM Serif Display","Noto Sans Sinhala";font-weight:400;font-size:23px;line-height:1.2;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}.strip .tr{animation:none}}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත business එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><b>K</b>Kumbuk <i>Home</i></a>
+ <nav><a href="#set">Set එක හදන්න</a><a href="#made">අපේ වැඩපොළ</a><a href="#visit">Showroom</a></nav>
+ <a class="btn a" href="#set">Set එක හදන්න 🛋️</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div><div class="dust" id="d1"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Furniture showroom · Maharagama</span>
+  <h1>ගෙදරට ගැලපෙන <em>sofa එක</em>, කලින්ම බලන්න</h1>
+  <p class="lead">Sofa එකයි coffee table එකයි තෝරන්න. ඔයාගේ කාමරේ size එක දාලා, ඒවා ඇතුළට fit වෙනවද කියලා floor plan එකෙන්ම බලන්න. ඊට පස්සේ වාරික plan එකකුයි delivery දවසකුයි තෝරලා WhatsApp කරන්න.</p>
+  <div class="row"><a class="btn a" href="#set">Living room set එක හදන්න</a><a class="btn o" href="#made">අපේ වැඩපොළ</a></div>
+  <div class="chips"><span>Teak · Mahogany · Kumbuk</span><span>Free delivery + fitting</span><span class="r">🎄 Christmas 10% off</span></div>
+ </div></div>
+</section>
+<div class="strip" aria-hidden="true"><div class="tr" id="tr"></div></div>
+
+<section class="pb d2" id="set"><div class="pbg" style="background-image:url(../assets/furniture/bg_room.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Living room set builder</span><h2>ඔයාගේ set එක <em>මෙතනම හදන්න</em></h2>
+  <div class="pk">
+   <div>
+    <div class="lab"><b>1</b>Sofa එක</div>
+    <div class="sf" id="sf"></div>
+    <div class="row2" id="fb"></div>
+
+    <div class="lab"><b>2</b>ඒ එක්ක ගන්න</div>
+    <div class="ad" id="ad"></div>
+
+    <div class="lab"><b>3</b>කාමරේට fit වෙනවද?</div>
+    <div class="fit" id="fitw">
+     <div class="plan"><svg id="pl" viewBox="0 0 400 300" role="img" aria-label="Floor plan"></svg></div>
+     <div>
+      <div class="sl"><label for="rl">කාමරේ දිග<b id="rlv"></b></label><input type="range" id="rl" min="8" max="22" step="0.5" value="14"></div>
+      <div class="sl"><label for="rw">කාමරේ පළල<b id="rwv"></b></label><input type="range" id="rw" min="7" max="18" step="0.5" value="11"></div>
+      <div class="verdict" id="vd"></div>
+     </div>
+    </div>
+
+    <div class="lab"><b>4</b>ගෙවන විදිය</div>
+    <div class="row2" id="py" style="margin-top:0"></div>
+
+    <div class="lab"><b>5</b>Delivery දවස</div>
+    <div class="dy" id="dy"></div>
+   </div>
+   <div class="card sm rv">
+    <div class="mbt">ඔයාගේ set එක</div>
+    <div id="sl"></div>
+    <div class="tot" id="tot">Rs 0</div><div class="mo" id="mo"></div>
+    <form id="of" novalidate>
+     <span class="lb">ඔයාගේ නම</span><div class="f"><input type="text" id="nm" autocomplete="name" placeholder="නම"></div>
+     <div class="err" id="er"></div>
+     <button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් order කරන්න</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="made"><div class="pbg" style="background-image:url(../assets/furniture/bg_workshop.webp)"></div><div class="pov"></div><div class="dust" id="d2"></div>
+ <div class="wrap rv"><span class="ey">අපේ වැඩපොළ</span><h2>Maharagama වැඩපොළේ <em>අතින්ම හදනවා</em></h2>
+  <div class="wy">
+   <div class="card"><b>🪵 හොඳ ලී විතරයි</b><p>Teak, mahogany, kumbuk. හොඳට වේලපු ලී විතරයි. ඒ නිසා කාලයක් ගියත් ඇද වෙන්නේ නෑ, පැලෙන්නෙත් නෑ.</p></div>
+   <div class="card"><b>📐 ඕන size එකට</b><p>කාමරේට sofa එක පොඩ්ඩක් ලොකු වැඩිද? ඔයාට ඕන දිගට හදලා දෙනවා. කාමරේ size එක WhatsApp කරන්න.</p></div>
+   <div class="card"><b>🛡️ අවුරුදු 5 warranty</b><p>Frame එකට අවුරුදු 5ක warranty එකක්. Cushion එකට අවුරුද්දයි. Fabric එක පස්සේ මාරු කරන්නත් පුළුවන්.</p></div>
+  </div></div>
+</section>
+
+<section class="pb d2" id="del"><div class="pbg" style="background-image:url(../assets/furniture/bg_bed.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Delivery</span><h2>ගෙදරටම ගෙනත් <em>සවි කරලා දෙනවා</em></h2>
+  <div class="wy">
+   <div class="card"><b>🚚 Free delivery</b><p>Maharagama ඉඳන් km 15ක් ඇතුළත free. ඊට එහාට km එකකට Rs 60යි.</p></div>
+   <div class="card"><b>🔧 Fitting එකත් එක්කම</b><p>අපේ කට්ටිය ගෙදරට ඇවිත් සවි කරලා, පරණ packing එකත් අරන් යනවා.</p></div>
+   <div class="card"><b>💳 0% වාරික</b><p>මාස 3ට පොලියක් නෑ. මාස 6ට, 12ට පොඩි ගාණක් එකතු වෙනවා. Card එකකින් හරි bank transfer එකකින් හරි ගෙවන්න පුළුවන්.</p></div>
+  </div></div>
+</section>
+
+<section class="pb" id="visit"><div class="pbg" style="background-image:url(../assets/furniture/bg_carve.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Showroom</span><h2>ඇවිත් <em>වාඩිවෙලා බලන්න</em></h2>
+  <div class="wy">
+   <div class="card"><b>📍 කොහෙද</b><p>High Level Road, Maharagama (sample address)</p></div>
+   <div class="card"><b>🕘 කවදාද</b><p>හැමදාම 9:00 – 7:00 · Dec 25 වහලා</p></div>
+   <div class="card"><b>💬 Orders</b><p>WhatsApp: 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">Kumbuk Home කියන්නේ sample business එකක්. ගාණවල් උදාහරණ විතරයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/furniture/';
+// sample prices; sizes in feet (width x depth)
+const SF=[{n:'Kelani 3-seater',s:'Grey linen',img:'s_grey',w:7,d:3,p:145000},{n:'Diyawanna 3-seater',s:'Ink blue',img:'s_teal',w:6.5,d:3,p:158000},{n:'Ella 2-seater',s:'Cream',img:'s_cream',w:5,d:3,p:98000},{n:'Horton 3-seater',s:'Green velvet',img:'s_green',w:7,d:3,p:189000},{n:'Sinharaja L-sofa',s:'Corner sofa',img:'s_l',w:9,d:7,p:265000,L:1}];
+const FB=[{n:'Linen',c:'#CFC6B8',x:0},{n:'Velvet',c:'#2F5D4E',x:.12},{n:'Leatherette',c:'#6B4A35',x:.08}];
+const AD=[{k:'coffee',n:'Teak coffee table',img:'a_coffee',w:3.5,d:2,p:38000},{k:'wing',n:'Wing armchair',img:'a_wing',w:2.8,d:2.8,p:54000},{k:'side',n:'Side table',img:'a_side',w:1.5,d:1.5,p:14500},{k:'rug',n:'Rug 7×5',img:'a_rug',w:7,d:5,p:22000},{k:'lamp',n:'Brass lamp',img:'a_lamp',w:1.2,d:1.2,p:9800}];
+const PY=[{n:'එකපාරටම',s:'Christmas 10% off',m:1,x:-.10},{n:'මාස 3',s:'0% පොලී',m:3,x:0},{n:'මාස 6',s:'+3%',m:6,x:.03},{n:'මාස 12',s:'+6%',m:12,x:.06}];
+// delivery days (today Dec 14): lorry slots left, 0 = full
+const DY={16:3,17:0,18:2,19:4,20:0,21:3,22:1,23:2,24:0,26:5},WD=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+let sf=0,fb=0,on={coffee:1,rug:1},py=1,day=0,L=14,W=11;
+$('sf').innerHTML=SF.map((s,i)=>`<button type="button" data-i="${i}"><img src="${P+s.img}.webp" alt=""><span>${s.n}<small>${s.s} · ${s.w}×${s.d} ft</small></span></button>`).join('');
+$('ad').innerHTML=AD.map(a=>`<button type="button" data-k="${a.k}"><img src="${P+a.img}.webp" alt=""><span>${a.n}<small>${R(a.p)}</small></span></button>`).join('');
+$('py').innerHTML=PY.map((p,i)=>`<button type="button" class="pill" data-i="${i}">${p.n}<small>${p.s}</small></button>`).join('');
+$('dy').innerHTML=Object.entries(DY).map(([d,n])=>{const w=WD[new Date(2026,11,+d).getDay()];return `<button type="button" data-d="${d}" ${n?'':'disabled'} class="${n&&n<=1?'lo':''}"><span style="font-size:12px;font-weight:800;color:var(--mut)">${w}</span><b>${d}</b><small>${n?(n<=1?'lorry 1යි':'lorry '+n):'පිරිලා'}</small></button>`}).join('');
+const ad=k=>AD.find(a=>a.k===k);
+// floor plan: room LxW ft, sofa on the bottom wall, coffee table + rug in front, armchair on the right, side table + lamp at the sofa ends
+function plan(){
+ const s=SF[sf],pad=16,vw=400,vh=Math.round(pad*2+(vw-pad*2)*W/L),k=(vw-pad*2)/L;$('pl').setAttribute('viewBox',`0 0 ${vw} ${vh}`);
+ const X=f=>pad+f*k,Y=f=>pad+f*k,css=getComputedStyle(document.documentElement),C=v=>css.getPropertyValue(v).trim();
+ const items=[],bad=[];let msgs=[];
+ // sofa
+ const cx=L/2,sw=s.w,sd=s.d;let sx=cx-sw/2;if(s.L)sx=Math.max(.3,cx-sw/2);
+ const sy=W-sd-.3;items.push({n:'sofa',x:sx,y:s.L?W-.3-sd:sy,w:sw,d:sd,L:s.L,c:FB[fb].c});
+ let left=sx,right=sx+sw;
+ if(on.side){items.push({n:'side',x:right+.2,y:W-.3-1.5,w:1.5,d:1.5});right+=1.7}
+ if(on.lamp){items.push({n:'lamp',x:left-1.4,y:W-.3-1.2,w:1.2,d:1.2,r:1});left-=1.4}
+ const front=s.L?W-.3-3:sy; // the seat line facing the room
+ if(on.rug){const rx=cx-3.5+(s.L?1:0);items.unshift({n:'rug',x:rx,y:front-5+.6,w:7,d:5,rug:1})}
+ if(on.coffee){items.push({n:'coffee',x:cx-1.75+(s.L?1:0),y:front-1.5-2,w:3.5,d:2})}
+ if(on.wing){items.push({n:'wing',x:cx+(s.L?1:0)+1.75+1,y:front-1.5-2.4,w:2.8,d:2.8})}
+ // checks
+ const minX=Math.min(...items.map(i=>i.x)),maxX=Math.max(...items.map(i=>i.x+i.w)),minY=Math.min(...items.filter(i=>!i.rug).map(i=>i.y));
+ items.forEach(i=>{if(i.x<0||i.x+i.w>L||i.y<0)i.bad=1});
+ const walk=minY;   // free floor in front of the set (door side)
+ const sideGap=Math.min(minX,L-maxX);
+ let okk=!items.some(i=>i.bad)&&walk>=2.5;
+ // svg
+ const g=[];
+ g.push(`<rect x="${X(0)}" y="${Y(0)}" width="${L*k}" height="${W*k}" fill="${C('--floor')}" stroke="${C('--wall')}" stroke-width="5"/>`);
+ g.push(`<path d="M${X(L-3.4)} ${Y(0)} h${2.8*k}" stroke="${C('--floor')}" stroke-width="7"/><path d="M${X(L-3.4)} ${Y(0)} a${2.8*k} ${2.8*k} 0 0 0 ${2.8*k} ${2.8*k}" fill="none" stroke="${C('--mut')}" stroke-width="1.5" stroke-dasharray="4 3"/><text x="${X(L-2)}" y="${Y(0)+13}" font-size="11" text-anchor="middle" fill="${C('--mut')}" font-weight="800">දොර</text>`);
+ // walkway band
+ if(walk>0)g.push(`<rect x="${X(.15)}" y="${Y(.15)}" width="${(L-.3)*k}" height="${Math.max(0,walk-.3)*k}" fill="${okk?C('--sg'):C('--bad')}" opacity=".12" rx="6"/><text x="${X(L/2)}" y="${Y(Math.max(.9,walk/2))+4}" font-size="12" text-anchor="middle" fill="${okk?C('--sg'):C('--bad')}" font-weight="800">ඇවිදින්න ඉඩ ${walk.toFixed(1)} ft</text>`);
+ const lab={coffee:'Table',wing:'Chair',side:'',lamp:'',rug:'Rug',sofa:s.n.split(' ')[0]};
+ items.forEach(i=>{const st=i.bad?C('--bad'):C('--wall'),fill=i.rug?'url(#rugp)':i.n==='sofa'?i.c:i.n==='coffee'?'#9A6A3E':i.n==='wing'?'#6B4A35':i.n==='side'?'#D9C29A':'#C9A04E';
+  if(i.L){g.push(`<path d="M${X(i.x)} ${Y(W-.3)} v${-i.d*k} h${2.6*k} v${(i.d-2.6)*k} h${(i.w-2.6)*k} v${2.6*k} z" fill="${fill}" stroke="${st}" stroke-width="${i.bad?3:1.5}" rx="6"/>`)}
+  else g.push(`<rect x="${X(i.x)}" y="${Y(i.y)}" width="${i.w*k}" height="${i.d*k}" rx="${i.r?i.w*k/2:i.rug?4:7}" fill="${fill}" stroke="${st}" stroke-width="${i.bad?3:1.5}" ${i.rug?'opacity=".9"':''}/>`);
+  if(i.n==='sofa'&&!i.L)g.push(`<rect x="${X(i.x+.35)}" y="${Y(i.y+.35)}" width="${(i.w-.7)*k}" height="${(i.d-1.1)*k}" rx="5" fill="rgba(255,255,255,.18)"/>`);
+  const t=lab[i.n];if(t)g.push(`<text x="${X(i.x+i.w/2)}" y="${Y(i.y+(i.L?i.d-1.2:i.d/2))+4}" font-size="11.5" text-anchor="middle" fill="${i.n==='rug'||(i.n==='sofa'&&fb===0)?'#3A2414':'#fff'}" font-weight="800">${t}</text>`)});
+ g.push(`<text x="${X(L/2)}" y="${Y(W)+13}" font-size="11" text-anchor="middle" fill="${C('--mut')}" font-weight="800">${L} ft</text><text x="${X(0)-5}" y="${Y(W/2)}" font-size="11" text-anchor="middle" fill="${C('--mut')}" font-weight="800" transform="rotate(-90 ${X(0)-5} ${Y(W/2)})">${W} ft</text>`);
+ $('pl').innerHTML=`<defs><pattern id="rugp" width="10" height="10" patternUnits="userSpaceOnUse"><rect width="10" height="10" fill="#C9A27A"/><path d="M0 5h10M5 0v10" stroke="#A8693A" stroke-width="1.2" opacity=".5"/></pattern></defs>`+g.join('');
+ const v=$('vd');v.classList.toggle('bad',!okk);
+ if(okk)v.innerHTML=`✓ හරියටම fit වෙනවා<small>ඉස්සරහින් ඇවිදින්න අඩි ${walk.toFixed(1)}ක ඉඩක් තියෙනවා. පැත්තකින් අඩි ${Math.max(0,sideGap).toFixed(1)}ක් ඉතුරුයි.</small>`;
+ else if(items.some(i=>i.bad))v.innerHTML=`✕ කාමරේට ලොකු වැඩියි<small>රතු පාටින් තියෙන ඒවා ඇතුළට යන්නේ නෑ. පොඩි sofa එකක් තෝරන්න, නැත්නම් add-on එකක් අයින් කරන්න.</small>`;
+ else v.innerHTML=`! ඇවිදින්න ඉඩ මදි<small>ඉස්සරහින් අඩි ${walk.toFixed(1)}යි තියෙන්නේ (අඩුම අඩි 2.5ක් ඕන). Rug එක හරි armchair එක හරි අයින් කරලා බලන්න.</small>`;
+ return okk}
+function draw(){
+ [...$('sf').children].forEach((b,i)=>b.classList.toggle('on',i===sf));
+ $('fb').innerHTML=FB.map((f,i)=>`<button type="button" class="pill ${i===fb?'on':''}" data-i="${i}"><span class="sw" style="background:${f.c}"></span>${f.n}<small>${f.x?'+'+Math.round(f.x*100)+'%':'මුල් ගාණ'}</small></button>`).join('');
+ [...$('ad').children].forEach(b=>b.classList.toggle('on',!!on[b.dataset.k]));
+ [...$('py').children].forEach((b,i)=>b.classList.toggle('on',i===py));
+ [...$('dy').children].forEach(b=>b.classList.toggle('on',+b.dataset.d===day));
+ $('rlv').textContent=L+' ft';$('rwv').textContent=W+' ft';
+ const fits=plan();
+ const s=SF[sf],Lst=[];let sub=0;
+ const sp=s.p*(1+FB[fb].x);sub+=sp;Lst.push([`${s.n} · ${FB[fb].n}`,sp]);
+ AD.forEach(a=>{if(on[a.k]){sub+=a.p;Lst.push([a.n,a.p])}});
+ const p=PY[py],adj=sub*p.x,tot=sub+adj;
+ $('sl').innerHTML=`<div class="thumbs"><img src="${P+s.img}.webp" alt="">${AD.filter(a=>on[a.k]).map(a=>`<img src="${P+a.img}.webp" alt="">`).join('')}</div>`
+  +Lst.map(l=>`<div class="ln"><span>${l[0]}</span><b>${R(l[1])}</b></div>`).join('')
+  +(adj?`<div class="ln ${adj<0?'off':''}"><span>${adj<0?'Christmas 10% off':'වාරික ගාස්තුව'}</span><b>${adj<0?'− ':'+ '}${R(Math.abs(adj))}</b></div>`:'')
+  +`<div class="ln"><span>Delivery + fitting</span><b style="color:var(--sg)">Free</b></div><div class="ln"><span>Delivery දවස</span><b>${day?'Dec '+day:'තෝරලා නෑ'}</b></div><div class="ln"><span>කාමරේ</span><b>${L}×${W} ft ${fits?'✓':'⚠'}</b></div>`;
+ $('tot').textContent=R(tot);$('mo').textContent=p.m>1?`මාසෙකට ${R(tot/p.m)} × ${p.m}`:'එකපාරටම ගෙවනවා';
+ return {tot,Lst,p,fits}}
+$('sf').onclick=e=>{const b=e.target.closest('button');if(!b)return;sf=+b.dataset.i;draw();pop(b)};
+$('fb').onclick=e=>{const b=e.target.closest('button');if(!b)return;fb=+b.dataset.i;draw()};
+$('ad').onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.k]=on[b.dataset.k]?0:1;draw();if(on[b.dataset.k])pop(b)};
+$('py').onclick=e=>{const b=e.target.closest('button');if(!b)return;py=+b.dataset.i;draw()};
+$('dy').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=+b.dataset.d;$('er').textContent='';draw()};
+$('rl').oninput=e=>{L=+e.target.value;draw()};$('rw').oninput=e=>{W=+e.target.value;draw()};
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+function pop(el){const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ c.innerHTML=Array.from({length:22},()=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:7px;height:7px;border-radius:2px;background:${Math.random()<.5?'#E2B46A':'#9A6A3E'};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px) rotate(200deg)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;draw();
+$('of').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim();
+ if(!day){$('er').textContent='Delivery දවස තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}
+ const {tot,Lst,p,fits}=draw(),ref='KH'+String(Date.now()).slice(-4);
+ const msg=`Kumbuk Home order ${ref}\nනම: ${nm}\n${Lst.map(l=>`${l[0]}: ${R(l[1])}`).join('\n')}\nකාමරේ: ${L}×${W} ft (${fits?'fit වෙනවා':'check කරන්න'})\nගෙවන්නේ: ${p.n}${p.m>1?' · මාසෙකට '+R(tot/p.m):''}\nDelivery: December ${day}\nමුළු ගාණ: ${R(tot)}`;
+ const u='https://wa.me/94724996667?text='+encodeURIComponent(msg);
+ $('of').innerHTML=`<div class="ok"><p>Order එක හැදුවා 🛋️</p><div class="ref">${ref}</div><p style="color:var(--ink2)">December ${day} · ${R(tot)}. WhatsApp open වුණේ නැත්නම් පහළ button එක ඔබන්න.</p><a class="btn w" style="margin-top:14px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;
+ pop($('tot'));window.open(u,'_blank','noopener')};
+const SK=['s_grey','a_coffee','s_green','a_wing','s_teal','a_rug','s_cream','a_side','s_l','a_lamp'];const st=SK.map(k=>`<img src="${P+k}.webp" alt="">`).join('');$('tr').innerHTML=st+st;
+{const r=(a,b)=>a+Math.random()*(b-a),mk=n=>Array.from({length:n},()=>{const z=r(3,9);return `<i style="left:${r(0,100)}%;width:${z}px;height:${z}px;--d:${r(12,26)}s;--dl:-${r(0,26)}s;--dx:${r(-80,80)}px;opacity:${r(.35,.85)}"></i>`}).join('');$('d1').innerHTML=mk(40);$('d2').innerHTML=mk(28)}
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
