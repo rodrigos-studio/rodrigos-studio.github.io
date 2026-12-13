@@ -142,6 +142,10 @@ section{padding-block:52px}
 .work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:1000px){.work{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.work{grid-template-columns:minmax(0,1fr)}}
+.work.clip>.case:nth-child(n+8){display:none}
+.morew{display:flex;justify-content:center;margin-top:26px}
+.morew[hidden]{display:none}
+.morew .btn{gap:10px}.morew .btn b{display:inline-grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:99px;background:var(--accent);color:var(--paper);font-size:14px}
 .case{background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .shot{height:190px;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
 .shot.kopi{background:#F6FAF9;display:grid;grid-template-columns:1.1fr 1fr;gap:14px;padding:22px}
@@ -749,7 +753,7 @@ footer{padding-block:28px 36px;color:var(--ink-2);font-size:14px;font-family:var
           <p class="tp">හැම එකම වැඩ කරන demo. Phone එකෙන් open කරලා ඕඩර් එකක් හරි booking එකක් හරි දාලා බලන්න. ඔබේ කඩේට ගැලපෙන style එක තෝරන්න.</p>
         </div>
       </div>
-      <div class="work">
+      <div class="work" id="work-grid">
         <article class="case wide">
           <div class="shot kh" aria-hidden="true">
             <div class="nv"><div class="t">Kumbuk Home<small>FURNITURE · MAHARAGAMA</small></div><div class="s">Sofa එක තෝරලා,<br>කාමරේට fit වෙනවද බලන්න.</div><span class="ok">✓ 15×12 ft · fit වෙනවා</span></div>
@@ -1057,6 +1061,7 @@ footer{padding-block:28px 36px;color:var(--ink-2);font-size:14px;font-family:var
           </div>
         </article>
       </div>
+      <div class="morew" id="morew" hidden><button type="button" class="btn btn-line" id="moreb" aria-controls="work-grid" aria-expanded="false"></button></div>
     </div>
   </section>
 
@@ -1704,5 +1709,13 @@ function run(imgs) {
 })();
 </script>
 
+<script>
+// Demos: show the newest (big card) + 6, the rest behind "show more"
+(()=>{const g=document.getElementById('work-grid'),w=document.getElementById('morew'),b=document.getElementById('moreb');if(!g||!w||!b)return;
+ const n=g.querySelectorAll(':scope>.case').length-7;if(n<=0)return;
+ const set=open=>{g.classList.toggle('clip',!open);b.setAttribute('aria-expanded',open);b.innerHTML=open?'අඩුවෙන් පෙන්නන්න ↑':`තව demos බලන්න <b>${n}</b> ↓`};
+ set(false);w.hidden=false;
+ b.addEventListener('click',()=>{const open=g.classList.contains('clip');set(open);if(!open){const y=w.getBoundingClientRect().top+scrollY-innerHeight*.6;scrollTo({top:y,behavior:'smooth'})}})})();
+</script>
 </body>
 </html>
