@@ -120,7 +120,7 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
  <div class="wrap"><div class="card ic rv">
   <span class="ey">Dental clinic · Nugegoda</span>
   <h1>දත් වලට <em>බය නැතුව</em> එන්න</h1>
-  <p class="lead">කරන්න ඕන treatment එක තෝරන්න. ගාණ කීයක් විතර යනවද, කී පාරක් එන්න ඕනද කියලා එතනම පේනවා. ඊට පස්සේ dentist කෙනෙක්ව තෝරලා, සතියේ free වෙලාවක් අරන් WhatsApp එකෙන් book කරන්න.</p>
+  <p class="lead">කරන්න ඕන treatment එක තෝරන්න. ගාණ කීයක් විතර යනවද, clinic එකට කී දවසක් එන්න ඕනද කියලා එතනම පේනවා. ඊට පස්සේ dentist කෙනෙක්ව තෝරලා, සතියේ free වෙලාවක් අරන් WhatsApp එකෙන් book කරන්න.</p>
   <div class="row"><a class="btn a" href="#book">Appointment එකක් ගන්න</a><a class="btn o" href="#care">අපි ගැන</a></div>
   <div class="chips"><span>Check-up · Cleaning · Braces · Implants</span><span>හවස 8 වෙනකම් open</span><span class="r">🎄 December: පළවෙනි check-up එක free</span></div>
  </div></div>
@@ -168,7 +168,7 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
 <section class="pb d2" id="smile"><div class="pbg" style="background-image:url(../assets/dental/bg_patient.webp)"></div><div class="pov o2"></div>
  <div class="wrap rv"><span class="ey">ගාණ කලින්ම දන්නවා</span><h2>Bill එක දැක්කම <em>බය වෙන්න එපා</em></h2>
   <div class="wy">
-   <div class="card"><b>📋 ගාණ කලින්ම කියනවා</b><p>Treatment එක පටන් ගන්න කලින් x-ray එක බලලා, හරියටම ගාණයි කී පාරක් එන්න ඕනද කියලයි ලියලා දෙනවා.</p></div>
+   <div class="card"><b>📋 ගාණ කලින්ම කියනවා</b><p>Treatment එක පටන් ගන්න කලින් x-ray එක බලලා, හරියටම ගාණයි clinic එකට කී දවසක් එන්න ඕනද කියලයි ලියලා දෙනවා.</p></div>
    <div class="card"><b>💳 වාරික වලට</b><p>Braces, implants වගේ ලොකු treatments මාස 6ට හරි 12ට හරි බෙදලා ගෙවන්න පුළුවන්.</p></div>
    <div class="card"><b>📲 Reminder එකක් එනවා</b><p>Appointment එකට කලින් දවසේ WhatsApp reminder එකක් එවනවා. අමතක වෙන්නේ නෑ.</p></div>
   </div></div>
@@ -189,12 +189,12 @@ footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;bor
 {
 const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/dental/';
 // sample prices (Rs) with number of visits; check-up is free in December (first visit)
-const TR=[{k:'chk',n:'Check-up + x-ray',img:'t_checkup',lo:2500,hi:2500,v:1,vt:'පාරක් · විනාඩි 20',free:1},
- {k:'cln',n:'Cleaning (scaling)',img:'t_cleaning',lo:4500,hi:6000,v:1,vt:'පාරක් · විනාඩි 40'},
- {k:'fil',n:'Filling (දතේ පාටට)',img:'t_treatment',lo:5000,hi:9000,v:1,vt:'දතකට පාරක්'},
- {k:'wht',n:'Teeth whitening',img:'t_whitening',lo:25000,hi:35000,v:2,vt:'පාරවල් 2ක්'},
- {k:'brc',n:'Braces consult',img:'t_smile',lo:3000,hi:3000,v:1,vt:'පාරක් · plan එක එදාම'},
- {k:'imp',n:'Dental implant',img:'t_implant',lo:150000,hi:220000,v:3,vt:'පාරවල් 3ක් · මාස 3–4'}];
+const TR=[{k:'chk',n:'Check-up + x-ray',img:'t_checkup',lo:2500,hi:2500,v:1,vt:'එක දවසයි',free:1},
+ {k:'cln',n:'Cleaning (scaling)',img:'t_cleaning',lo:4500,hi:6000,v:1,vt:'එක දවසයි'},
+ {k:'fil',n:'Filling (දතේ පාටට)',img:'t_treatment',lo:5000,hi:9000,v:1,vt:'දතකට එක දවසයි'},
+ {k:'wht',n:'Teeth whitening',img:'t_whitening',lo:25000,hi:35000,v:2,vt:'දවස් 2ක් එන්න ඕන'},
+ {k:'brc',n:'Braces consult',img:'t_smile',lo:3000,hi:3000,v:1,vt:'එක දවසයි'},
+ {k:'imp',n:'Dental implant',img:'t_implant',lo:150000,hi:220000,v:3,vt:'දවස් 3ක් (මාස 3–4)'}];
 const DR=[{n:'Dr. Nadeesha',s:'Check-ups · ළමයි',c:'#0B8FAE',off:[19]},{n:'Dr. Ruwan',s:'Braces · fillings',c:'#2D62D8',off:[17]},{n:'Dr. Amaya',s:'Implants · whitening',c:'#9C5636',off:[22]}];
 // week from Thu Dec 17 (sample "today" = Dec 16); Sunday closed. Times: morning + evening sessions
 const DY=[17,18,19,21,22,23],WD=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
@@ -217,7 +217,7 @@ function draw(){
  $('ls').innerHTML=(rows.length?rows.join(''):'<div class="emp">Treatment එකක් තෝරන්න 👆</div>')
   +`<div class="ln"><span>Dentist</span><b>${DR[dr].n}</b></div><div class="ln"><span>වෙලාව</span><b>${day&&tm?'Dec '+day+' · '+tm+(TM.indexOf(tm)>=5?' pm':' am'):'තෝරලා නෑ'}</b></div>`;
  $('tot').textContent=!sel.length?'Rs 0':!hi?'Free 🎄':lo===hi?R(lo):R(lo)+' – '+Math.round(hi).toLocaleString('en-US');
- $('mo').textContent=sel.length?(v>1?`එන්න ඕන පාරවල්: ${v}ක් විතර`:'එක පාරෙන් ඉවරයි'):'';
+ $('mo').textContent=sel.length?(v>1?`Clinic එකට දවස් ${v}ක් එන්න ඕන`:'එක දවසින් ඉවරයි'):'';
  return {sel,lo,hi,v}}
 $('tr').onclick=e=>{const b=e.target.closest('button');if(!b)return;on[b.dataset.k]=on[b.dataset.k]?0:1;draw();if(on[b.dataset.k])pop(b)};
 $('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;dr=+b.dataset.i;if(day&&!free(dr,day)){day=0}tm='';draw()};
