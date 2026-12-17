@@ -1,0 +1,320 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://rodrigos-studio.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Paws &amp; Purrs Pet Clinic · demo</title>
+<meta name="description" content="Demo website for a pet clinic and pet shop: vaccination schedule calculator for dogs and cats, pet profile card, check-up and grooming booking with times, pet shop shelf with WhatsApp order.">
+<meta property="og:type" content="website"><meta property="og:title" content="Paws &amp; Purrs Pet Clinic · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Pet clinic demo: vaccine date calculator, pet profile, check-up / grooming booking, pet shop with WhatsApp order.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/pets/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600..900&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Paws & Purrs Pet Clinic: sample Battaramulla pet clinic + pet shop (not real). Colours follow the day's galah bird:
+   rose pink, dove grey, soft blush cream (+ a calm green for "done"). Light by default, dark only when the device is dark.
+   Features: vaccine date calculator (dog / cat + birth date -> every vaccine date, done / next / later) -> pet profile card ->
+   check-up / grooming booking with day + time -> pet shop shelf with a cart -> WhatsApp messages with a reference.
+   Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#FBF6F5;--bg2:#FFFFFF;--ink:#2A2430;--ink2:#4D4553;--mut:#857B86;--ac:#D2456F;--ac2:#7D8799;--ok:#1E8E5A;--bl:#F7E3E8;--line:rgba(42,36,48,.13);--card:rgba(255,255,255,.93);--ov:rgba(251,246,245,.55);--ov2:rgba(251,246,245,.88);--wa:#1FAF5A;--sh:0 16px 36px rgba(90,40,60,.14);--bad:#C0392B}
+@media (prefers-color-scheme: dark){:root{--bg:#17141A;--bg2:#221E26;--ink:#F7F0F3;--ink2:#DCD0D6;--mut:#A99CA5;--ac:#FF86AA;--ac2:#AEB8CB;--ok:#4FD493;--bl:#3A2730;--line:rgba(255,255,255,.14);--card:rgba(34,30,38,.9);--ov:rgba(23,20,26,.6);--ov2:rgba(23,20,26,.88);--sh:0 16px 36px rgba(0,0,0,.5);--bad:#FF7A6B}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Fraunces","Noto Sans Sinhala",serif;font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,64px)}h2{font-size:clamp(29px,4vw,44px)}
+h1 em,h2 em{font-style:italic;color:var(--ac)}
+.ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:590px;font-size:18px}
+.ribbon{background:var(--ink);color:var(--bg);font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline;font-weight:800;color:#FFB3C8}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Fraunces",serif;font-weight:900;font-size:24px;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{font-style:italic;color:var(--ac)}
+.paw{width:30px;height:30px;flex:none}.paw circle,.paw ellipse{fill:var(--ac)}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#17141A}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:19px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/pets/hero_vet_owner_dog.webp);filter:blur(.5px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:620px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:var(--bl);color:var(--ac)}
+.chips span.g{background:color-mix(in srgb,var(--ac2) 18%,var(--bg2));color:var(--ink2)}
+/* little paw prints walking across the hero */
+.walk{position:absolute;left:0;right:0;bottom:14px;height:28px;z-index:0;pointer-events:none;overflow:hidden}
+.walk i{position:absolute;bottom:0;width:20px;height:20px;opacity:0;animation:step 6s linear infinite}.walk svg{width:100%;height:100%;fill:var(--ac)}
+@keyframes step{0%{opacity:0}5%{opacity:.75}60%{opacity:.75}75%,100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.walk i{animation:none}}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;letter-spacing:0;font-size:13px}
+@media (prefers-color-scheme: dark){.lab b{color:#17141A}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt button{position:relative;border-radius:18px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left;transition:transform .12s}
+.pt button:active{transform:scale(.97)}
+.pt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pt .tx{display:block;padding:8px 12px 10px;line-height:1.25}.pt .tx b{display:block;font-size:15.5px;font-weight:800}.pt .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut)}
+.pt button.on{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 26%,transparent),var(--sh)}
+.pt button:after{content:"";position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.pt button.on:after{content:"✓";display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:900}
+.f input[type=text],.f input[type=date],.f select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px;min-height:50px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ac)}
+/* vaccine calculator */
+.vx{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.vx{grid-template-columns:minmax(0,1fr)}}
+.vx>.card{padding:22px}
+.tl{position:relative;display:flex;flex-direction:column;gap:10px}
+.tl:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--line)}
+.vi{position:relative;display:flex;gap:14px;align-items:center;padding:11px 14px 11px 0;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.vi i{flex:none;position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg2);border:3px solid var(--line);font-style:normal;font-weight:900;font-size:16px}
+.vi b{display:block;font-size:15.5px;line-height:1.3}.vi small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.vi .dt{margin-left:auto;text-align:right;font-weight:800;font-size:14.5px;white-space:nowrap}
+.vi.dn i{background:var(--ok);border-color:var(--ok);color:#fff}.vi.dn .dt{color:var(--ok)}
+.vi.nx{background:var(--bl);border-radius:18px;padding-left:0;box-shadow:0 0 0 2px var(--ac)}.vi.nx i{background:var(--ac);border-color:var(--ac);color:#fff}.vi.nx .dt{color:var(--ac)}
+@media (prefers-color-scheme: dark){.vi.dn i,.vi.nx i{color:#17141A}}
+.nxb{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:800;line-height:1.4}
+.nxb big{display:block;font-family:"Fraunces";font-size:30px;color:#FFB3C8}
+@media (prefers-color-scheme: dark){.nxb big{color:#C9356A}}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
+/* booking */
+.bk{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sv button{display:flex;gap:11px;align-items:center;padding:8px;border-radius:18px;border:2px solid var(--line);background:var(--bg2);text-align:left;line-height:1.25}
+.sv button img{flex:none;width:58px;height:58px;border-radius:13px;object-fit:cover}
+.sv button b{display:block;font-size:14.5px}.sv button small{display:block;color:var(--mut);font-weight:800;font-size:12.5px}
+.sv button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+@media(max-width:480px){.sv{grid-template-columns:minmax(0,1fr)}}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.pf{grid-template-columns:minmax(0,1fr)}}
+.wt{display:flex;align-items:center;gap:12px;margin-top:4px}.wt input{flex:1;accent-color:var(--ac)}.wt b{min-width:64px;text-align:right;font-family:"Fraunces";font-size:22px}
+.idc{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,var(--bl),var(--bg2));border:1px solid var(--line);margin-bottom:12px}
+.idc img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);flex:none}
+.idc b{display:block;font-family:"Fraunces";font-size:23px;line-height:1.15}.idc small{display:block;font-weight:800;font-size:13px;color:var(--mut)}
+.idc .sz{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:10px;background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.idc .sz{color:#17141A}}
+.dy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(max-width:560px){.dy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dy button{padding:9px 4px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:center;line-height:1.15}
+.dy button span{display:block;font-size:12px;font-weight:800;color:var(--mut)}.dy button b{display:block;font-family:"Fraunces";font-size:24px}
+.dy button small{display:block;font-size:11.5px;font-weight:800;color:var(--ok);margin-top:3px}
+.dy button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.sl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sl button{padding:8px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px}
+.sl button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sl button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.sl button.on{color:#17141A}}
+.sm{padding:20px;position:sticky;top:90px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap;text-align:right}
+.tot{font-family:"Fraunces";font-weight:900;font-size:38px;color:var(--ac);line-height:1.1;margin-top:10px}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Fraunces";font-weight:900;font-size:38px;color:var(--ok)}
+/* shop */
+.shp{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.shp{grid-template-columns:minmax(0,1fr)}}
+.sh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.sh3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.it{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.it img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.it .tx{padding:9px 11px 11px;line-height:1.3;flex:1;display:flex;flex-direction:column}.it b{font-size:14.5px}.it small{font-size:12px;color:var(--mut);font-weight:700}
+.it .pr{font-weight:900;color:var(--ac);margin:4px 0 8px}
+.qt{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:30px;padding:2px}
+.qt button{width:34px;height:34px;border-radius:50%;font-weight:900;font-size:19px;background:var(--bl);color:var(--ac)}.qt span{font-weight:900}
+.it.in{box-shadow:0 0 0 3px var(--ac),var(--sh)}
+.dl{font-size:13.5px;font-weight:800;color:var(--ok);margin-top:6px}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tk{display:flex;gap:14px;width:max-content;animation:slide 44s linear infinite}.strip img{width:190px;height:142px;border-radius:16px;object-fit:cover;display:block;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Fraunces","Noto Sans Sinhala";font-weight:800;font-size:21px;line-height:1.25;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}.strip .tk{animation:none}}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත pet clinic එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><svg class="paw" viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><circle cx="7" cy="13" r="3.2"/><circle cx="12.5" cy="7.5" r="3.2"/><circle cx="19.5" cy="7.5" r="3.2"/><circle cx="25" cy="13" r="3.2"/></svg>Paws &amp; Purrs <i>Pet Clinic</i></a>
+ <nav><a href="#vac">Vaccines</a><a href="#book">Check-up / Grooming</a><a href="#shop">Pet shop</a><a href="#visit">අපි කොහෙද</a></nav>
+ <a class="btn a" href="#book">Book කරන්න 🐾</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Pet clinic · Battaramulla</span>
+  <h1>ඔයාගේ <em>සුරතලාට</em> හොඳම care එක</h1>
+  <p class="lead">බල්ලාගේ හරි පූසාගේ හරි උපන් දවස දාලා ඊළඟ vaccine එක කවදද කියලා බලන්න. Check-up එකකට හරි grooming එකකට හරි වෙලාවක් අරන් WhatsApp එකෙන් book කරන්න. Food, collars, shampoo ටිකත් මෙතනින්ම order කරන්න.</p>
+  <div class="row"><a class="btn a" href="#vac">Vaccine දවස් බලන්න 💉</a><a class="btn o" href="#shop">Pet shop 🛍️</a></div>
+  <div class="chips"><span>බල්ලෝ · පූසෝ · හාවෝ</span><span class="g">Grooming · Bath · Nail trim</span><span>🎄 December: පළවෙනි check-up එක Rs 1,000යි</span></div>
+ </div></div><div class="walk" id="walk"></div>
+</section>
+<div class="strip" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section class="pb d2" id="vac"><div class="pbg" style="background-image:url(../assets/pets/bg_stethoscope.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Vaccine calculator</span><h2>ඊළඟ <em>vaccine එක</em> කවදද?</h2>
+  <div class="vx">
+   <div class="card rv">
+    <div class="lab"><b>1</b>බල්ලෙක්ද පූසෙක්ද?</div>
+    <div class="two pt" id="pt"></div>
+    <div class="lab"><b>2</b>උපන් දවස</div>
+    <div class="f"><input type="date" id="bd" aria-label="උපන් දවස"></div>
+    <p class="note">හරියටම දන්නේ නැත්නම් ළඟම දවසක් දාන්න. Vet ගෙන් confirm කරගන්න.</p>
+   </div>
+   <div class="card rv"><div class="mbt" id="vt">Vaccine දවස්</div><div class="tl" id="tl"></div><div class="nxb" id="nxb"></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="book"><div class="pbg" style="background-image:url(../assets/pets/bg_vet_checks_dog.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Check-up · Grooming</span><h2>වෙලාවක් <em>book කරන්න</em></h2>
+  <div class="bk">
+   <div>
+    <div class="lab"><b>1</b>මොකක්ද ඕන?</div>
+    <div class="sv" id="sv"></div>
+    <div class="lab"><b>2</b>සුරතලා ගැන</div>
+    <div class="pf f"><input type="text" id="pn" placeholder="නම (උදා: Bruno)" autocomplete="off"><input type="text" id="br" placeholder="Breed (උදා: Labrador)" autocomplete="off"></div>
+    <div class="lab" style="margin-top:14px">බර</div>
+    <div class="wt"><input type="range" id="wg" min="1" max="45" value="12" aria-label="බර kg"><b id="wgv">12 kg</b></div>
+    <div class="lab" id="bk3"><b>3</b>දවසයි වෙලාවයි</div>
+    <div class="dy" id="dy"></div>
+    <div class="sl" id="sl"></div>
+   </div>
+   <div class="card sm rv" id="sum">
+    <div class="idc"><img id="ipic" src="../assets/pets/t_puppy.webp" alt=""><div><b id="inm">ඔයාගේ සුරතලා</b><small id="ibr">Breed · kg</small><span class="sz" id="isz">Medium</span></div></div>
+    <div id="ls"></div>
+    <div class="tot" id="tot">Rs 0</div>
+    <form id="of" novalidate>
+     <div class="err" id="er"></div>
+     <button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් book කරන්න</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb d2" id="shop"><div class="pbg" style="background-image:url(../assets/pets/bg_cat_dog_shop.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Pet shop</span><h2>Food, collars, shampoo <em>ගෙදරටම</em></h2>
+  <div class="shp">
+   <div class="sh3" id="sh"></div>
+   <div class="card sm rv" id="cart"><div class="mbt">Order එක</div><div id="cl"></div><div class="tot" id="ctot">Rs 0</div><div class="dl" id="cdl"></div>
+    <div class="err" id="cer"></div><button class="btn w" type="button" id="cgo" style="width:100%">WhatsApp එකෙන් order කරන්න</button></div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="why"><div class="pbg" style="background-image:url(../assets/pets/t_grooming_dryer.webp)"></div><div class="pov"></div>
+ <div class="wrap rv"><span class="ey">අපි ගැන</span><h2>බය නැතුව, <em>ආදරෙන්</em></h2>
+  <div class="wy">
+   <div class="card"><b>🩺 ඉවසිලිවන්ත doctors</b><p>Injection එකට බය පූසෝ, බල්ලෝ අපිට පුරුදුයි. Treat එකක් දීලා, හෙමින් සැරේ තමයි හැමදේම කරන්නේ.</p></div>
+   <div class="card"><b>🛁 Grooming room එක වෙනම</b><p>Bath, hair trim, nail cut එක clinic එකේ ලෙඩ්ඩු ඉන්න තැනින් වෙනම room එකක.</p></div>
+   <div class="card"><b>📲 Vaccine reminder</b><p>ඊළඟ vaccine එකට දවසකට කලින් WhatsApp reminder එකක් එවනවා. අමතක වෙන්නෑ.</p></div>
+  </div></div>
+</section>
+
+<section class="pb d2" id="visit"><div class="pbg" style="background-image:url(../assets/pets/t_dog_checkup.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Clinic එක</span><h2>Battaramulla town එක ළඟම <em>අපි ඉන්නවා</em></h2>
+  <div class="wy">
+   <div class="card"><b>📍 කොහෙද</b><p>Kaduwela Road, Battaramulla (sample address) · Parking තියෙනවා</p></div>
+   <div class="card"><b>🕘 කවදාද</b><p>සඳු – සෙන · උදේ 8 – රෑ 8<br>ඉරිදා උදේ 9 – 1 · Dec 25 වහලා</p></div>
+   <div class="card"><b>💬 Booking</b><p>WhatsApp: 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">Paws &amp; Purrs Pet Clinic කියන්නේ sample clinic එකක්. Vaccine දවස්, ගාණවල්, products උදාහරණ විතරයි. හැම වෙලාවෙම vet ගෙන් අහලා තීරණ ගන්න. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/pets/';
+const WA='https://wa.me/94724996667?text=';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+const fmt=d=>`${d.getDate()} ${MN[d.getMonth()]} ${d.getFullYear()}`,iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const today=new Date();today.setHours(0,0,0,0);
+const add=(d,days)=>{const x=new Date(d);x.setDate(x.getDate()+days);return x};
+// ---- vaccine calculator (sample schedule, weeks from birth; the clinic's vet confirms)
+const PT=[{k:'dog',n:'බල්ලෙක්',s:'Puppy / dog',img:'t_puppy'},{k:'cat',n:'පූසෙක්',s:'Kitten / cat',img:'t_cat_vaccine'}];
+const VS={dog:[[6,'පළවෙනි vaccine (DHPP 1) + පණු බෙහෙත්'],[9,'දෙවෙනි vaccine (DHPP 2)'],[12,'තුන්වෙනි vaccine (DHPP 3) + Rabies'],[16,'Booster (DHPP 4)'],[52,'අවුරුද්දේ booster + Rabies']],
+ cat:[[8,'පළවෙනි vaccine (FVRCP 1) + පණු බෙහෙත්'],[12,'දෙවෙනි vaccine (FVRCP 2) + Rabies'],[16,'තුන්වෙනි vaccine (FVRCP 3)'],[52,'අවුරුද්දේ booster + Rabies']]};
+let pt='dog';
+$('pt').innerHTML=PT.map(p=>`<button type="button" data-k="${p.k}"><img src="${P+p.img}.webp" alt=""><span class="tx"><b>${p.n}</b><small>${p.s}</small></span></button>`).join('');
+$('bd').value=iso(add(today,-60));$('bd').max=iso(today);
+function vac(){[...$('pt').children].forEach(b=>b.classList.toggle('on',b.dataset.k===pt));
+ const b=new Date($('bd').value+'T00:00');if(isNaN(b)){$('tl').innerHTML='';$('nxb').textContent='උපන් දවස දාන්න.';return}
+ let rows=VS[pt].map(([w,n])=>({d:add(b,w*7),n,w}));
+ // after the first year: yearly boosters
+ while(rows[rows.length-1].d<today)rows.push({d:add(rows[rows.length-1].d,365),n:'අවුරුද්දේ booster + Rabies',w:0});
+ const ni=rows.findIndex(r=>r.d>=today);
+ const age=Math.floor((today-b)/864e5/7);
+ $('vt').textContent=`${pt==='dog'?'Puppy':'Kitten'} · වයස සති ${age}`;
+ $('tl').innerHTML=rows.slice(Math.max(0,ni-3),ni+3).map((r,i)=>{const k=rows.indexOf(r),dn=k<ni,nx=k===ni;return `<div class="vi ${dn?'dn':nx?'nx':''}" style="animation-delay:${i*.07}s"><i>${dn?'✓':k+1}</i><span><b>${r.n}</b><small>${r.w?'සති '+r.w:'අවුරුද්දෙන් අවුරුද්දට'}</small></span><span class="dt">${dn?'ඉවරයි':fmt(r.d)}</span></div>`}).join('');
+ const n=rows[ni],dd=Math.round((n.d-today)/864e5);
+ $('nxb').innerHTML=`ඊළඟ එක: ${n.n}<big>${dd===0?'අද':dd===1?'හෙට':'තව දවස් '+dd+'යි'} · ${fmt(n.d)}</big><a class="btn a" style="margin-top:10px" href="#book" id="vbk">ඒ දවසට book කරන්න</a>`;
+ $('vbk').onclick=()=>{sv=1;sp=pt;drawB()}}
+$('pt').onclick=e=>{const x=e.target.closest('button');if(!x)return;pt=x.dataset.k;vac();pop(x)};
+$('bd').oninput=vac;
+// ---- booking
+const SV=[{n:'General check-up',s:'Rs 1,500 · විනාඩි 20',p:()=>1500,img:'t_dog_checkup'},{n:'Vaccination',s:'Rs 2,500 · vaccine එක්ක',p:()=>2500,img:'t_cat_vaccine'},
+ {n:'Bath + nail trim',s:'බර අනුව Rs 2,500 සිට',p:s=>[2500,3500,4800][s],img:'t_puppy_bath'},{n:'Full grooming',s:'Bath + hair cut · Rs 3,500 සිට',p:s=>[3500,4800,6500][s],img:'t_grooming_trim'}];
+const SZ=['Small','Medium','Large'],size=w=>w<10?0:w<25?1:2;
+const TM=['9:00','10:00','11:00','12:00','3:00','4:00','5:00','6:00','7:00'];
+const busy=(d,i)=>{const x=Math.sin(d.getDate()*37.1+i*11.3+sv*5.7)*1e4;return (x-Math.floor(x))<.42};
+const DAYS=[...Array(6)].map((_,i)=>add(today,i+1));
+let sv=0,sp='dog',day=-1,tm='';
+$('sv').innerHTML=SV.map((s,i)=>`<button type="button" data-i="${i}"><img src="${P+s.img}.webp" alt=""><span><b>${s.n}</b><small>${s.s}</small></span></button>`).join('');
+const slots=d=>TM.map((t,i)=>({t,ok:!busy(d,i)&&!(d.getDay()===0&&i>=4)}));
+function drawB(){
+ [...$('sv').children].forEach((b,i)=>b.classList.toggle('on',i===sv));
+ $('dy').innerHTML=DAYS.map((d,i)=>{const n=slots(d).filter(x=>x.ok).length;return `<button type="button" data-i="${i}" class="${i===day?'on':''}"><span>${WD[d.getDay()]}</span><b>${d.getDate()}</b><small>${n} free</small></button>`}).join('');
+ $('sl').innerHTML=day<0?'':slots(DAYS[day]).map(x=>`<button type="button" data-t="${x.t}" ${x.ok?'':'disabled'} class="${x.t===tm?'on':''}">${x.t}${TM.indexOf(x.t)>=4?' pm':' am'}</button>`).join('');
+ const w=+$('wg').value,s=size(w),nm=$('pn').value.trim(),br=$('br').value.trim();
+ $('wgv').textContent=w+' kg';$('inm').textContent=nm||'ඔයාගේ සුරතලා';$('ibr').textContent=(br||(sp==='cat'?'Cat':'Dog'))+' · '+w+' kg';$('isz').textContent=SZ[s];
+ $('ipic').src=P+(sp==='cat'?'t_cat_vaccine':'t_puppy')+'.webp';
+ const pr=SV[sv].p(s),first=sv===0?500:0;
+ $('ls').innerHTML=`<div class="ln"><span>${SV[sv].n}${sv>1?' · '+SZ[s]:''}</span><b>${R(pr)}</b></div>`+(first?`<div class="ln" style="color:var(--ok)"><span style="color:inherit">🎄 December check-up</span><b>– ${R(first)}</b></div>`:'')+`<div class="ln"><span>දවස / වෙලාව</span><b>${when()||'තෝරලා නෑ'}</b></div>`;
+ $('tot').textContent=R(pr-first);return pr-first}
+const when=()=>day>=0&&tm?`${DAYS[day].getDate()} ${MN[DAYS[day].getMonth()]} · ${tm}${TM.indexOf(tm)>=4?' pm':' am'}`:'';
+$('sv').onclick=e=>{const b=e.target.closest('button');if(!b)return;sv=+b.dataset.i;tm='';drawB();pop(b)};
+$('dy').onclick=e=>{const b=e.target.closest('button');if(!b)return;day=+b.dataset.i;tm='';drawB()};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tm=b.dataset.t;$('er').textContent='';drawB();pop($('sl').querySelector('.on'))};
+['pn','br','wg'].forEach(i=>$(i).oninput=drawB);
+$('br').addEventListener('input',()=>{if(/cat|පූස|persian|siamese/i.test($('br').value))sp='cat';else if($('br').value)sp='dog';drawB()});
+$('of').onsubmit=e=>{e.preventDefault();const tot=drawB(),nm=$('pn').value.trim();
+ if(day<0||!tm){$('er').textContent='දවසයි වෙලාවයි තෝරන්න.';return}if(!nm){$('er').textContent='සුරතලාගේ නම දාන්න.';return}
+ const ref='PP'+String(Date.now()).slice(-4),w=+$('wg').value;
+ const msg=`Paws & Purrs booking ${ref}\n${SV[sv].n}\nසුරතලා: ${nm} (${$('br').value.trim()||(sp==='cat'?'Cat':'Dog')}, ${w} kg)\nවෙලාව: ${when()}\nගාණ: ${R(tot)}`;
+ const u=WA+encodeURIComponent(msg);
+ $('of').innerHTML=`<div class="ok"><p>Booking එක හැදුවා 🐾</p><div class="ref">${ref}</div><p style="color:var(--ink2)">${nm} · ${when()}. WhatsApp open වුණේ නැත්නම් පහළ button එක ඔබන්න.</p><a class="btn w" style="margin-top:14px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;
+ pop($('tot'));window.open(u,'_blank','noopener')};
+// ---- pet shop
+const SH=[{n:'Soft harness',s:'Pink / blue · S / M / L',p:2950,img:'bg_cat_dog_shop',pos:'30% 60%'},{n:'Cat & kitten food 1.5kg',s:'Ocean fish',p:3200,img:'bg_cat_dog_shop',pos:'80% 55%'},
+ {n:'Leather collar + leash',s:'S / M / L',p:2400,img:'t_collars_leashes',pos:'50% 40%'},{n:'Gentle pet shampoo',s:'Oatmeal · 500ml',p:1450,img:'t_puppy_bath',pos:'50% 30%'},
+ {n:'Chew toy pack',s:'3 toys',p:1200,img:'t_puppy',pos:'50% 50%'},{n:'Tick & flea spray',s:'250ml',p:1850,img:'t_grooming_dryer',pos:'50% 40%'}];
+const q=SH.map(()=>0);
+function drawS(){$('sh').innerHTML=SH.map((x,i)=>`<div class="it ${q[i]?'in':''}"><img src="${P+x.img}.webp" style="object-position:${x.pos}" alt=""><div class="tx"><b>${x.n}</b><small>${x.s}</small><div class="pr">${R(x.p)}</div><div class="qt"><button type="button" data-i="${i}" data-d="-1" aria-label="අඩු කරන්න">−</button><span>${q[i]}</span><button type="button" data-i="${i}" data-d="1" aria-label="එකතු කරන්න">+</button></div></div></div>`).join('');
+ const sub=SH.reduce((a,x,i)=>a+x.p*q[i],0),dl=sub===0?0:sub>=5000?0:350;
+ $('cl').innerHTML=SH.map((x,i)=>q[i]?`<div class="ln"><span>${x.n} × ${q[i]}</span><b>${R(x.p*q[i])}</b></div>`:'').join('')||'<p style="color:var(--mut);font-weight:700">තාම මුකුත් තෝරලා නෑ. + ඔබන්න.</p>';
+ if(sub)$('cl').innerHTML+=`<div class="ln"><span>Delivery (Battaramulla, Malabe, Koswatta)</span><b>${dl?R(dl):'Free'}</b></div>`;
+ $('ctot').textContent=R(sub+dl);$('cdl').textContent=sub&&sub<5000?`තව ${R(5000-sub)} ක් ගත්තොත් delivery free 🚚`:sub?'🚚 Delivery free!':'';return {sub,dl}}
+$('sh').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;q[i]=Math.max(0,Math.min(9,q[i]+ +b.dataset.d));drawS();$('cer').textContent='';if(+b.dataset.d>0)pop($('sh').querySelectorAll('.qt')[i])};
+$('cgo').onclick=()=>{const {sub,dl}=drawS();if(!sub){$('cer').textContent='මුලින්ම item එකක් තෝරන්න.';return}
+ const ref='PS'+String(Date.now()).slice(-4);
+ const msg=`Paws & Purrs shop order ${ref}\n`+SH.map((x,i)=>q[i]?`${x.n} × ${q[i]} = ${R(x.p*q[i])}`:'').filter(Boolean).join('\n')+`\nDelivery: ${dl?R(dl):'Free'}\nමුළු ගාණ: ${R(sub+dl)}`;
+ pop($('ctot'));window.open(WA+encodeURIComponent(msg),'_blank','noopener')};
+function pop(el){if(!el)return;const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ const C=['#D2456F','#FFB3C8','#7D8799'];
+ c.innerHTML=Array.from({length:18},(_,k)=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:9px;height:9px;border-radius:50%;background:${C[k%3]};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;vac();drawB();drawS();
+const PW='<svg viewBox="0 0 32 32"><ellipse cx="16" cy="21" rx="7.5" ry="6.5"/><circle cx="7" cy="13" r="3.2"/><circle cx="12.5" cy="7.5" r="3.2"/><circle cx="19.5" cy="7.5" r="3.2"/><circle cx="25" cy="13" r="3.2"/></svg>';
+$('walk').innerHTML=Array.from({length:12},(_,i)=>`<i style="left:${4+i*8}%;bottom:${i%2?10:0}px;transform:rotate(90deg);animation-delay:${i*.35}s">${PW}</i>`).join('');
+const SK=['t_puppy','t_grooming_trim','t_cat_vaccine','t_dog_checkup','t_puppy_bath','t_collars_leashes','t_grooming_dryer'];const st=SK.map(k=>`<img src="${P+k}.webp" alt="">`).join('');$('tk').innerHTML=st+st;
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
