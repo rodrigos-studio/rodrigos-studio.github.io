@@ -1,0 +1,306 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://rodrigos-studio.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Green Light Driving School · demo</title>
+<meta name="description" content="Demo website for a driving school: pick a lesson package (manual or auto, 10 / 20 / 30 lessons, with or without licence help) and see the price, try a road-sign quiz, pick a lesson time on the week calendar, see the licence steps and book on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Green Light Driving School · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Driving school demo: lesson package picker with price, road-sign quiz, week calendar booking, licence steps, WhatsApp booking with a reference.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/driving/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Green Light Driving School: sample Maharagama driving school (not real). Colours follow the day's goldfinch bird:
+   signal red, amber gold, road charcoal, warm cream (+ a green "go" light). Light by default, dark only when the device is dark.
+   Feature: package picker (manual / auto, 10-20-30 lessons, licence help) -> road-sign quiz -> instructor + week calendar -> WhatsApp booking with a reference.
+   Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#FBF7F0;--bg2:#FFFFFF;--ink:#1E1C1F;--ink2:#47403C;--mut:#7D736B;--ac:#C8202B;--go:#14874A;--am:#E9A800;--cr:#F5EBDD;--line:rgba(30,28,31,.13);--card:rgba(255,255,255,.93);--ov:rgba(251,247,240,.55);--ov2:rgba(251,247,240,.87);--wa:#1FAF5A;--sh:0 16px 36px rgba(60,30,10,.15);--bad:#C0392B}
+@media (prefers-color-scheme: dark){:root{--bg:#141316;--bg2:#1F1D21;--ink:#F6F1EA;--ink2:#D8CFC5;--mut:#A39A90;--ac:#FF5A5F;--go:#3FD483;--am:#FFC53D;--cr:#2A2622;--line:rgba(255,255,255,.14);--card:rgba(31,29,33,.9);--ov:rgba(20,19,22,.6);--ov2:rgba(20,19,22,.87);--sh:0 16px 36px rgba(0,0,0,.5);--bad:#FF7A6B}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Archivo","Noto Sans Sinhala",sans-serif;font-weight:900;font-stretch:80%;line-height:1.08;text-wrap:balance;letter-spacing:-.01em}
+h1{font-size:clamp(38px,5.8vw,68px)}h2{font-size:clamp(30px,4.2vw,46px)}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+.ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:580px;font-size:18px}
+.ribbon{background:var(--ink);color:var(--bg);font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline;font-weight:800;color:var(--am)}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Archivo",sans-serif;font-weight:900;font-stretch:78%;font-size:25px;white-space:nowrap;display:flex;align-items:center;gap:10px;letter-spacing:-.01em}.logo i{font-style:normal;color:var(--go)}
+.tl{display:inline-flex;flex-direction:column;gap:3px;padding:5px 6px;border-radius:9px;background:#1E1C1F;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.tl b{width:9px;height:9px;border-radius:50%;background:#4a3f3a}.tl b:nth-child(1){animation:l1 3s infinite}.tl b:nth-child(2){animation:l2 3s infinite}.tl b:nth-child(3){animation:l3 3s infinite}
+@keyframes l1{0%,30%{background:#FF3B3B;box-shadow:0 0 8px #FF3B3B}31%,100%{background:#4a2a2a;box-shadow:none}}
+@keyframes l2{0%,30%{background:#4a3f2a;box-shadow:none}31%,45%{background:#FFC53D;box-shadow:0 0 8px #FFC53D}46%,100%{background:#4a3f2a;box-shadow:none}}
+@keyframes l3{0%,45%{background:#2a4a35;box-shadow:none}46%,100%{background:#3FD483;box-shadow:0 0 8px #3FD483}}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#141316}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:20px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/driving/hero_lesson_window.webp);filter:blur(.5px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:620px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:color-mix(in srgb,var(--go) 12%,var(--bg2));color:var(--go)}
+.chips span.r{background:color-mix(in srgb,var(--ac) 12%,var(--bg2));color:var(--ac)}.chips span.y{background:color-mix(in srgb,var(--am) 20%,var(--bg2));color:var(--ink)}
+/* road lane lines rolling under the hero card */
+.lane{position:absolute;left:0;right:0;bottom:0;height:10px;z-index:0;pointer-events:none;background:repeating-linear-gradient(90deg,var(--am) 0 60px,transparent 60px 110px);background-size:110px 10px;animation:lane 1.6s linear infinite;opacity:.85}
+@keyframes lane{to{background-position:-110px 0}}
+@media (prefers-reduced-motion:reduce){.lane{animation:none}}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:26px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;letter-spacing:0;font-size:13px}
+@media (prefers-color-scheme: dark){.lab b{color:#141316}}
+.lab small{letter-spacing:0;text-transform:none;font-weight:700;font-size:12.5px;margin-left:auto;white-space:nowrap}@media(max-width:480px){.lab small{display:none}}
+.pk{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+.gr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cr button{position:relative;border-radius:18px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left;transition:transform .12s}
+.cr button:active{transform:scale(.97)}
+.cr img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.cr .tx{display:block;padding:9px 12px 11px;line-height:1.25}.cr .tx b{display:block;font-size:15.5px;font-weight:800}.cr .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut);margin-top:2px}
+.cr button.on{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 26%,transparent),var(--sh)}
+.cr button:after{content:"";position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.cr button.on:after{content:"✓";display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:900}
+.ls3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.ls3 button{padding:12px 6px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);text-align:center;line-height:1.15}
+.ls3 button b{display:block;font-family:"Archivo";font-weight:900;font-stretch:80%;font-size:30px}.ls3 button small{display:block;font-size:12.5px;font-weight:800;color:var(--mut)}
+.ls3 button .pp{display:block;font-size:13px;font-weight:800;color:var(--go);margin-top:4px}
+.ls3 button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.tg{display:flex;align-items:center;gap:14px;padding:13px 14px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);width:100%;text-align:left;line-height:1.3}
+.tg .sw{flex:none;width:50px;height:30px;border-radius:20px;background:color-mix(in srgb,var(--ink) 18%,transparent);position:relative;transition:background .2s}
+.tg .sw:after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .2s}
+.tg.on{border-color:var(--go)}.tg.on .sw{background:var(--go)}.tg.on .sw:after{transform:translateX(20px)}
+.tg b{display:block;font-size:15px}.tg small{display:block;font-size:12.5px;font-weight:700;color:var(--mut)}
+.dr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}@media(max-width:700px){.dr{grid-template-columns:minmax(0,1fr)}}
+.dr button{display:flex;gap:11px;align-items:center;padding:11px 12px;border-radius:16px;border:2px solid var(--line);background:var(--bg2);text-align:left;line-height:1.25}
+.dr button i{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-style:normal;font-family:"Archivo";font-weight:900;font-size:19px;color:#fff}
+.dr button b{display:block;font-size:14.5px}.dr button small{display:block;color:var(--mut);font-weight:700;font-size:12px}
+.dr button.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.wk{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(max-width:560px){.wk{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.wk button{padding:9px 4px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:center;line-height:1.15}
+.wk button span{display:block;font-size:12px;font-weight:800;color:var(--mut)}
+.wk button b{display:block;font-family:"Archivo";font-weight:900;font-stretch:80%;font-size:26px}.wk button small{display:block;font-size:11.5px;font-weight:800;color:var(--go);margin-top:3px}
+.wk button.lo small{color:#B7791F}.wk button:disabled{opacity:.45;cursor:not-allowed}.wk button:disabled small{color:var(--mut)}
+@media (prefers-color-scheme: dark){.wk button.lo small{color:var(--am)}}
+.wk button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.sl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sl .h{width:100%;font-size:12.5px;font-weight:800;color:var(--mut);margin-top:4px}
+.sl button{padding:8px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px}
+.sl button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sl button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.sl button.on{color:#141316}}
+.sm{padding:20px;position:sticky;top:90px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap;text-align:right}
+.tot{font-family:"Archivo";font-weight:900;font-stretch:80%;font-size:40px;color:var(--ac);line-height:1.1;margin-top:10px}
+.mo{font-weight:800;color:var(--ink2);font-size:14.5px}
+.lb{display:block;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:12px 0 4px}
+.f input[type=text]{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Archivo";font-weight:900;font-size:40px;color:var(--go)}
+/* road sign quiz */
+.qz{display:grid;grid-template-columns:.9fr 1.1fr;gap:26px;align-items:center;margin-top:26px;padding:26px}@media(max-width:800px){.qz{grid-template-columns:minmax(0,1fr);padding:20px}}
+.sg{display:grid;place-items:center;aspect-ratio:1;max-width:260px;width:100%;margin:0 auto;border-radius:28px;background:color-mix(in srgb,var(--ink) 5%,var(--bg2));position:relative}
+.sg svg{width:74%;height:74%;filter:drop-shadow(0 10px 14px rgba(0,0,0,.25));animation:pop .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{transform:scale(.5) rotate(-10deg);opacity:0}}
+.qn{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.qq{font-family:"Archivo","Noto Sans Sinhala";font-weight:900;font-stretch:82%;font-size:28px;line-height:1.2;margin:6px 0 14px}
+.op{display:flex;flex-direction:column;gap:10px}
+.op button{text-align:left;padding:13px 16px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:16px;transition:transform .12s}
+.op button:active{transform:scale(.98)}
+.op button.y{border-color:var(--go);background:color-mix(in srgb,var(--go) 14%,var(--bg2))}.op button.n{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg2))}
+.dots{display:flex;gap:6px;margin-top:14px}.dots i{width:30px;height:6px;border-radius:4px;background:var(--line)}.dots i.y{background:var(--go)}.dots i.n{background:var(--bad)}.dots i.c{background:var(--am)}
+.sc{font-family:"Archivo";font-weight:900;font-size:64px;color:var(--go);line-height:1}
+/* licence steps */
+.st{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:30px;position:relative}
+@media(max-width:900px){.st{grid-template-columns:minmax(0,1fr)}}
+.st .card{padding:20px 18px;position:relative}
+.st .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:50%;font-family:"Archivo";font-weight:900;font-size:19px;color:#fff;background:var(--ink);margin-bottom:10px}
+.st .card:nth-child(1) .n{background:#C8202B}.st .card:nth-child(2) .n{background:#D9661C}.st .card:nth-child(3) .n{background:#E9A800;color:#1E1C1F}.st .card:nth-child(4) .n{background:#6FA83B}.st .card:nth-child(5) .n{background:#14874A}
+.st b{display:block;font-size:17px;line-height:1.3;margin-bottom:4px}.st p{color:var(--ink2);font-size:15px;line-height:1.5}.st .us{display:inline-block;margin-top:8px;font-size:12px;font-weight:800;padding:3px 9px;border-radius:10px;background:color-mix(in srgb,var(--go) 14%,var(--bg2));color:var(--go)}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tk{display:flex;gap:14px;width:max-content;animation:slide 44s linear infinite}.strip img{width:190px;height:142px;border-radius:16px;object-fit:cover;display:block;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Archivo","Noto Sans Sinhala";font-weight:800;font-stretch:85%;font-size:21px;line-height:1.25;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}.strip .tk{animation:none}.tl b{animation:none!important}}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත driving school එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><span class="tl" aria-hidden="true"><b></b><b></b><b></b></span>Green Light <i>Driving School</i></a>
+ <nav><a href="#pkg">Packages</a><a href="#quiz">Road signs</a><a href="#book">Lesson එකක්</a><a href="#steps">License</a></nav>
+ <a class="btn a" href="#book">Book කරන්න 🚗</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Driving school · Maharagama</span>
+  <h1>බය නැතුව <em>steering එක</em> අල්ලමු</h1>
+  <p class="lead">Manual ද auto ද, lessons කීයක් ඕනද කියලා තෝරන්න. ගාණ එතනම පේනවා. ඊට පස්සේ instructor කෙනෙක්ව තෝරලා, සතියේ free වෙලාවක් අරන් WhatsApp එකෙන් book කරන්න.</p>
+  <div class="row"><a class="btn a" href="#pkg">Package එකක් බලන්න</a><a class="btn o" href="#quiz">Road sign quiz 🛑</a></div>
+  <div class="chips"><span>Manual · Auto · ගැහැණු instructor</span><span class="y">Medical සිට trial එක දක්වා help</span><span class="r">🎄 December: පළවෙනි lesson එක free</span></div>
+ </div></div><div class="lane"></div>
+</section>
+<div class="strip" aria-hidden="true"><div class="tk" id="tk"></div></div>
+
+<section class="pb d2" id="pkg"><div class="pbg" style="background-image:url(../assets/driving/bg_inside_car.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Lesson packages</span><h2>ඔයාට ගැලපෙන <em>package එක</em> හදාගන්න</h2>
+  <div class="pk">
+   <div>
+    <div class="lab"><b>1</b>මොන වාහනේද?</div>
+    <div class="gr cr" id="cr"></div>
+    <div class="lab"><b>2</b>Lessons කීයක්? <small>(එක lesson එකක් පැයයි)</small></div>
+    <div class="ls3" id="ln"></div>
+    <div class="lab"><b>3</b>License වැඩත් අපිට බාර දෙනවද?</div>
+    <button type="button" class="tg" id="lic"><span class="sw"></span><span><b>Medical, written exam, trial booking ඔක්කොම අපි බලාගන්නවා</b><small>Forms පුරවලා, දවස් වෙන් කරලා, trial එකට අපේ වාහනෙන්ම යනවා · + Rs 9,500</small></span></button>
+
+    <div class="lab" id="bk2"><b>4</b>Instructor</div>
+    <div class="dr" id="dr"></div>
+    <div class="lab"><b>5</b>පළවෙනි lesson එකේ දවසයි වෙලාවයි</div>
+    <div class="wk" id="wk"></div>
+    <div class="sl" id="sl"></div>
+   </div>
+   <div class="card sm rv" id="sum">
+    <div class="mbt">ඔයාගේ package එක</div>
+    <div id="ls"></div>
+    <div class="tot" id="tot">Rs 0</div><div class="mo" id="mo"></div>
+    <form id="of" novalidate>
+     <span class="lb">ඔයාගේ නම</span><div class="f"><input type="text" id="nm" autocomplete="name" placeholder="නම"></div>
+     <div class="err" id="er"></div>
+     <button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් book කරන්න</button>
+    </form>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="pb" id="quiz"><div class="pbg" style="background-image:url(../assets/driving/bg_L_plates.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">Written exam එකට practice</span><h2>මේ road signs <em>දන්නවද?</em></h2>
+  <div class="card qz rv" id="qz"></div>
+ </div>
+</section>
+
+<section class="pb d2" id="steps"><div class="pbg" style="background-image:url(../assets/driving/bg_cone_course.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">License එකට පියවර</span><h2>Red light එකේ ඉඳන් <em style="color:var(--go)">green</em> වෙනකම්</h2>
+  <div class="st">
+   <div class="card"><span class="n">1</span><b>Medical එක</b><p>ඇස්, කන් සහ සාමාන්‍ය health check එක. Report එක ගන්න දවස අපි කියනවා.</p><span class="us">අපි help කරනවා</span></div>
+   <div class="card"><span class="n">2</span><b>Written exam</b><p>Road signs සහ පාරේ නීති ගැන ප්‍රශ්න. අපේ class එකයි මේ quiz එකයි හොඳටම ඇති.</p><span class="us">Class එක free</span></div>
+   <div class="card"><span class="n">3</span><b>Learner permit</b><p>Exam එක pass වුණාම learner permit එක ලැබෙනවා. ඊට පස්සේ පාරට යන්න පුළුවන්.</p></div>
+   <div class="card"><span class="n">4</span><b>Lessons</b><p>Yard එකේ cones අතරින් පටන් අරන්, හෙමින් හෙමින් Maharagama town එකේ පාරට.</p><span class="us">ඔයාගේ package එක</span></div>
+   <div class="card"><span class="n">5</span><b>Trial එක</b><p>Trial දවසට අපේ වාහනෙන්ම යනවා. කලින් දවසේ mock trial එකකුත් කරනවා.</p><span class="us">Mock trial free</span></div>
+  </div></div>
+</section>
+
+<section class="pb" id="why"><div class="pbg" style="background-image:url(../assets/driving/t_first_lesson.webp)"></div><div class="pov"></div>
+ <div class="wrap rv"><span class="ey">අපි ගැන</span><h2>ඉවසීමෙන්, <em>හෙමින් සැරේ</em></h2>
+  <div class="wy">
+   <div class="card"><b>🧑‍🏫 බනින්නේ නෑ</b><p>පළවෙනි දවසේ steering එක අල්ලන්නත් බය නම් කමක් නෑ. Yard එකේ වාහන නැති තැනක ඉඳන් පටන් ගන්නවා.</p></div>
+   <div class="card"><b>👩 ගැහැණු instructor</b><p>කැමති නම් ගැහැණු instructor කෙනෙක් එක්ක යන්න පුළුවන්. Auto lessons වලට විශේෂයෙන්.</p></div>
+   <div class="card"><b>🚙 Dual-control වාහන</b><p>හැම වාහනේකම instructor ට brake එකක් තියෙනවා. ඔයාට බය නැතුව පාරේ යන්න පුළුවන්.</p></div>
+  </div></div>
+</section>
+
+<section class="pb d2" id="visit"><div class="pbg" style="background-image:url(../assets/driving/t_practice_yard.webp)"></div><div class="pov o2"></div>
+ <div class="wrap rv"><span class="ey">Office එක</span><h2>Maharagama junction එක ළඟම <em>අපි ඉන්නවා</em></h2>
+  <div class="wy">
+   <div class="card"><b>📍 කොහෙද</b><p>High Level Road, Maharagama (sample address) · Practice yard එක පිටිපස්සේ</p></div>
+   <div class="card"><b>🕘 කවදාද</b><p>සඳු – සෙන · උදේ 6:30 – හවස 6<br>ඉරිදා උදේට විතරයි · Dec 25 වහලා</p></div>
+   <div class="card"><b>💬 Booking</b><p>WhatsApp: 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div>
+  </div></div>
+</section>
+</main>
+<footer><div class="wrap">Green Light Driving School කියන්නේ sample driving school එකක්. Instructors ලාගේ නම්, ගාණවල් උදාහරණ විතරයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/driving/';
+// sample prices (Rs) per package; first lesson free in December (value Rs 2,500); licence help Rs 9,500
+const CR=[{k:'m',n:'Manual car',s:'Gear එක්ක · trial එකට වැඩිපුරම',img:'t_learner_drives'},{k:'a',n:'Auto car',s:'Gear නෑ · town එකට ලේසියි',img:'t_first_lesson'}];
+const LN=[{n:10,s:'ටිකක් දන්න අයට',p:{m:24000,a:27000}},{n:20,s:'ගොඩක් අය ගන්නේ',p:{m:44000,a:50000}},{n:30,s:'මුල ඉඳන්ම',p:{m:62000,a:70000}}];
+const LIC=9500,FREE=2500;
+const DR=[{n:'Sunil',s:'Manual · අවුරුදු 18ක්',c:'#C8202B',off:[22]},{n:'Dilini',s:'Auto · ගැහැණු instructor',c:'#14874A',off:[21]},{n:'Kasun',s:'Manual + auto',c:'#B7791F',off:[24]}];
+// week from Sat Dec 19 (sample "today" = Dec 18); Sunday mornings only. Morning + afternoon slots
+const DY=[19,20,21,22,23,24],WD=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+const TM=['6:30','7:30','8:30','9:30','10:30','2:00','3:00','4:00','5:00'];
+const busy=(d,day,i)=>{const x=Math.sin((d+1)*61.7+day*17.3+i*9.1)*1e4;return (x-Math.floor(x))<.5};
+const sun=dy=>new Date(2026,11,dy).getDay()===0;
+let car='m',ln=1,lic=0,dr=0,day=0,tm='';
+$('cr').innerHTML=CR.map(c=>`<button type="button" data-k="${c.k}"><img src="${P+c.img}.webp" alt=""><span class="tx"><b>${c.n}</b><small>${c.s}</small></span></button>`).join('');
+const free=(d,dy)=>DR[d].off.includes(dy)?0:TM.filter((_,i)=>!busy(d,dy,i)&&!(sun(dy)&&i>=5)).length;
+function lns(){$('ln').innerHTML=LN.map((l,i)=>`<button type="button" data-i="${i}" class="${i===ln?'on':''}"><b>${l.n}</b><small>lessons · ${l.s}</small><span class="pp">${R(l.p[car])}</span></button>`).join('')}
+$('dr').innerHTML=DR.map((d,i)=>`<button type="button" data-i="${i}"><i style="background:${d.c}">${d.n[0]}</i><span><b>${d.n}</b><small>${d.s}</small></span></button>`).join('');
+function week(){$('wk').innerHTML=DY.map(d=>{const n=free(dr,d),w=WD[new Date(2026,11,d).getDay()];return `<button type="button" data-d="${d}" ${n?'':'disabled'} class="${n&&n<=2?'lo':''} ${d===day?'on':''}"><span>${w}</span><b>${d}</b><small>${n?(n<=2?'තව '+n+'යි':n+' free'):'නිවාඩු'}</small></button>`}).join('');
+ if(!day){$('sl').innerHTML='';return}
+ const b=i=>`<button type="button" data-t="${TM[i]}" ${busy(dr,day,i)||(sun(day)&&i>=5)?'disabled':''} class="${tm===TM[i]?'on':''}">${TM[i]}</button>`;
+ $('sl').innerHTML=`<div class="h">උදේ</div>${[0,1,2,3,4].map(b).join('')}<div class="h">හවස</div>${[5,6,7,8].map(b).join('')}`}
+const when=()=>day&&tm?`Dec ${day} · ${tm}${TM.indexOf(tm)>=5?' pm':' am'}`:'';
+function draw(){
+ [...$('cr').children].forEach(b=>b.classList.toggle('on',b.dataset.k===car));lns();
+ $('lic').classList.toggle('on',!!lic);
+ [...$('dr').children].forEach((b,i)=>b.classList.toggle('on',i===dr));week();
+ const c=CR.find(x=>x.k===car),L=LN[ln],base=L.p[car],tot=base+(lic?LIC:0)-FREE;
+ $('ls').innerHTML=`<div class="ln"><span>${c.n} · lessons ${L.n}</span><b>${R(base)}</b></div>`+(lic?`<div class="ln"><span>License වැඩ (medical → trial)</span><b>${R(LIC)}</b></div>`:'')
+  +`<div class="ln" style="color:var(--go)"><span style="color:inherit">🎄 පළවෙනි lesson එක free</span><b>– ${R(FREE)}</b></div><div class="ln"><span>Instructor</span><b>${DR[dr].n}</b></div><div class="ln"><span>පළවෙනි lesson එක</span><b>${when()||'තෝරලා නෑ'}</b></div>`;
+ $('tot').textContent=R(tot);$('mo').textContent=`Lesson එකකට ${R(Math.round(base/L.n/50)*50)} විතර · වාරික 2කට ගෙවන්න පුළුවන්`;
+ return {c,L,tot}}
+$('cr').onclick=e=>{const b=e.target.closest('button');if(!b)return;car=b.dataset.k;if(car==='a'&&dr===0)dr=1;day=day&&free(dr,day)?day:0;tm='';draw();pop(b)};
+$('ln').onclick=e=>{const b=e.target.closest('button');if(!b)return;ln=+b.dataset.i;draw();pop($('ln').children[ln])};
+$('lic').onclick=()=>{lic=lic?0:1;draw();if(lic)pop($('lic'))};
+$('dr').onclick=e=>{const b=e.target.closest('button');if(!b)return;dr=+b.dataset.i;if(day&&!free(dr,day))day=0;tm='';draw()};
+$('wk').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;day=+b.dataset.d;tm='';draw()};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;tm=b.dataset.t;$('er').textContent='';draw();pop($('sl').querySelector('.on'))};
+function pop(el){if(!el)return;const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ const C=['#FF3B3B','#FFC53D','#3FD483'];
+ c.innerHTML=Array.from({length:21},(_,k)=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:8px;height:8px;border-radius:50%;background:${C[k%3]};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;draw();
+$('of').onsubmit=e=>{e.preventDefault();const nm=$('nm').value.trim(),{c,L,tot}=draw();
+ if(!day||!tm){$('er').textContent='පළවෙනි lesson එකේ දවසයි වෙලාවයි තෝරන්න.';return}if(!nm){$('er').textContent='ඔයාගේ නම දාන්න.';return}
+ const ref='GL'+String(Date.now()).slice(-4);
+ const msg=`Green Light Driving School booking ${ref}\nනම: ${nm}\nPackage: ${c.n} · lessons ${L.n}${lic?' + license වැඩ':''}\nInstructor: ${DR[dr].n}\nපළවෙනි lesson එක: ${when()}\nමුළු ගාණ: ${R(tot)} (පළවෙනි lesson එක free)`;
+ const u='https://wa.me/94724996667?text='+encodeURIComponent(msg);
+ $('of').innerHTML=`<div class="ok"><p>Booking එක හැදුවා 🚗</p><div class="ref">${ref}</div><p style="color:var(--ink2)">${when()} · ${DR[dr].n}. WhatsApp open වුණේ නැත්නම් පහළ button එක ඔබන්න.</p><a class="btn w" style="margin-top:14px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;
+ pop($('tot'));window.open(u,'_blank','noopener')};
+// road sign quiz (5 common signs)
+const SG={
+ stop:`<svg viewBox="0 0 100 100"><polygon points="30,2 70,2 98,30 98,70 70,98 30,98 2,70 2,30" fill="#fff"/><polygon points="31,6 69,6 94,31 94,69 69,94 31,94 6,69 6,31" fill="#D42027"/><text x="50" y="61" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="29" fill="#fff">STOP</text></svg>`,
+ noentry:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#fff"/><circle cx="50" cy="50" r="45" fill="#D42027"/><rect x="16" y="41" width="68" height="18" rx="2" fill="#fff"/></svg>`,
+ speed:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#D42027"/><circle cx="50" cy="50" r="38" fill="#fff"/><text x="50" y="64" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="40" fill="#111">50</text></svg>`,
+ nopark:`<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="48" fill="#D42027"/><circle cx="50" cy="50" r="38" fill="#1F5FB8"/><line x1="23" y1="23" x2="77" y2="77" stroke="#D42027" stroke-width="10"/></svg>`,
+ give:`<svg viewBox="0 0 100 100"><polygon points="4,10 96,10 50,92" fill="#D42027" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><polygon points="22,20 78,20 50,70" fill="#fff"/></svg>`};
+const Q=[{s:'stop',o:['නවත්වන්න, ඊට පස්සේ බලලා යන්න','හෙමින් යන්න','Bus නවත්වන තැන'],a:0},
+ {s:'noentry',o:['One way, ඉස්සරහට යන්න','මේ පැත්තෙන් ඇතුළු වෙන්න බෑ','පාර වහලා නෑ'],a:1},
+ {s:'speed',o:['අඩුම වේගය 50 km/h','තව කිලෝමීටර් 50යි','උපරිම වේගය 50 km/h'],a:2},
+ {s:'give',o:['අනිත් වාහනවලට ඉඩ දෙන්න','ඉස්සරහ පාර කැඩිලා','Junction එක නෑ'],a:0},
+ {s:'nopark',o:['Parking තියෙනවා','Parking කරන්න බෑ','Horn ගහන්න බෑ'],a:1}];
+let qi=0,sc=0,res=[];
+function quiz(){const z=$('qz');
+ if(qi>=Q.length){z.innerHTML=`<div class="sg"><div style="text-align:center"><div class="sc">${sc}/${Q.length}</div><div style="font-weight:800;color:var(--ink2)">${sc===Q.length?'නියමයි! 🟢':sc>=3?'හොඳයි 🟡':'තව ටිකක් 🔴'}</div></div></div>
+  <div><div class="qn">ඉවරයි</div><div class="qq">${sc===Q.length?'ඔයා written exam එකට ready වගේ!':'ඉතුරු ටික lesson එකේදී කියලා දෙන්නම්.'}</div><p style="color:var(--ink2)">Exam එකට තියෙන signs ඔක්කොම අපේ free class එකේදී කියලා දෙනවා.</p>
+  <div class="dots">${res.map(r=>`<i class="${r?'y':'n'}"></i>`).join('')}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:16px"><button class="btn o" type="button" id="qr">ආයෙත් try කරන්න</button><a class="btn a" href="#pkg">Lessons බලන්න</a></div></div>`;
+  $('qr').onclick=()=>{qi=0;sc=0;res=[];quiz()};if(sc>=3)pop(z.querySelector('.sc'));return}
+ const q=Q[qi];z.innerHTML=`<div class="sg">${SG[q.s]}</div><div><div class="qn">Sign ${qi+1} / ${Q.length}</div><div class="qq">මේ sign එකේ තේරුම මොකක්ද?</div>
+  <div class="op">${q.o.map((o,i)=>`<button type="button" data-i="${i}">${o}</button>`).join('')}</div>
+  <div class="dots">${Q.map((_,i)=>`<i class="${i<qi?(res[i]?'y':'n'):i===qi?'c':''}"></i>`).join('')}</div></div>`;
+ z.querySelector('.op').onclick=e=>{const b=e.target.closest('button');if(!b||z.dataset.lock)return;z.dataset.lock=1;const i=+b.dataset.i,okk=i===q.a;
+  b.classList.add(okk?'y':'n');z.querySelectorAll('.op button')[q.a].classList.add('y');res.push(okk);if(okk){sc++;pop(b)}
+  setTimeout(()=>{delete z.dataset.lock;qi++;quiz()},900)}}
+quiz();window.QZ=i=>{const b=$('qz').querySelectorAll('.op button')[i];b&&b.click()};
+const SK=['t_first_lesson','t_cones','t_learner_drives','t_keys_handover','t_test_form','t_practice_yard','t_cone_knocked'];const st=SK.map(k=>`<img src="${P+k}.webp" alt="">`).join('');$('tk').innerHTML=st+st;
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.12});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
