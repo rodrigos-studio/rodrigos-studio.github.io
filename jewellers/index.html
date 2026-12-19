@@ -1,0 +1,246 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://rodrigos-studio.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ranmali Jewellers · demo</title>
+<meta name="description" content="Demo website for a jewellery shop: today&#x27;s gold rate, price calculator by weight and making charge, ring size guide, collections and appointment booking on WhatsApp.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ranmali Jewellers · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Jewellery shop demo: gold rate, price calculator, ring size, appointment.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/jewellers/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Ranmali Jewellers: sample jewellery shop in Gampaha (not real). Colours follow the day's sunbird: royal purple, plum and gold on warm ivory. Light by default, dark only when the device is dark.
+   Features: today's gold rate strip -> price calculator (type, 22K / 24K, weight, making charge) -> ring size slider -> collections with a filter -> appointment -> WhatsApp enquiry with a reference. Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#FBF7F0;--bg2:#FFFFFF;--ink:#2A1238;--ink2:#4C3658;--mut:#7E6C86;--ac:#6A2E9C;--on:#fff;--gold:#C8932A;--ac2:#7B1F4B;--ok:#1E8E5A;--bl:#EFE4F5;--line:rgba(42,18,56,.15);--card:rgba(255,255,255,.95);--ov:rgba(251,247,240,.5);--ov2:rgba(251,247,240,.86);--wa:#1FAF5A;--sh:0 14px 30px rgba(60,30,80,.14);--bad:#C0392B}
+@media (prefers-color-scheme: dark){:root{--bg:#160A1F;--bg2:#24132F;--ink:#FBF3E4;--ink2:#DCCBE3;--mut:#AB97B6;--ac:#F5CF5E;--on:#2A1238;--gold:#D9A233;--ac2:#E58DB2;--ok:#58D69A;--bl:#3A2149;--line:rgba(255,240,210,.16);--card:rgba(32,16,43,.94);--ov:rgba(22,10,31,.55);--ov2:rgba(22,10,31,.86);--sh:0 14px 30px rgba(0,0,0,.5);--bad:#FF7A6B}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"DM Serif Display","Noto Sans Sinhala",serif;font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,64px)}h2{font-size:clamp(29px,4vw,44px)}
+h1 em,h2 em{font-style:italic;color:var(--ac)}
+.ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:590px;font-size:18px}
+.ribbon{background:var(--ink);color:var(--bg);font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline;font-weight:800;color:#F5CF5E}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"DM Serif Display",serif;font-weight:900;font-size:24px;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{font-style:italic;color:var(--ac)}
+.paw{width:30px;height:30px;flex:none}.paw circle,.paw ellipse{fill:var(--ac)}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#17141A}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:19px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/jewellers/hero_jewellery_shop.webp);filter:blur(.5px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:620px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:var(--bl);color:var(--ac)}
+.chips span.g{background:color-mix(in srgb,var(--ac2) 18%,var(--bg2));color:var(--ink2)}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;letter-spacing:0;font-size:13px}
+@media (prefers-color-scheme: dark){.lab b{color:#17141A}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt button{position:relative;border-radius:18px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left;transition:transform .12s}
+.pt button:active{transform:scale(.97)}
+.pt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pt .tx{display:block;padding:8px 12px 10px;line-height:1.25}.pt .tx b{display:block;font-size:15.5px;font-weight:800}.pt .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut)}
+.pt button.on{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 26%,transparent),var(--sh)}
+.pt button:after{content:"";position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.pt button.on:after{content:"✓";display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:900}
+.f input[type=text],.f input[type=date],.f select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px;min-height:50px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ac)}
+/* vaccine calculator */
+.vx{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.vx{grid-template-columns:minmax(0,1fr)}}
+.vx>.card{padding:22px}
+.tl{position:relative;display:flex;flex-direction:column;gap:10px}
+.tl:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--line)}
+.vi{position:relative;display:flex;gap:14px;align-items:center;padding:11px 14px 11px 0;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.vi i{flex:none;position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg2);border:3px solid var(--line);font-style:normal;font-weight:900;font-size:16px}
+.vi b{display:block;font-size:15.5px;line-height:1.3}.vi small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.vi .dt{margin-left:auto;text-align:right;font-weight:800;font-size:14.5px;white-space:nowrap}
+.vi.dn i{background:var(--ok);border-color:var(--ok);color:#fff}.vi.dn .dt{color:var(--ok)}
+.vi.nx{background:var(--bl);border-radius:18px;padding-left:0;box-shadow:0 0 0 2px var(--ac)}.vi.nx i{background:var(--ac);border-color:var(--ac);color:#fff}.vi.nx .dt{color:var(--ac)}
+@media (prefers-color-scheme: dark){.vi.dn i,.vi.nx i{color:#17141A}}
+.nxb{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:800;line-height:1.4}
+.nxb big{display:block;font-family:"DM Serif Display";font-size:30px;color:#F5CF5E}
+@media (prefers-color-scheme: dark){.nxb big{color:#6A2E9C}}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
+/* booking */
+.bk{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sv button{display:flex;gap:11px;align-items:center;padding:8px;border-radius:18px;border:2px solid var(--line);background:var(--bg2);text-align:left;line-height:1.25}
+.sv button img{flex:none;width:58px;height:58px;border-radius:13px;object-fit:cover}
+.sv button b{display:block;font-size:14.5px}.sv button small{display:block;color:var(--mut);font-weight:800;font-size:12.5px}
+.sv button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+@media(max-width:480px){.sv{grid-template-columns:minmax(0,1fr)}}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.pf{grid-template-columns:minmax(0,1fr)}}
+.wt{display:flex;align-items:center;gap:12px;margin-top:4px}.wt input{flex:1;accent-color:var(--ac)}.wt b{min-width:64px;text-align:right;font-family:"DM Serif Display";font-size:22px}
+.idc{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,var(--bl),var(--bg2));border:1px solid var(--line);margin-bottom:12px}
+.idc img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);flex:none}
+.idc b{display:block;font-family:"DM Serif Display";font-size:23px;line-height:1.15}.idc small{display:block;font-weight:800;font-size:13px;color:var(--mut)}
+.idc .sz{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:10px;background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.idc .sz{color:#17141A}}
+.dy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(max-width:560px){.dy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dy button{padding:9px 4px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:center;line-height:1.15}
+.dy button span{display:block;font-size:12px;font-weight:800;color:var(--mut)}.dy button b{display:block;font-family:"DM Serif Display";font-size:24px}
+.dy button small{display:block;font-size:11.5px;font-weight:800;color:var(--ok);margin-top:3px}
+.dy button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.sl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sl button{padding:8px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px}
+.sl button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sl button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.sl button.on{color:#17141A}}
+.sm{padding:20px;position:sticky;top:90px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap;text-align:right}
+.tot{font-family:"DM Serif Display";font-weight:900;font-size:38px;color:var(--ac);line-height:1.1;margin-top:10px}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"DM Serif Display";font-weight:900;font-size:38px;color:var(--ok)}
+/* shop */
+.shp{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.shp{grid-template-columns:minmax(0,1fr)}}
+.sh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.sh3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.it{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.it img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.it .tx{padding:9px 11px 11px;line-height:1.3;flex:1;display:flex;flex-direction:column}.it b{font-size:14.5px}.it small{font-size:12px;color:var(--mut);font-weight:700}
+.it .pr{font-weight:900;color:var(--ac);margin:4px 0 8px}
+.qt{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:30px;padding:2px}
+.qt button{width:34px;height:34px;border-radius:50%;font-weight:900;font-size:19px;background:var(--bl);color:var(--ac)}.qt span{font-weight:900}
+.it.in{box-shadow:0 0 0 3px var(--ac),var(--sh)}
+.dl{font-size:13.5px;font-weight:800;color:var(--ok);margin-top:6px}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tk{display:flex;gap:14px;width:max-content;animation:slide 44s linear infinite}.strip img{width:190px;height:142px;border-radius:16px;object-fit:cover;display:block;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"DM Serif Display","Noto Sans Sinhala";font-weight:800;font-size:21px;line-height:1.25;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}.strip .tk{animation:none}}
+@media (prefers-color-scheme: dark){.ribbon a{color:#6A2E9C}}
+
+h1,h2,.logo,.wy b{font-family:"DM Serif Display","Noto Sans Sinhala",serif;font-weight:400}h1,h2{font-weight:700}h1 em,h2 em{font-style:normal}
+.tot,.wt b,.ok .ref,.dy b{font-family:"DM Serif Display",serif!important;font-weight:400!important}
+.card{border-radius:4px;border-top:3px solid var(--gold)}.btn{border-radius:4px}
+.hero{align-items:center}.hero .pbg{background-position:50% 55%}.hero .ic{max-width:560px;padding:0;color:#FFF8EC}.hero .lead{color:#EFE2D2}.hero .pov{background:linear-gradient(90deg,rgba(24,10,34,.94) 0,rgba(24,10,34,.72) 52%,rgba(24,10,34,.12) 100%)}.hero .ey,.hero h1 em{color:#F5CF5E}.hero .btn.a{background:#F5CF5E;color:#2A1238}.hero .btn.o{border-color:rgba(245,207,94,.6)}
+@media(max-width:700px){.hero .pov{background:linear-gradient(0deg,rgba(24,10,34,.96) 30%,rgba(24,10,34,.5) 100%)}.hero{align-items:flex-end}}
+.rate{background:#2A1238;color:#FFF3D6;border-block:3px solid #D9A233}.rate .wrap{display:flex;justify-content:space-between;gap:10px 26px;flex-wrap:wrap;padding-block:16px}.rate span{font-size:13px;font-weight:700;color:#D9C4E6}.rate b{display:block;font-family:"DM Serif Display",serif;font-weight:400;font-size:25px;line-height:1.15;color:#F5CF5E;white-space:nowrap}.rate .dt b{color:#fff}
+@media(max-width:600px){.rate .wrap{display:grid;grid-template-columns:1fr 1fr}.rate .dt{grid-column:1/-1}.rate b{font-size:22px}}
+.ty{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:560px){.ty{grid-template-columns:repeat(2,minmax(0,1fr))}}.ty button{border:2px solid var(--line);background:var(--bg2);padding:5px 5px 9px;border-radius:4px;line-height:1.2}.ty img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;margin-bottom:7px;border-radius:2px}.ty button.on{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 30%,transparent)}
+.sl button,.dy button{border-radius:4px}.sl button.on{color:var(--on)!important}.fl{margin:18px 0 16px}
+.rg{display:flex;align-items:center;gap:24px;justify-content:center;margin-bottom:16px}.rg svg{width:200px;height:200px;flex:none}.rg small{display:block;font-weight:700;color:var(--mut);font-size:13px}.rg b{display:block;font-size:22px;margin-bottom:8px}.rg big{font-family:"DM Serif Display",serif;font-size:66px;line-height:1;color:var(--ac)}@media(max-width:420px){.rg svg{width:170px;height:170px}}
+.ol{padding-left:22px;color:var(--ink2)}.ol li{margin-bottom:8px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}@media(max-width:800px){.cg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}.cg button{position:relative;text-align:left;background:var(--bg2);border:2px solid transparent;box-shadow:var(--sh);border-radius:4px;overflow:hidden}.cg img{display:block;width:100%;aspect-ratio:1;object-fit:cover}.cg span{display:block;padding:10px 12px 13px;line-height:1.35}.cg b{display:block;font-size:15.5px}.cg small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}.cg em{font-style:normal;font-weight:800;color:var(--ac)}.cg button.on{border-color:var(--gold)}.cg button.on:after{content:"✓";position:absolute;right:10px;top:10px;width:30px;height:30px;display:grid;place-items:center;border-radius:50%;background:#F5CF5E;color:#2A1238;font-weight:900}
+.btn.a,.lab b{color:var(--on)}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත shop එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top">Ranmali <i>Jewellers</i></a><nav><a href="#calc">ගාණ</a><a href="#ring">Ring size</a><a href="#col">Collections</a><a href="#book">Appointment</a></nav><a class="btn a" href="#calc">අද ගාණ</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="ic rv">
+  <span class="ey">Jewellers · Gampaha</span>
+  <h1>රත්තරන් ගන්න කලින් <em>ගාණ දැනගන්න</em></h1>
+  <p class="lead">අද gold rate එක, බර අනුව මුළු ගාණ, making charge එකත් එක්කම මෙතනම බලන්න. කැමති එකක් දැක්කම shop එකට ඇවිත් බලන්න වෙලාවක් වෙන් කරගන්න.</p>
+  <div class="row"><a class="btn a" href="#calc">ගාණ බලන්න</a><a class="btn o" href="#col">Collections</a></div>
+ </div></div>
+</section>
+<div class="rate"><div class="wrap" id="rt"></div></div>
+<section class="pb d2" id="calc"><div class="pbg" style="background-image:url(../assets/jewellers/bg_gold_display.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Price calculator</span><h2>බර දාන්න, <em>ගාණ එනවා</em></h2>
+  <div class="vx"><div class="card rv">
+    <div class="lab"><b>1</b>මොන වගේ එකක්ද?</div><div class="ty" id="ty"></div>
+    <div class="lab"><b>2</b>Gold එක</div><div class="sl" id="kt"></div>
+    <div class="lab"><b>3</b>බර</div><div class="wt"><input type="range" id="gm" min="1" max="40" step="0.5" value="8" aria-label="බර grams"><b id="gmv">8 g</b></div><p class="note" id="pw"></p>
+   </div>
+   <div class="card sm rv" id="bill"><div class="mbt">ගාණ හැදෙන හැටි</div><div id="ls"></div><div class="tot" id="tot">Rs 0</div><p class="note">පවුමක් = 8 g. Stones තියෙන ඒවා වෙනම. Shop එකේදී බර කිරලා අන්තිම ගාණ කියනවා.</p><a class="btn a" href="#book" style="width:100%;margin-top:12px">මේක බලන්න එනවා</a></div>
+  </div></div>
+</section>
+<section class="pb " id="ring"><div class="pbg" style="background-image:url(../assets/jewellers/bg_jeweller_bench.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Ring size</span><h2>ඇඟිල්ලේ <em>size එක</em> මෙතනින්</h2>
+  <div class="vx"><div class="card rv"><div class="rg"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFE9A6"/><stop offset=".45" stop-color="#D9A233"/><stop offset=".7" stop-color="#FFF0BF"/><stop offset="1" stop-color="#A8741A"/></linearGradient></defs><circle id="rc" cx="100" cy="100" r="60" fill="none" stroke="url(#gg)" stroke-width="13"/><path d="M40 100H160" id="rl" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 4"/></svg><div><small>ඇතුළේ පළල</small><b id="mm">17.3 mm</b><small>Size</small><big id="rs">7</big></div></div>
+    <div class="wt"><input type="range" id="rd" min="0" max="10" step="1" value="4" aria-label="Ring size"></div></div>
+   <div class="card sm rv"><div class="mbt">ගෙදරදී මනින්නේ මෙහෙමයි</div><ol class="ol"><li>දැනට හරියන මුද්දක් ගන්න.</li><li>රූලකින් ඇතුළේ පළල mm වලින් මනින්න.</li><li>Slider එක ඒ ගාණට ගේන්න. Size එක එතන පේනවා.</li></ol><p class="note">හවස් වෙද්දී මනින්න. උදේට ඇඟිලි ටිකක් හීනියි.</p></div>
+  </div></div>
+</section>
+<section class="pb d2" id="col"><div class="pbg" style="background-image:url(../assets/jewellers/bg_gold_abundance.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Collections</span><h2>මේ දවස් වල <em>වැඩියෙන්ම යන ඒවා</em></h2>
+  <div class="sl fl" id="fl"></div><div class="cg" id="cg"></div></div>
+</section>
+<section class="pb " id="book"><div class="pbg" style="background-image:url(../assets/jewellers/bg_jeweller_counter.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Appointment</span><h2>ඇවිත් <em>අතට අරන් බලන්න</em></h2>
+  <div class="vx"><div class="card rv"><div class="lab">දවස</div><div class="dy" id="dy"></div><div class="lab">වෙලාව</div><div class="sl" id="sl"></div>
+    <div class="lab">නම</div><div class="f"><input type="text" id="nm" placeholder="උදා: Nadeesha" autocomplete="off"></div></div>
+   <div class="card sm rv" id="sum"><div class="mbt">Enquiry එක</div><div id="sm"></div><form id="of" novalidate><div class="err" id="er"></div><button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් යවන්න</button></form></div>
+  </div></div>
+</section>
+<section class="pb d2" id="visit"><div class="pbg" style="background-image:url(../assets/jewellers/t_craftsman.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි ගැන</span><h2>අවුරුදු ගාණක් <em>එකම ශිල්පීන්ගේ අතින්</em></h2><div class="wy"><div class="card"><b>බර ඔයා ඉස්සරහම</b><p>හැම එකක්ම ඔයාට පේන්න තරාදියේ තියලා තමයි ගාණ හදන්නේ. Bill එකේ බරයි karat එකයි වෙන වෙනම ලියනවා.</p></div><div class="card"><b>පරණ රත්තරන් මාරු කරන්න</b><p>පරණ එක අරගෙන එන්න. අද rate එකට බලලා අලුත් එකේ ගාණෙන් අඩු කරනවා.</p></div><div class="card"><b>අපි ඉන්න තැන</b><p>Colombo පාර, Gampaha (sample address)<br>සඳු – සෙන 9.30 – 6.30 · WhatsApp 072 203 8444<br>(demo එකේ Rodrigo's Studio number එක)</p></div></div></div>
+</section>
+
+</main>
+<footer><div class="wrap">Ranmali Jewellers කියන්නේ sample shop එකක්. Gold rate එකයි ගාණවලුයි උදාහරණ විතරයි, ඇත්ත market rate එක නෙවෙයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 203 8444</div></footer>
+<a class="wfab" href="https://wa.me/94722038444" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/jewellers/';
+const WA='https://wa.me/94722038444?text=';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+const today=new Date();today.setHours(0,0,0,0);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},dm=d=>`${d.getDate()} ${MN[d.getMonth()]}`;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function pop(el){if(!el)return;const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ const C=['#F5CF5E','#6A2E9C','#D9A233'];
+ c.innerHTML=Array.from({length:18},(_,k)=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:9px;height:9px;border-radius:50%;background:${C[k%3]};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;
+
+const G24=40000,G22=Math.round(G24*22/24/10)*10;
+const TY=[{n:'වළලු',m:.12,img:'t_bangles_wrist',w:16},{n:'මාල',m:.1,img:'t_gold_chains',w:20},{n:'මුදු',m:.15,img:'t_rings',w:4},{n:'Wedding set',m:.14,img:'t_ring_box',w:32}];
+const RS=[['5',15.7],['5½',16.1],['6',16.5],['6½',16.9],['7',17.3],['7½',17.7],['8',18.1],['8½',18.5],['9',19],['9½',19.4],['10',19.8]];
+const CO=[{n:'Kandula bangles',c:0,g:16,img:'t_bangles'},{n:'Six-piece bangle set',c:0,g:36,img:'t_bangles_wrist'},{n:'Rose gold cuffs',c:0,g:20,img:'t_rose_gold_bangles'},{n:'Rope chain',c:1,g:24,img:'t_gold_chains'},{n:'Solitaire ring',c:2,g:3.5,img:'t_rings'},{n:'Couple rings',c:3,g:7,img:'t_ring_box'}];
+let ty=0,kt=22,g=8,ri=4,fl=-1,day=-1,tm='',it='';
+const rate=()=>kt===22?G22:G24,calc=()=>{const a=rate()*g,m=a*TY[ty].m;return {a,m,t:a+m}};
+$('rt').innerHTML=`<span class="dt">අද gold rate<b>${dm(today)}</b></span><span>22K පවුම<b>${R(G22*8)}</b></span><span>22K 1 g<b>${R(G22)}</b></span><span>24K පවුම<b>${R(G24*8)}</b></span><span>24K 1 g<b>${R(G24)}</b></span>`;
+function draw(){$('ty').innerHTML=TY.map((x,i)=>`<button type="button" data-i="${i}" class="${i===ty?'on':''}"><img src="${P+x.img}.webp" alt=""><b>${x.n}</b></button>`).join('');
+ $('kt').innerHTML=[22,24].map(k=>`<button type="button" data-k="${k}" class="${k===kt?'on':''}">${k}K · ${R(k===22?G22:G24)} / g</button>`).join('');
+ $('gm').value=g;$('gmv').textContent=g+' g';$('pw').textContent='= පවුම් '+(g/8).toFixed(2).replace(/\.?0+$/,'');const q=calc();
+ $('ls').innerHTML=`<div class="ln"><span>${kt}K රත්තරන් · ${g} g</span><b>${R(q.a)}</b></div><div class="ln"><span>Making charge · ${Math.round(TY[ty].m*100)}%</span><b>${R(q.m)}</b></div>`;$('tot').textContent=R(q.t);sum()}
+function ring(){const [s,d]=RS[ri];$('rc').setAttribute('r',30+(d-15.7)*9);const r=30+(d-15.7)*9-6.5;$('rl').setAttribute('d',`M${100-r} 100H${100+r}`);$('mm').textContent=d.toFixed(1)+' mm';$('rs').textContent=s;sum()}
+function col(){$('fl').innerHTML=['ඔක්කොම',...TY.map(x=>x.n)].map((n,i)=>`<button type="button" data-i="${i-1}" class="${i-1===fl?'on':''}">${n}</button>`).join('');
+ $('cg').innerHTML=CO.filter(x=>fl<0||x.c===fl).map(x=>`<button type="button" data-n="${x.n}" class="${x.n===it?'on':''}"><img src="${P+x.img}.webp" alt=""><span><b>${x.n}</b><small>22K · ${x.g} g</small><em>${R(x.g*G22*(1+TY[x.c].m))}</em></span></button>`).join('')}
+const DAYS=[1,2,3,4,5,6,7,8].map(i=>add(today,i)).filter(d=>d.getDay()!==0&&!(d.getMonth()===11&&d.getDate()===25)).slice(0,6),TM=['10.00 am','11.30 am','1.30 pm','3.00 pm','4.30 pm','6.00 pm'];
+function bk(){$('dy').innerHTML=DAYS.map((d,i)=>`<button type="button" data-i="${i}" class="${i===day?'on':''}"><span>${WD[d.getDay()]}</span><b>${d.getDate()}</b><small>${MN[d.getMonth()]}</small></button>`).join('');
+ $('sl').innerHTML=TM.map((t,i)=>`<button type="button" data-t="${t}" ${(i*7+Math.max(0,day)*3)%5===1?'disabled':''} class="${t===tm?'on':''}">${t}</button>`).join('');sum()}
+function sum(){const q=calc(),c=CO.find(x=>x.n===it);$('sm').innerHTML=`<div class="ln"><span>බලන්න ඕන එක</span><b>${c?c.n:TY[ty].n+' · '+kt+'K '+g+' g'}</b></div><div class="ln"><span>ආසන්න ගාණ</span><b>${R(c?c.g*G22*(1+TY[c.c].m):q.t)}</b></div>${(c?c.c:ty)>1?`<div class="ln"><span>Ring size</span><b>${RS[ri][0]}</b></div>`:''}<div class="ln"><span>එන වෙලාව</span><b>${day>=0&&tm?dm(DAYS[day])+' · '+tm:'තෝරලා නෑ'}</b></div>`}
+$('ty').onclick=e=>{const b=e.target.closest('button');if(b){ty=+b.dataset.i;g=TY[ty].w;it='';draw();col()}};
+$('kt').onclick=e=>{const b=e.target.closest('button');if(b){kt=+b.dataset.k;draw()}};$('gm').oninput=()=>{g=+$('gm').value;draw()};
+$('rd').oninput=()=>{ri=+$('rd').value;ring()};
+$('fl').onclick=e=>{const b=e.target.closest('button');if(b){fl=+b.dataset.i;col()}};
+$('cg').onclick=e=>{const b=e.target.closest('button');if(b){it=it===b.dataset.n?'':b.dataset.n;col();sum();pop($('cg').querySelector('.on'))}};
+$('dy').onclick=e=>{const b=e.target.closest('button');if(b){day=+b.dataset.i;tm='';bk()}};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){tm=b.dataset.t;$('er').textContent='';bk()}};
+$('of').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim();if(day<0||!tm){$('er').textContent='දවසයි වෙලාවයි තෝරන්න.';return}if(!n){$('er').textContent='නම දාන්න.';return}
+ const ref='RJ'+String(Date.now()).slice(-4),u=WA+encodeURIComponent(`Ranmali Jewellers enquiry ${ref}\n`+[...$('sm').querySelectorAll('.ln')].map(x=>x.children[0].textContent+': '+x.children[1].textContent).join('\n')+`\nනම: ${n}`);
+ $('of').innerHTML=`<div class="ok"><p>${esc(n)}, අපි බලාගෙන ඉන්නවා</p><div class="ref">${ref}</div><p class="note">WhatsApp open වුණේ නැත්නම් මේ button එක ඔබන්න.</p><a class="btn w" style="margin-top:12px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;pop($('sum'));window.open(u,'_blank','noopener')};
+draw();ring();col();bk();
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
