@@ -1,0 +1,261 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://rodrigos-studio.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Inkwell Printers · demo</title>
+<meta name="description" content="Demo website for a print shop: instant quote by product, size, paper and quantity with the ready date, live card preview, design upload, proof approval and WhatsApp order.">
+<meta property="og:type" content="website"><meta property="og:title" content="Inkwell Printers · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Print shop demo: instant quote, ready date, design upload and proof approval.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/printers/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=DM+Serif+Display&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Inkwell Printers: sample print shop in Maradana (not real). Colours follow the day's black-hooded oriole: yellow, ink black, cyan (+ the M of CMYK). Light by default, dark only when the device is dark.
+   Features: quote calculator (product, size, paper, quantity, extras -> price, price each, ready date) with a live preview of the printed piece -> design upload (stays on the device) -> proof approval -> WhatsApp order with a reference. Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#F6F6F3;--bg2:#FFFFFF;--ink:#17191D;--ink2:#3C4048;--mut:#6B707A;--ac:#0A7FB5;--on:#fff;--yl:#FFD21F;--ac2:#E2247F;--ok:#1E8E5A;--bl:#E6F3FA;--line:rgba(23,25,29,.22);--card:rgba(255,255,255,.96);--ov:rgba(246,246,243,.45);--ov2:rgba(246,246,243,.86);--wa:#1FAF5A;--sh:0 10px 22px rgba(0,0,0,.12);--bad:#C4193F}
+@media (prefers-color-scheme: dark){:root{--bg:#111317;--bg2:#1C1F25;--ink:#F5F4EE;--ink2:#D2D3D2;--mut:#A0A4AC;--ac:#3CBDF2;--on:#0B1A22;--yl:#E9B800;--ac2:#FF6BAE;--ok:#58D69A;--bl:#22303A;--line:rgba(255,255,255,.24);--card:rgba(23,26,31,.95);--ov:rgba(17,19,23,.5);--ov2:rgba(17,19,23,.86);--sh:0 10px 22px rgba(0,0,0,.5);--bad:#FF7D93}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Sora","Noto Sans Sinhala",serif;font-weight:800;line-height:1.1;text-wrap:balance}
+h1{font-size:clamp(36px,5.6vw,64px)}h2{font-size:clamp(29px,4vw,44px)}
+h1 em,h2 em{font-style:italic;color:var(--ac)}
+.ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:590px;font-size:18px}
+.ribbon{background:var(--ink);color:var(--bg);font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline;font-weight:800;color:#FFD21F}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Sora",serif;font-weight:900;font-size:24px;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{font-style:italic;color:var(--ac)}
+.paw{width:30px;height:30px;flex:none}.paw circle,.paw ellipse{fill:var(--ac)}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:40px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:#fff}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+@media (prefers-color-scheme: dark){.btn.a{color:#17141A}}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:19px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 40s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:48s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:24px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/printers/hero_printer_at_press.webp);filter:blur(.5px)}
+.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 40%,rgba(0,0,0,0) 80%)}
+.hero .ic{max-width:620px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:20px;background:var(--bl);color:var(--ac)}
+.chips span.g{background:color-mix(in srgb,var(--ac2) 18%,var(--bg2));color:var(--ink2)}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#fff;letter-spacing:0;font-size:13px}
+@media (prefers-color-scheme: dark){.lab b{color:#17141A}}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pt button{position:relative;border-radius:18px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left;transition:transform .12s}
+.pt button:active{transform:scale(.97)}
+.pt img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.pt .tx{display:block;padding:8px 12px 10px;line-height:1.25}.pt .tx b{display:block;font-size:15.5px;font-weight:800}.pt .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut)}
+.pt button.on{border-color:var(--ac);box-shadow:0 0 0 4px color-mix(in srgb,var(--ac) 26%,transparent),var(--sh)}
+.pt button:after{content:"";position:absolute;right:9px;top:9px;width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 10px rgba(0,0,0,.2)}
+.pt button.on:after{content:"✓";display:grid;place-items:center;background:var(--ac);color:#fff;font-weight:900}
+.f input[type=text],.f input[type=date],.f select{width:100%;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-size:16px;min-height:50px}
+.f input:focus,.f select:focus{outline:none;border-color:var(--ac)}
+/* vaccine calculator */
+.vx{display:grid;grid-template-columns:.85fr 1.15fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.vx{grid-template-columns:minmax(0,1fr)}}
+.vx>.card{padding:22px}
+.tl{position:relative;display:flex;flex-direction:column;gap:10px}
+.tl:before{content:"";position:absolute;left:19px;top:10px;bottom:10px;width:3px;border-radius:2px;background:var(--line)}
+.vi{position:relative;display:flex;gap:14px;align-items:center;padding:11px 14px 11px 0;animation:in .45s both}
+@keyframes in{from{opacity:0;transform:translateX(-14px)}}
+.vi i{flex:none;position:relative;z-index:1;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--bg2);border:3px solid var(--line);font-style:normal;font-weight:900;font-size:16px}
+.vi b{display:block;font-size:15.5px;line-height:1.3}.vi small{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.vi .dt{margin-left:auto;text-align:right;font-weight:800;font-size:14.5px;white-space:nowrap}
+.vi.dn i{background:var(--ok);border-color:var(--ok);color:#fff}.vi.dn .dt{color:var(--ok)}
+.vi.nx{background:var(--bl);border-radius:18px;padding-left:0;box-shadow:0 0 0 2px var(--ac)}.vi.nx i{background:var(--ac);border-color:var(--ac);color:#fff}.vi.nx .dt{color:var(--ac)}
+@media (prefers-color-scheme: dark){.vi.dn i,.vi.nx i{color:#17141A}}
+.nxb{margin-top:16px;padding:14px 16px;border-radius:18px;background:var(--ink);color:var(--bg);font-weight:800;line-height:1.4}
+.nxb big{display:block;font-family:"Sora";font-size:30px;color:#FFD21F}
+@media (prefers-color-scheme: dark){.nxb big{color:#0A7FB5}}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
+/* booking */
+.bk{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.bk{grid-template-columns:minmax(0,1fr)}}
+.sv{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sv button{display:flex;gap:11px;align-items:center;padding:8px;border-radius:18px;border:2px solid var(--line);background:var(--bg2);text-align:left;line-height:1.25}
+.sv button img{flex:none;width:58px;height:58px;border-radius:13px;object-fit:cover}
+.sv button b{display:block;font-size:14.5px}.sv button small{display:block;color:var(--mut);font-weight:800;font-size:12.5px}
+.sv button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 7%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+@media(max-width:480px){.sv{grid-template-columns:minmax(0,1fr)}}
+.pf{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:480px){.pf{grid-template-columns:minmax(0,1fr)}}
+.wt{display:flex;align-items:center;gap:12px;margin-top:4px}.wt input{flex:1;accent-color:var(--ac)}.wt b{min-width:64px;text-align:right;font-family:"Sora";font-size:22px}
+.idc{display:flex;gap:14px;align-items:center;padding:14px;border-radius:20px;background:linear-gradient(135deg,var(--bl),var(--bg2));border:1px solid var(--line);margin-bottom:12px}
+.idc img{width:76px;height:76px;border-radius:50%;object-fit:cover;border:3px solid var(--ac);flex:none}
+.idc b{display:block;font-family:"Sora";font-size:23px;line-height:1.15}.idc small{display:block;font-weight:800;font-size:13px;color:var(--mut)}
+.idc .sz{display:inline-block;margin-top:5px;font-size:12px;font-weight:800;padding:2px 9px;border-radius:10px;background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.idc .sz{color:#17141A}}
+.dy{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}@media(max-width:560px){.dy{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.dy button{padding:9px 4px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:center;line-height:1.15}
+.dy button span{display:block;font-size:12px;font-weight:800;color:var(--mut)}.dy button b{display:block;font-family:"Sora";font-size:24px}
+.dy button small{display:block;font-size:11.5px;font-weight:800;color:var(--ok);margin-top:3px}
+.dy button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 9%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.sl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.sl button{padding:8px 13px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14.5px}
+.sl button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.sl button.on{border-color:var(--ac);background:var(--ac);color:#fff}
+@media (prefers-color-scheme: dark){.sl button.on{color:#17141A}}
+.sm{padding:20px;position:sticky;top:90px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:8px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap;text-align:right}
+.tot{font-family:"Sora";font-weight:900;font-size:38px;color:var(--ac);line-height:1.1;margin-top:10px}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Sora";font-weight:900;font-size:38px;color:var(--ok)}
+/* shop */
+.shp{display:grid;grid-template-columns:1.3fr .7fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.shp{grid-template-columns:minmax(0,1fr)}}
+.sh3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.sh3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.it{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.it img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.it .tx{padding:9px 11px 11px;line-height:1.3;flex:1;display:flex;flex-direction:column}.it b{font-size:14.5px}.it small{font-size:12px;color:var(--mut);font-weight:700}
+.it .pr{font-weight:900;color:var(--ac);margin:4px 0 8px}
+.qt{margin-top:auto;display:flex;align-items:center;justify-content:space-between;border:2px solid var(--line);border-radius:30px;padding:2px}
+.qt button{width:34px;height:34px;border-radius:50%;font-weight:900;font-size:19px;background:var(--bl);color:var(--ac)}.qt span{font-weight:900}
+.it.in{box-shadow:0 0 0 3px var(--ac),var(--sh)}
+.dl{font-size:13.5px;font-weight:800;color:var(--ok);margin-top:6px}
+.strip{overflow:hidden;padding:18px 0;background:var(--bg2);border-block:1px solid var(--line)}.strip .tk{display:flex;gap:14px;width:max-content;animation:slide 44s linear infinite}.strip img{width:190px;height:142px;border-radius:16px;object-fit:cover;display:block;box-shadow:var(--sh)}@keyframes slide{to{transform:translateX(-50%)}}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Sora","Noto Sans Sinhala";font-weight:800;font-size:21px;line-height:1.25;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}.strip .tk{animation:none}}
+@media (prefers-color-scheme: dark){.ribbon a{color:#0A7FB5}}
+
+h1,h2,.logo,.wy b{font-family:"Sora","Noto Sans Sinhala",sans-serif;font-weight:800;letter-spacing:-.02em}h1 em,h2 em{font-style:normal;background:linear-gradient(0deg,var(--yl) 0 38%,transparent 38%);color:inherit}.tot,.wt b,.ok .ref{font-family:"Sora",sans-serif;font-weight:800}
+.card{border-radius:0;border:2px solid var(--ink);box-shadow:8px 8px 0 color-mix(in srgb,var(--ink) 16%,transparent)}.btn{border-radius:0}.btn.o{border-color:var(--ink);background:var(--bg2)}.btn.o.on{background:var(--yl);color:#17191D}
+@media(max-width:700px){.card{box-shadow:5px 5px 0 color-mix(in srgb,var(--ink) 16%,transparent)}}
+.hero .pbg{background-position:50% 30%}.cmyk{position:absolute;left:0;right:0;bottom:0;display:flex;height:14px}.cmyk i{flex:1;background:#1BA9E3}.cmyk i:nth-child(2){background:#E2247F}.cmyk i:nth-child(3){background:#FFD21F}.cmyk i:nth-child(4){background:#17191D}
+.pd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:24px}@media(max-width:700px){.pd{grid-template-columns:repeat(2,minmax(0,1fr))}}.pd button{background:var(--bg2);border:2px solid var(--ink);text-align:left;padding-bottom:11px;line-height:1.3}.pd img{display:block;width:100%;aspect-ratio:3/2;object-fit:cover;margin-bottom:9px}.pd b,.pd small{display:block;padding:0 12px}.pd small{color:var(--mut);font-weight:700;font-size:13px}.pd button.on{background:var(--yl);color:#17191D;box-shadow:6px 6px 0 var(--ac)}.pd button.on small{color:#4a4416}
+.sl button{border-radius:0;border-color:var(--line)}.sl button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)!important}
+.xt{display:flex;flex-wrap:wrap;gap:8px 18px}.xt button{display:flex;align-items:center;gap:9px;font-weight:800;font-size:15px;min-height:36px}.xt i{width:24px;height:24px;border:2px solid var(--ink);background:var(--bg2);display:grid;place-items:center;font-style:normal;font-size:14px}.xt .on i{background:var(--ac)}.xt .on i:after{content:"✓";color:#fff;font-weight:900}
+.sheet{height:210px;display:grid;grid-template-rows:minmax(0,1fr);place-items:center;background:var(--bl);margin:-4px -4px 14px;padding:18px;overflow:hidden}.sheet.big{height:270px}.pv{height:100%;width:100%;max-width:280px;min-height:0;display:grid;grid-template-rows:minmax(0,1fr);place-items:center}
+.pc{background:#fff;color:#23262C;box-shadow:0 10px 22px rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:10px;max-width:100%;max-height:100%;line-height:1.3;overflow:hidden}.pc b{font-family:"Sora","Noto Sans Sinhala";font-size:17px;line-height:1.15}.pc small{font-size:9.5px;font-weight:700;color:#6b6f78}.pc hr{width:34px;border:0;border-top:2px solid #1BA9E3;margin:8px 0}.pc img{width:100%;height:100%;object-fit:cover;display:block}
+.pc .nmo{position:absolute;transform:translate(-50%,-50%);width:max-content;max-width:92%;text-align:center;padding:4px 6px;font-family:"Sora","Noto Sans Sinhala",sans-serif;font-weight:700;line-height:1.15;overflow-wrap:anywhere;cursor:grab;touch-action:none;user-select:none;border:1px dashed transparent;border-radius:4px}
+#pv2 .pc .nmo:hover,#pv2 .pc .nmo.drg,#pv2 .pc .nmo.sel{border-color:rgba(255,255,255,.75)}.pc .nmo.drg{cursor:grabbing}
+#pv .nmo{pointer-events:none}
+.nmf{display:flex;gap:8px;align-items:center;margin-bottom:8px}.nmf input{flex:1;min-width:0}.nrm{width:40px;height:40px;flex:none;border:1px solid rgba(128,128,128,.6);background:transparent;color:inherit;font-size:20px;cursor:pointer;border-radius:4px}.nadd{background:none;border:0;color:#1BA9E3;font:inherit;font-weight:700;cursor:pointer;padding:4px 0 14px}.nadd[hidden]{display:none}
+.nmc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-4px 0 16px}.nmc[hidden]{display:none}.nmc button{min-width:40px;height:36px;padding:0 10px;border:1px solid rgba(128,128,128,.6);background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer;border-radius:4px}.nmc .sw{width:30px;min-width:30px;height:30px;padding:0;border-radius:50%;border:2px solid rgba(128,128,128,.6)}.nmc .sw.on{outline:2px solid #1BA9E3;outline-offset:2px}.nmc small{flex-basis:100%;opacity:.75;font-size:13px}
+.pc.w .nmo{font-family:"DM Serif Display","Fraunces",Georgia,serif;font-weight:400;font-size:20px}
+.pc.w{background:#FFFDF7;outline:1px solid #E7D9B8;outline-offset:-7px}.pc.w b{font-family:"DM Serif Display","Fraunces",Georgia,serif;font-weight:400;font-size:20px}.pc.g b{color:#B8861F}.pc.g hr{border-color:#C9982E}.pc.f{background:#FFD21F}.pc.f b{font-size:20px}.pc.f hr{border-color:#E2247F}.pc.n{background:#1BA9E3;color:#fff}.pc.n b{font-size:24px}.pc.n small{color:#EAF8FF}.pc.b{border-left:9px solid #E2247F}.big .pc b{font-size:22px}
+.each{font-weight:700;color:var(--mut);font-size:14px}.rdy{margin-top:12px;padding:11px 13px;background:var(--yl);color:#17191D;font-weight:700}.rdy b{float:right}
+.st{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:16px;font-weight:800}.st span{display:flex;align-items:center;gap:9px;color:var(--mut)}.st i{width:30px;height:30px;border:2px solid currentColor;display:grid;place-items:center;font-style:normal;font-size:14px}.st .dn{color:var(--ink)}.st .dn i{background:var(--ac);border-color:var(--ac);color:#fff}
+.dz{display:flex;flex-wrap:wrap;gap:10px;padding:16px;border:2px dashed var(--mut)}.dz label{cursor:pointer}.ck{display:flex;gap:12px;align-items:flex-start;font-weight:700;cursor:pointer}.ck input{width:26px;height:26px;accent-color:var(--ac);flex:none}.ln small{color:var(--mut);font-weight:700}.f input[type=text]{border-radius:0}
+.btn.a,.lab b{color:var(--on)}.lab b{border-radius:0}
+@media (prefers-color-scheme: dark){h1 em,h2 em{background:none;color:var(--yl)}}</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත shop එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top">Inkwell <i>Printers</i></a><nav><a href="#quote">Quote</a><a href="#proof">Design · Proof</a><a href="#why">අපි ගැන</a><a href="#visit">අපි කොහෙද</a></nav><a class="btn a" href="#quote">ගාණ බලන්න</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Print shop · Maradana</span>
+  <h1>Print එකට <em>කීයද?</em> තත්පර 10න් බලන්න</h1>
+  <p class="lead">Wedding cards, business cards, flyers, banners. Size එක, paper එක, ගාණ තෝරද්දී මුළු මුදලයි හම්බෙන දවසයි එතනම පේනවා. Design එකත් මෙතනින්ම දාන්න.</p>
+  <div class="row"><a class="btn a" href="#quote">Quote එකක් ගන්න</a><a class="btn o" href="#proof">Design එක දාන්න</a></div>
+ </div></div>
+ <div class="cmyk" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</section>
+<section class="pb d2" id="quote"><div class="pbg" style="background-image:url(../assets/printers/bg_offset_line.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Print quote</span><h2>මොනවද <em>print කරන්නේ?</em></h2>
+  <div class="pd" id="pd"></div>
+  <div class="vx"><div class="card rv">
+    <div class="lab"><b>1</b>Size</div><div class="sl" id="sz"></div>
+    <div class="lab"><b>2</b>Paper</div><div class="sl" id="pp"></div>
+    <div class="lab"><b>3</b>කීයක් ඕනද?</div><div class="sl" id="qy"></div>
+    <div class="lab"><b>4</b>තව දේවල්</div><div class="xt" id="xt"></div>
+   </div>
+   <div class="card sm rv" id="bill"><div class="sheet"><div class="pv" id="pv"></div></div><div id="ls"></div><div class="tot" id="tot">Rs 0</div><p class="each" id="each"></p><div class="rdy" id="rdy"></div></div>
+  </div></div>
+</section>
+<section class="pb " id="proof"><div class="pbg" style="background-image:url(../assets/printers/bg_press_inks.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Design · Proof</span><h2>Print වෙන්න කලින් <em>ඔයා බලනවා</em></h2>
+  <div class="st" id="st"></div>
+  <div class="vx"><div class="card rv"><div class="lab"><b>1</b>Design එක</div>
+    <div class="dz" id="dz"><label class="btn o">Image එකක් දාන්න<input type="file" id="fi" accept="image/png,image/jpeg,image/webp" hidden></label><button class="btn o" type="button" id="dd">අපිට design කරන්න දෙන්න</button></div>
+    <div class="lab"><b>2</b>Card එකේ නම්</div><div id="nms"></div><button type="button" class="nadd" id="nadd">+ තව නමක් / text එකක්</button>
+    <div class="nmc" id="nmc" hidden><button type="button" data-a="-" aria-label="නම පොඩි කරන්න">A−</button><button type="button" data-a="+" aria-label="නම ලොකු කරන්න">A+</button><button type="button" class="sw on" data-c="0" style="background:#fff" aria-label="සුදු"></button><button type="button" class="sw" data-c="1" style="background:#1d1d1f" aria-label="කළු"></button><button type="button" class="sw" data-c="2" style="background:#E8C35A" aria-label="රන්"></button><button type="button" data-a="r">මැදට</button><small>Proof එකේ හැම නමක්ම වෙන වෙනම අල්ලලා ඕන තැනට ගෙනියන්න. A− A+ සහ පාට වැඩ කරන්නේ තෝරපු (කොටුව තියෙන) නමට.</small></div>
+    <div class="lab"><b>3</b>Proof එක හරිද?</div><label class="ck"><input type="checkbox" id="okp"><span>අකුරු, නම්, දිනය ඔක්කොම බැලුවා. Print කරන්න.</span></label>
+   </div>
+   <div class="card sm rv" id="pf"><div class="mbt">Proof එක</div><div class="sheet big"><div class="pv" id="pv2"></div></div><form id="of" novalidate><div class="err" id="er"></div><button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් order කරන්න</button></form></div>
+  </div></div>
+</section>
+<section class="pb d2" id="why"><div class="pbg" style="background-image:url(../assets/printers/t_press_rollers.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි ගැන</span><h2>පොඩි order එකත් <em>එකම පිළිවෙළට</em></h2><div class="wy"><div class="card"><b>Proof එකක් අනිවාර්යයි</b><p>ඔයා OK කියනකම් machine එක on වෙන්නේ නෑ. අකුරක් වැරදිලා නම් free හදලා දෙනවා.</p></div><div class="card"><b>Paper එක අල්ලලා බලන්න</b><p>Shop එකට එන්න. Matte, gloss, textured samples ඔක්කොම මේසේ උඩ තියෙනවා.</p></div><div class="card"><b>හදිසි වැඩ</b><p>Business cards, flyers උදේ දුන්නොත් හවසට. Banner එකක් නම් පැය කීපයයි.</p></div></div></div>
+</section>
+<section class="pb " id="visit"><div class="pbg" style="background-image:url(../assets/printers/bg_small_press_bw.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි කොහෙද</span><h2>Maradana station එකට <em>පයින් විනාඩි 5යි</em></h2><div class="wy"><div class="card"><b>තැන</b><p>Maradana පාර, Colombo 10 (sample address)</p></div><div class="card"><b>වෙලාව</b><p>සඳු – සෙන 8.30 – 6.30<br>ඉරිදා වහලා</p></div><div class="card"><b>Contact</b><p>WhatsApp 072 203 8444<br>(demo එකේ Rodrigo's Studio number එක)</p></div></div></div>
+</section>
+
+</main>
+<footer><div class="wrap">Inkwell Printers කියන්නේ sample shop එකක්. ගාණවලුයි දවස් ගණනුයි උදාහරණ විතරයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 203 8444</div></footer>
+<a class="wfab" href="https://wa.me/94722038444" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/printers/';
+const WA='https://wa.me/94722038444?text=';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],WD=['ඉරි','සඳු','අඟ','බදා','බ්‍රහ','සිකු','සෙන'];
+const today=new Date();today.setHours(0,0,0,0);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},dm=d=>`${d.getDate()} ${MN[d.getMonth()]}`;
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function pop(el){if(!el)return;const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ const C=['#1BA9E3','#E2247F','#FFD21F'];
+ c.innerHTML=Array.from({length:18},(_,k)=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:9px;height:9px;border-radius:50%;background:${C[k%3]};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;
+
+const PD=[{n:'Wedding cards',img:'t_card_samples',sz:[['5 × 7 in',1,5/7],['6 × 6 in',1.1,1],['4 × 8 in',1.05,.5]],pp:[['Textured 300gsm',1],['Pearl 280gsm',1.25],['Matte 350gsm',1.1]],q:[50,100,200,300],b:85,set:4500,d:4,k:'w'},
+ {n:'Business cards',img:'t_blank_cards',sz:[['3.5 × 2 in',1,1.75],['Square 2.5 in',1.1,1]],pp:[['Matte 350gsm',1],['Gloss 350gsm',1],['Textured 300gsm',1.4]],q:[100,250,500,1000],b:7,set:1200,d:1,k:'b'},
+ {n:'Flyers',img:'t_paper_stack',sz:[['A5',1,.707],['A4',1.7,.707],['DL',.8,.48]],pp:[['Gloss 130gsm',1],['Matte 170gsm',1.25]],q:[250,500,1000,2000],b:9,set:1500,d:1,k:'f'},
+ {n:'Banners',img:'t_press_rollers',sz:[['3 × 2 ft',1,1.5],['6 × 3 ft',3,2],['10 × 4 ft',6.6,2.5]],pp:[['Flex',1],['Star flex',1.3]],q:[1,2,5,10],b:1100,set:0,d:1,k:'n'}];
+const XT=[['Gold foil',18,['w','b']],['පිටිපස්සත් print',.35,['w','b','f']],['Envelopes',22,['w']],['Eyelets',250,['n']],['හදිසි (දවසක් කලින්)',.25,['w','b','f','n']]];
+const DISC=[1,.92,.84,.78];
+let p=0,s=0,pa=0,q=1,ex=new Set(),img='',des=0;
+const NC=[['#fff','rgba(0,0,0,.75)'],['#1d1d1f','rgba(255,255,255,.8)'],['#E8C35A','rgba(0,0,0,.75)']];
+let TX=[{t:'',x:50,y:38,s:1,c:0,ph:'උදා: Kasuni'},{t:'',x:50,y:62,s:1,c:0,ph:'උදා: Dilan'}],sel=0;
+const names=()=>TX.map(t=>t.t.trim()).filter(Boolean);
+function inputs(){$('nms').innerHTML=TX.map((t,i)=>`<div class="f nmf"><input type="text" data-i="${i}" placeholder="${t.ph||'නම / text'}" value="${esc(t.t)}" autocomplete="off" aria-label="නම ${i+1}">${TX.length>1?`<button type="button" class="nrm" data-i="${i}" aria-label="මේක අයින් කරන්න">×</button>`:''}</div>`).join('');$('nadd').hidden=TX.length>=5}
+const val=()=>{const x=PD[p],n=x.q[q],u=x.b*x.sz[s][1]*x.pp[pa][1]*DISC[q];let pr=u*n,ad=[];XT.forEach((e,i)=>{if(!ex.has(i)||!e[2].includes(x.k))return;const a=e[1]<1?pr*e[1]:e[1]*n;ad.push([e[0],a])});return {n,pr,ad,t:x.set+pr+ad.reduce((a,b)=>a+b[1],0)+des*2500}};
+const ready=()=>{let d=PD[p].d+(PD[p].k==='w'&&q>1?1:0);if(ex.has(4))d=Math.max(0,d-1);let x=new Date(today);while(d>0||x.getDay()===0){x=add(x,1);if(x.getDay()!==0)d--}return x};
+const face=big=>{const x=PD[p],nm=esc(names().join(' & ')),r=x.sz[s][2],g=ex.has(0)&&(x.k==='w'||x.k==='b');
+ if(img)return `<div class="pc ${x.k}" style="aspect-ratio:${r};${r<1?'height:100%':'width:100%'};padding:0;position:relative"><img src="${img}" alt="ඔයාගේ design එක">${TX.map((t,i)=>t.t.trim()?`<span class="nmo${big&&i===sel?' sel':''}" data-i="${i}" style="left:${t.x}%;top:${t.y}%;font-size:${Math.round((x.k==='w'?20:17)*t.s*(big?1:.8))}px;color:${NC[t.c][0]};text-shadow:0 1px 4px ${NC[t.c][1]}" title="අල්ලලා ඕන තැනට ගෙනියන්න">${esc(t.t.trim())}</span>`:'').join('')}</div>`;
+ const T={w:`<small>Together with their families</small><b>${nm||'Kasuni &amp; Dilan'}</b><hr><small>2027 Feb 14 · 10.15 am<br>Colombo 07</small>`,b:`<b>${nm||'Dilan Perera'}</b><small>Interior Designer</small><hr><small>Colombo · Sri Lanka</small>`,f:`<small>Weekend only</small><b>${nm||'New Year Sale'}</b><hr><small>Dec 26 – Jan 3</small>`,n:`<b>${nm||'Grand Opening'}</b><small>Everyone welcome</small>`};
+ return `<div class="pc ${x.k} ${g?'g':''}" style="aspect-ratio:${r};${r<1?'height:100%':'width:100%'}">${T[x.k]}</div>`};
+const bt=(l,c,f)=>l.map((x,i)=>`<button type="button" data-i="${i}" class="${i===c?'on':''}">${f(x)}</button>`).join('');
+function draw(){const x=PD[p],v=val();
+ $('pd').innerHTML=PD.map((y,i)=>`<button type="button" data-i="${i}" class="${i===p?'on':''}"><img src="${P+y.img}.webp" alt=""><b>${y.n}</b><small>${R(y.b)} සිට</small></button>`).join('');
+ $('sz').innerHTML=bt(x.sz,s,y=>y[0]);$('pp').innerHTML=bt(x.pp,pa,y=>y[0]);$('qy').innerHTML=bt(x.q,q,y=>y.toLocaleString('en-US'));
+ $('xt').innerHTML=XT.map((e,i)=>e[2].includes(x.k)?`<button type="button" data-i="${i}" class="${ex.has(i)?'on':''}"><i></i>${e[0]}</button>`:'').join('');
+ $('ls').innerHTML=`<div class="ln"><span>${x.n} × ${v.n.toLocaleString('en-US')}<br><small>${x.sz[s][0]} · ${x.pp[pa][0]}</small></span><b>${R(v.pr)}</b></div>`+(x.set?`<div class="ln"><span>Plate / setup</span><b>${R(x.set)}</b></div>`:'')+v.ad.map(a=>`<div class="ln"><span>${a[0]}</span><b>${R(a[1])}</b></div>`).join('')+(des?`<div class="ln"><span>Design කරන එක</span><b>${R(2500)}</b></div>`:'');
+ $('tot').textContent=R(v.t);$('each').textContent=`එකකට ${R(v.t/v.n)} ගානේ`;const d=ready();$('rdy').innerHTML=`හම්බෙන දවස <b>${WD[d.getDay()]} · ${dm(d)}</b>`;
+ $('pv').innerHTML=face();$('pv2').innerHTML=face(1);
+ $('nmc').hidden=!(img&&names().length);$('nmc').querySelectorAll('.sw').forEach(w=>w.classList.toggle('on',+w.dataset.c===TX[sel].c));
+ const ds=img||des,ok=$('okp').checked;$('st').innerHTML=['Quote','Design','Proof OK','Print'].map((n,i)=>`<span class="${i===0||(i===1&&ds)||(i===2&&ok)?'dn':''}"><i>${i===0||(i===1&&ds)||(i===2&&ok)?'✓':i+1}</i>${n}</span>`).join('')}
+const on=(id,f)=>$(id).onclick=e=>{const b=e.target.closest('button');if(b){f(+b.dataset.i);draw()}};
+on('pd',i=>{p=i;s=pa=0;q=1;ex=new Set()});on('sz',i=>s=i);on('pp',i=>pa=i);on('qy',i=>q=i);on('xt',i=>ex.has(i)?ex.delete(i):ex.add(i));
+$('dd').onclick=()=>{des=des?0:1;$('dd').classList.toggle('on',!!des);draw()};$('nms').oninput=e=>{const i=+e.target.dataset.i;if(isNaN(i))return;TX[i].t=e.target.value;sel=i;draw()};$('nms').onfocusin=e=>{const i=+e.target.dataset.i;if(!isNaN(i)&&sel!==i){sel=i;draw()}};$('nms').onclick=e=>{const b=e.target.closest('.nrm');if(!b)return;TX.splice(+b.dataset.i,1);sel=Math.min(sel,TX.length-1);inputs();draw()};$('nadd').onclick=()=>{TX.push({t:'',x:50,y:50,s:1,c:TX[sel].c,ph:'නම / දිනය / text'});sel=TX.length-1;inputs();draw();$('nms').querySelectorAll('input')[sel].focus()};$('okp').onchange=()=>{$('er').textContent='';draw();if($('okp').checked)pop($('pv2'))};
+$('nmc').onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=TX[sel];if(b.dataset.c!==undefined)t.c=+b.dataset.c;else if(b.dataset.a==='+')t.s=Math.min(2.2,t.s+.15);else if(b.dataset.a==='-')t.s=Math.max(.6,t.s-.15);else{t.x=50;t.y=50}draw()};
+(()=>{const box=$('pv2');let dg=null;
+ box.addEventListener('pointerdown',e=>{const t=e.target.closest('.nmo');if(!t)return;e.preventDefault();sel=+t.dataset.i;box.querySelectorAll('.nmo').forEach(o=>o.classList.toggle('sel',o===t));$('nmc').querySelectorAll('.sw').forEach(w=>w.classList.toggle('on',+w.dataset.c===TX[sel].c));dg={t,c:t.parentElement.getBoundingClientRect()};t.classList.add('drg');t.setPointerCapture(e.pointerId)});
+ box.addEventListener('pointermove',e=>{if(!dg)return;const c=dg.c;const o=TX[sel];o.x=Math.max(8,Math.min(92,(e.clientX-c.left)/c.width*100));o.y=Math.max(6,Math.min(94,(e.clientY-c.top)/c.height*100));dg.t.style.left=o.x+'%';dg.t.style.top=o.y+'%'});
+ const end=()=>{if(!dg)return;dg.t.classList.remove('drg');dg=null;$('pv').innerHTML=face()};box.addEventListener('pointerup',end);box.addEventListener('pointercancel',end)})();
+$('fi').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{img=r.result;draw()};r.readAsDataURL(f)};
+$('of').onsubmit=e=>{e.preventDefault();if(!$('okp').checked){$('er').textContent='Proof එක බලලා tick එක දාන්න.';return}
+ const x=PD[p],v=val(),ref='IW'+String(Date.now()).slice(-4),u=WA+encodeURIComponent(`Inkwell Printers order ${ref}\n${x.n} × ${v.n}\n${x.sz[s][0]} · ${x.pp[pa][0]}${v.ad.length?'\n+ '+v.ad.map(a=>a[0]).join(', '):''}\nනම්: ${names().join(', ')||'-'}\nDesign: ${img?'මගේ file එක එවන්නම්':des?'Inkwell එකෙන්':'sample එක'}\nහම්බෙන දවස: ${dm(ready())}\nමුළු ගාණ: ${R(v.t)}`);
+ $('of').innerHTML=`<div class="ok"><p>Order එක ලෑස්තියි</p><div class="ref">${ref}</div><p class="note">${dm(ready())} වෙද්දී හම්බෙනවා. WhatsApp open වුණේ නැත්නම් මේ button එක ඔබන්න.</p><a class="btn w" style="margin-top:12px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;pop($('pf'));window.open(u,'_blank','noopener')};
+inputs();draw();
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
