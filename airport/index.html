@@ -1,0 +1,220 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://rodrigos-studio.github.io; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Island Ride Airport Transfers · demo</title>
+<meta name="description" content="Demo website for an airport transfer and taxi service: fare calculator, flight number and arrival time, driver with a name board, hill-country tours, WhatsApp booking.">
+<meta property="og:type" content="website"><meta property="og:title" content="Island Ride Airport Transfers · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Airport transfer demo: fare calculator, flight details, name board pickup, hill-country tours, WhatsApp booking.">
+<meta property="og:url" content="https://rodrigos-studio.github.io/airport/"><meta property="og:image" content="https://rodrigos-studio.github.io/og.png">
+<link rel="icon" type="image/png" href="https://rodrigos-studio.github.io/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Island Ride Airport Transfers: sample airport transfer / taxi service at Katunayake (not real). Colours follow the day's barn swallow: glossy navy, brick red, warm cream. Light by default, dark only when the device is dark.
+   Features: fare calculator (airport -> destination, car / van, one way / return) -> flight number + arrival time -> live name board preview -> hill-country tour add-ons -> WhatsApp booking with a reference. Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#F7F2E9;--bg2:#FFFFFF;--ink:#16224A;--ink2:#38456E;--mut:#6B7491;--ac:#B8432C;--on:#fff;--ac2:#1C2A5C;--ok:#1E7F52;--bl:#F6DFD5;--line:rgba(22,34,74,.16);--card:rgba(255,255,255,.95);--ov:rgba(247,242,233,.42);--ov2:rgba(247,242,233,.88);--wa:#1FAF5A;--sh:0 14px 30px rgba(22,34,74,.16);--bad:#B3261E;--gold:#E7B23C}
+@media (prefers-color-scheme: dark){:root{--bg:#0B1128;--bg2:#141D3D;--ink:#F3EEE4;--ink2:#C9CCDC;--mut:#959CB8;--ac:#FF8466;--on:#2A0B04;--ac2:#9FB2FF;--ok:#5CD69C;--bl:#3A1E26;--line:rgba(255,255,255,.16);--card:rgba(18,26,56,.94);--ov:rgba(11,17,40,.5);--ov2:rgba(11,17,40,.88);--sh:0 14px 30px rgba(0,0,0,.5);--bad:#FF8A80}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Sora","Noto Sans Sinhala",sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(28px,3.8vw,42px)}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+.ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:580px;font-size:18px}
+.ribbon{background:var(--ac2);color:#fff;font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline;font-weight:800;color:#FFC4B3}
+@media (prefers-color-scheme: dark){.ribbon{background:#05081A}}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Sora",sans-serif;font-weight:800;font-size:22px;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;color:var(--ac)}
+.logo svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:var(--on)}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:18px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 38s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:46s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/airport/hero_airport_walkway.webp);filter:blur(.5px);background-position:50% 40%}
+.hero .pov{background:linear-gradient(90deg,var(--ov2) 0,var(--ov) 45%,rgba(0,0,0,0) 80%)}
+@media(max-width:700px){.hero{padding-top:300px}.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 45%,rgba(0,0,0,0) 75%)}}
+.hero .ic{max-width:560px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:10px;background:var(--bl);color:var(--ac)}
+.chips span.g{background:color-mix(in srgb,var(--ac2) 14%,var(--bg2));color:var(--ink2)}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--on);letter-spacing:0;font-size:13px}
+/* route strip */
+.road{height:22px;background:repeating-linear-gradient(90deg,var(--gold) 0 34px,transparent 34px 60px) center/100% 4px no-repeat,var(--ac2)}
+@media (prefers-color-scheme: dark){.road{background:repeating-linear-gradient(90deg,var(--gold) 0 34px,transparent 34px 60px) center/100% 4px no-repeat,#05081A}}
+/* fare calculator */
+.fx{display:grid;grid-template-columns:1.25fr .75fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}}
+.fx>.card{padding:22px}
+.ds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}@media(max-width:600px){.ds{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ds button{padding:11px 12px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);text-align:left;line-height:1.25}
+.ds button b{display:block;font-size:15px}.ds button small{display:block;color:var(--mut);font-weight:700;font-size:12.5px}
+.ds button.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 8%,var(--bg2));box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+.vh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.vh button{position:relative;border-radius:16px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left}
+.vh img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vh .tx{display:block;padding:8px 12px 10px;line-height:1.25}.vh .tx b{display:block;font-size:15.5px}.vh .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut)}
+.vh button.on{border-color:var(--ac)}
+.vh button.on:after{content:"✓";position:absolute;right:9px;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on);font-weight:900}
+.sg{display:inline-flex;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--ac2) 10%,var(--bg2));border:1px solid var(--line)}
+.sg button{padding:9px 16px;border-radius:10px;font-weight:800;font-size:15px}.sg button.on{background:var(--ac);color:var(--on)}
+.rt{display:flex;align-items:center;gap:12px;margin-top:4px;padding:14px 16px;border-radius:16px;background:color-mix(in srgb,var(--ac2) 8%,var(--bg2));border:1px dashed var(--line);font-weight:700;color:var(--ink2);flex-wrap:wrap}
+.rt b{color:var(--ink)}.rt .ar{flex:1;min-width:40px;height:3px;background:repeating-linear-gradient(90deg,var(--ac) 0 10px,transparent 10px 16px)}
+.fp{padding:22px;position:sticky;top:90px}
+.big{font-family:"Sora";font-weight:800;font-size:44px;color:var(--ac);line-height:1.05;margin:6px 0 2px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap;text-align:right}.ln small{color:var(--mut);font-weight:700}
+/* flight + name board */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.mt{grid-template-columns:minmax(0,1fr)}}
+.mt>.card{padding:22px}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.ff{grid-template-columns:minmax(0,1fr)}}
+.ff label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:4px}
+.ff input{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-size:16px;min-height:50px}
+.ff input:focus{outline:none;border-color:var(--ac)}.ff .w2{grid-column:1/-1}
+.tg{display:flex;align-items:center;gap:14px;cursor:pointer;margin-top:14px}.tg input{position:absolute;opacity:0}.kn{width:54px;height:30px;border-radius:20px;background:var(--mut);position:relative;flex:none;transition:.2s}.kn:after{content:"";position:absolute;left:4px;top:4px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s}.tg input:checked+.kn{background:var(--ac)}.tg input:checked+.kn:after{left:28px}.tg input:focus-visible+.kn{outline:3px solid var(--ac);outline-offset:2px}.tg b{display:block;font-size:16px}.tg small{color:var(--mut);font-weight:700;font-size:13px}
+.nb{position:relative;margin:6px auto 0;max-width:440px;aspect-ratio:3/2;background:#fff;color:#16224A;border-radius:10px;box-shadow:0 18px 34px rgba(0,0,0,.28),inset 0 0 0 10px #F2F2F2;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transform:rotate(-1.5deg)}
+.nb small{font-weight:800;font-size:13px;letter-spacing:.18em;color:#B8432C;text-transform:uppercase}
+.nb b{display:block;font-family:"Sora";font-weight:800;font-size:clamp(26px,5vw,40px);line-height:1.1;margin:8px 0;word-break:break-word;text-transform:uppercase}
+.nb span{font-weight:800;font-size:15px;color:#38456E}
+.nb:before,.nb:after{content:"";position:absolute;top:-14px;width:14px;height:28px;border-radius:6px;background:#9AA0B4}.nb:before{left:22%}.nb:after{right:22%}
+.pt{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:16px;background:var(--bl);font-weight:700;line-height:1.35}
+.pt i{font-style:normal;font-size:26px}.pt b{color:var(--ac)}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Sora";font-weight:800;font-size:36px;color:var(--ok)}
+/* tours */
+.tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.tr{grid-template-columns:minmax(0,1fr)}}
+.tc{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.tc img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover}
+.tc .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}.tc b{font-family:"Sora";font-size:19px;line-height:1.25}.tc small{color:var(--mut);font-weight:700;font-size:13.5px}
+.tc .pr{font-weight:800;color:var(--ac);font-size:18px;margin:4px 0 8px}
+.tc button{margin-top:auto;padding:10px;border-radius:12px;border:2px solid var(--ac);color:var(--ac);font-weight:800}
+.tc.on{box-shadow:0 0 0 3px var(--ac),var(--sh)}.tc.on button{background:var(--ac);color:var(--on)}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Sora","Noto Sans Sinhala";font-weight:800;font-size:19px;line-height:1.3;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}}
+</style></head><body>
+<div class="ribbon">මේක sample website එකක් (ඇත්ත business එකක් නෙවෙයි) · හැදුවේ <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a></div>
+<header><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#B8432C"/><path d="M7 19l2-6c.4-1.2 1.4-2 2.7-2h8.6c1.3 0 2.3.8 2.7 2l2 6v4h-2.5v-2h-13v2H7z" fill="#fff"/><circle cx="11" cy="19" r="1.6" fill="#B8432C"/><circle cx="21" cy="19" r="1.6" fill="#B8432C"/></svg>Island Ride <i>Transfers</i></a><nav><a href="#fare">ගාණ බලන්න</a><a href="#meet">Flight + pickup</a><a href="#tours">Tours</a><a href="#why">අපි ගැන</a></nav><a class="btn a" href="#fare">Book a ride</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Airport transfers · Katunayake</span>
+  <h1>Plane එකෙන් බැස්සම <em>ඔයාගේ නම</em> තියෙන board එකක්</h1>
+  <p class="lead" style="margin-top:10px">කොහෙටද යන්නේ කියන්න, ගාණ එවෙලේම පේනවා. Flight number එක දුන්නම flight එක පරක්කු වුණත් driver බලාගෙන ඉන්නවා.</p>
+  <div class="row"><a class="btn a" href="#fare">ගාණ බලන්න</a><a class="btn o" href="#tours">Hill country tours</a></div>
+  <div class="chips"><span>Meter නෑ · fixed price</span><span class="g">24/7 airport pickup</span></div>
+ </div></div>
+</section>
+<div class="road" aria-hidden="true"></div>
+<section class="pb d2" id="fare"><div class="pbg" style="background-image:url(../assets/airport/bg_airport_dropoff.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Fare calculator</span><h2>Airport එකේ ඉඳන් <em>කොහෙටද?</em></h2>
+  <div class="fx"><div class="card rv">
+    <div class="lab"><b>1</b>යන තැන</div><div class="ds" id="ds"></div>
+    <div class="lab"><b>2</b>වාහනය</div><div class="vh" id="vh"></div>
+    <div class="lab"><b>3</b>ගමන</div><div class="sg" id="tp"></div>
+    <div class="lab">Route</div><div class="rt" id="rt"></div>
+   </div>
+   <div class="card fp rv" id="fq"><div class="mbt">Fixed price</div><div class="big" id="fpv">Rs 0</div><div id="fpl"></div><p class="note">Highway toll, parking, name board, පැයක් waiting ඔක්කොම මේ ගාණට අයිතියි.</p><a class="btn a" href="#meet" style="width:100%;margin-top:14px">ඊළඟට: flight එක දාන්න</a></div>
+  </div></div>
+</section>
+<section class="pb" id="meet"><div class="pbg" style="background-image:url(../assets/airport/bg_back_seat.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Flight + pickup</span><h2>Driver ඔයාව <em>හඳුනගන්නේ මෙහෙමයි</em></h2>
+  <div class="mt"><div class="card rv">
+    <div class="ff"><div><label for="fl">Flight number</label><input type="text" id="fl" placeholder="UL 504" autocomplete="off" maxlength="8"></div><div><label for="at">Land වෙන වෙලාව</label><input type="time" id="at" value="06:40"></div>
+     <div><label for="ad">දවස</label><input type="date" id="ad"></div><div><label for="px">කට්ටිය</label><input type="number" id="px" min="1" max="8" value="2"></div>
+     <div class="w2"><label for="nm">Board එකේ ලියන්න ඕන නම</label><input type="text" id="nm" placeholder="Mr. Silva" autocomplete="off" maxlength="26"></div></div>
+    <label class="tg"><input type="checkbox" id="cs"><span class="kn"></span><span><b>Baby seat එකක් ඕන</b><small>+ Rs 1,000</small></span></label>
+    <div class="pt" id="pt"></div>
+   </div>
+   <div class="card rv" id="sum" style="padding:22px"><div class="mbt">Name board preview</div><div class="nb" id="nb"></div>
+    <div id="ls" style="margin-top:22px"></div><div class="big" id="tot" style="font-size:38px">Rs 0</div>
+    <form id="bf" novalidate><div class="err" id="er"></div><button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් book කරන්න</button></form></div>
+  </div></div>
+</section>
+<section class="pb d2" id="tours"><div class="pbg" style="background-image:url(../assets/airport/t_highway_hills.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">Hill country tours</span><h2>Airport එකෙන්ම <em>කඳුකරයට</em></h2><p class="lead">Pickup එකට පස්සේ කෙලින්ම tour එක පටන් ගන්න. එකම driver, එකම වාහනය. ඔබපු එක booking එකට එකතු වෙනවා.</p>
+  <div class="tr" id="tr"></div></div>
+</section>
+<section class="pb" id="why"><div class="pbg" style="background-image:url(../assets/airport/t_taxi_meter.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි ගැන</span><h2>Meter එක දිහා <em>බලන්න ඕන නෑ</em></h2><div class="wy"><div class="card"><b>Book කරද්දිම ගාණ</b><p>Traffic, flight delay මොනවා වුණත් ඔයා දැක්ක ගාණමයි. Toll, parking අමතරව නෑ.</p></div><div class="card"><b>Flight එක අපි බලාගන්නවා</b><p>Flight එක පරක්කු නම් driver එන්නෙත් ඒ වෙලාවට. Land වුණාට පස්සේ පැයක් free.</p></div><div class="card"><b>Licensed drivers</b><p>English කතා කරන, අවුරුදු 5කට වැඩිය airport runs කරපු drivers. වාහන හැමදාම clean.</p></div></div></div>
+</section>
+<section class="pb d2" id="visit"><div class="pbg" style="background-image:url(../assets/airport/t_luggage_boot.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි කොහෙද</span><h2>Arrivals hall එකෙන් <em>එළියට එන්න</em></h2><div class="wy"><div class="card"><b>Meeting point</b><p>Arrivals exit එක, Bandaranaike International Airport, Katunayake (sample)</p></div><div class="card"><b>වෙලාව</b><p>පැය 24 · හැමදාම<br>Dec 31 රෑත් වැඩ</p></div><div class="card"><b>Contact</b><p>WhatsApp 072 203 8444<br>(demo එකේ Rodrigo's Studio number එක)</p></div></div></div>
+</section>
+</main>
+<footer><div class="wrap">Island Ride Airport Transfers කියන්නේ sample business එකක්. ගාණවල්, දුර, tours උදාහරණ විතරයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://rodrigos-studio.github.io/">Rodrigo's Studio</a> · WhatsApp 072 203 8444</div></footer>
+<a class="wfab" href="https://wa.me/94722038444" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/airport/';
+const WA='https://wa.me/94722038444?text=';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const today=new Date();today.setHours(0,0,0,0);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dm=s=>{const d=new Date(s+'T00:00');return isNaN(d)?'-':`${d.getDate()} ${MN[d.getMonth()]}`};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function pop(el){if(!el)return;const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ const C=['#B8432C','#1C2A5C','#E7B23C'];
+ c.innerHTML=Array.from({length:18},(_,k)=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:9px;height:9px;border-radius:50%;background:${C[k%3]};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;
+
+// [name, km, drive time, car price one way]
+const DS=[['Negombo',12,'25 min',3500],['Colombo city',35,'50 min',7500],['Mount Lavinia',48,'1h 10m',9000],['Kandy',105,'2h 45m',17500],['Galle',150,'2h 30m',22500],['Sigiriya',150,'3h 45m',24000],['Nuwara Eliya',175,'4h 45m',29000],['Ella',225,'6h',36000]];
+const VH=[['Car','t_driver_window','කට්ටිය 3ක් · bags 2ක්',1],['Van','bg_minivan_airport','කට්ටිය 8ක් · bags 7ක්',1.45]];
+const TP=['One way','Return'];
+const TR=[['Kandy + Nuwara Eliya','t_highway_hills','දවස් 2 · tea estate, Gregory lake',38000],['Sigiriya + Dambulla','t_happy_driver','දවසක් · rock fortress, cave temple',26000],['Ella + Nine Arch','t_hand_on_wheel','දවස් 3 · Little Adam\'s Peak, train ride',62000]];
+let d=1,v=0,tp=0;const tr=new Set();
+const r5=n=>Math.round(n/500)*500;
+function fare(){const x=DS[d];let p=r5(x[3]*VH[v][3]);if(tp)p=r5(p*1.85);return p}
+function night(){const t=$('at').value;if(!t)return false;const h=+t.split(':')[0];return h>=22||h<5}
+function draw(){
+ $('ds').innerHTML=DS.map((x,i)=>`<button type="button" data-i="${i}" class="${i===d?'on':''}"><b>${x[0]}</b><small>${x[1]} km · ${x[2]}</small></button>`).join('');
+ $('vh').innerHTML=VH.map((x,i)=>`<button type="button" data-i="${i}" class="${i===v?'on':''}"><img src="${P+x[1]}.webp" alt=""><span class="tx"><b>${x[0]}</b><small>${x[2]}</small></span></button>`).join('');
+ $('tp').innerHTML=TP.map((x,i)=>`<button type="button" data-i="${i}" class="${i===tp?'on':''}">${x}</button>`).join('');
+ const x=DS[d];$('rt').innerHTML=`<b>✈ Airport</b><span class="ar"></span><b>${x[0]}</b><span>${x[1]} km · ${x[2]}${tp?' · return':''}</span>`;
+ $('fpv').textContent=R(fare());$('fpl').innerHTML=`<div class="ln"><span>${VH[v][0]} · ${TP[tp]}</span><b>${x[0]}</b></div><div class="ln"><span>දුර</span><b>${tp?x[1]*2:x[1]} km</b></div>`;
+ $('tr').innerHTML=TR.map((t,i)=>`<div class="tc ${tr.has(i)?'on':''}"><img src="${P+t[1]}.webp" alt=""><div class="tx"><b>${t[0]}</b><small>${t[2]}</small><span class="pr">${R(r5(t[3]*VH[v][3]))} · ${VH[v][0]}</span><button type="button" data-i="${i}">${tr.has(i)?'✓ Booking එකට දැම්මා':'Booking එකට දාන්න'}</button></div></div>`).join('');
+ bill()}
+function bill(){const x=DS[d],n=$('nm').value.trim(),f=$('fl').value.trim().toUpperCase(),cs=$('cs').checked,nt=night();
+ $('nb').innerHTML=`<small>Island Ride · Welcome</small><b>${n?esc(n):'ඔයාගේ නම'}</b><span>${f?esc(f)+' · ':''}${$('at').value||'--:--'} · ${dm($('ad').value)}</span>`;
+ $('pt').innerHTML=`<i>🪧</i><span>Driver <b>${$('at').value||'--:--'}</b> ට arrivals exit එකේ board එක අරන් ඉන්නවා. Flight එක පරක්කු නම් එයත් ඒ වෙලාවට එනවා.</span>`;
+ const L=[[`${VH[v][0]} · Airport → ${x[0]}${tp?' (return)':''}`,fare()]];if(nt)L.push(['රෑ pickup (10 pm – 5 am)',1000]);if(cs)L.push(['Baby seat',1000]);tr.forEach(i=>L.push([TR[i][0]+' tour',r5(TR[i][3]*VH[v][3])]));
+ $('ls').innerHTML=L.map(l=>`<div class="ln"><span>${l[0]}</span><b>${R(l[1])}</b></div>`).join('')+`<div class="ln"><span>Name board + පැයක් waiting</span><b>Free</b></div>`;
+ const t=L.reduce((a,l)=>a+l[1],0);$('tot').textContent=R(t);return [t,L]}
+$('ad').value=iso(add(today,1));$('ad').min=iso(today);
+$('ds').onclick=e=>{const b=e.target.closest('button');if(b){d=+b.dataset.i;draw()}};$('vh').onclick=e=>{const b=e.target.closest('button');if(b){v=+b.dataset.i;if(v===0&&+$('px').value>3)$('px').value=3;draw()}};
+$('tp').onclick=e=>{const b=e.target.closest('button');if(b){tp=+b.dataset.i;draw()}};
+$('tr').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;tr.has(i)?tr.delete(i):tr.add(i);draw();if(tr.has(i))pop(b)}};
+['nm','fl','at','ad','cs'].forEach(id=>$(id).addEventListener('input',()=>{$('er').textContent='';bill()}));
+$('px').addEventListener('input',()=>{const p=+$('px').value;if(p>3&&v===0){v=1;draw()}});
+$('bf').onsubmit=e=>{e.preventDefault();const [t,L]=bill(),n=$('nm').value.trim(),f=$('fl').value.trim().toUpperCase(),at=$('at').value,ad=$('ad').value;
+ if(!/^[A-Z0-9]{2}\s?\d{2,4}$/.test(f)){$('er').textContent='Flight number එක හරියට දාන්න (උදා: UL 504).';return}
+ if(!at||!ad){$('er').textContent='Land වෙන දවසයි වෙලාවයි දාන්න.';return}
+ if(!n){$('er').textContent='Board එකට නමක් දාන්න.';return}
+ const ref='IR'+String(Date.now()).slice(-4),u=WA+encodeURIComponent(`Island Ride booking ${ref}\nFlight: ${f}, ${dm(ad)} ${at}\nBoard එකේ නම: ${n} (කට්ටිය ${$('px').value})\n`+L.map(l=>`${l[0]}: ${R(l[1])}`).join('\n')+`\nමුළු ගාණ: ${R(t)}`);
+ $('bf').innerHTML=`<div class="ok"><p>${esc(n)}, ride එක book වුණා</p><div class="ref">${ref}</div><p class="note">WhatsApp open වුණේ නැත්නම් මේ button එක ඔබන්න.</p><a class="btn w" style="margin-top:12px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;pop($('sum'));window.open(u,'_blank','noopener')};
+draw();
+
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
