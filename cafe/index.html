@@ -204,6 +204,15 @@ footer{padding-block:30px 120px;color:var(--muted);font-size:14px;text-align:cen
 .panel h2{font-family:var(--display);font-weight:600;font-size:30px;margin:0 0 8px;color:var(--forest)}
 .lines{list-style:none;margin:0 0 12px;padding:0}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dotted var(--line)}
+.lines li{align-items:center}
+.lines .ln{display:flex;flex-direction:column;min-width:0}
+.lines .ln small{color:var(--muted);font-size:13.5px}
+.lines .ctl{display:inline-flex;align-items:center;gap:8px;flex:none}
+.lines .step button{width:38px;height:38px}
+.lines .rm{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:16px;cursor:pointer}
+.lines .rm:hover{border-color:currentColor}
+.sp-in{display:inline-flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sp-ok{font-weight:700;font-size:14px;color:var(--muted)}
 .total{display:flex;justify-content:space-between;font-weight:700;font-size:18px;margin-bottom:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .row .btn{flex:1 1 200px}
@@ -305,7 +314,7 @@ footer{padding-block:30px 120px;color:var(--muted);font-size:14px;text-align:cen
           <h2 id="sp-h">…</h2>
           <p id="sp-d"></p>
           <div class="pr num" id="sp-p"></div>
-          <button class="btn btn-main btn-sm" type="button" id="sp-add">Add to my order</button>
+          <div id="sp-ctl"><button class="btn btn-main btn-sm" type="button" id="sp-add">Add to my order</button></div>
         </aside>
       </div>
     </div>
@@ -454,7 +463,14 @@ function renderStatus() {
   const [n, d, p] = SPECIALS[now.dow];
   $("#sp-day").textContent = `${DAYN[now.dow]}'s special`; $("#sp-h").textContent = n; $("#sp-d").textContent = d; $("#sp-p").textContent = rs(p);
   if (!items[n]) items[n] = { n, si:"", d, p };
-  $("#sp-add").dataset.plus = n;
+  SPECIAL_NOW = n; renderSpecial();
+}
+let SPECIAL_NOW = "";
+function renderSpecial() {
+  const n = SPECIAL_NOW; if (!n) return; const q = qty[n] || 0;
+  $("#sp-ctl").innerHTML = q
+    ? `<span class="sp-in"><span class="step" aria-label="${n} quantity"><button type="button" data-minus="${n}" aria-label="One less ${n}">−</button><span>${q}</span><button type="button" data-plus="${n}" aria-label="One more ${n}">+</button></span><span class="sp-ok">In your order</span></span>`
+    : `<button class="btn btn-main btn-sm" type="button" id="sp-add" data-plus="${n}">Add to my order</button>`;
 }
 
 /* menu + cart */
@@ -476,7 +492,7 @@ function message() {
   return ["Hello Nuga Sevana! I'd like to order:", ...lines, `Total: ${rs(totals().sum)}`, del ? `Delivery to: ${addr || "(address)"}` : "I'll pick it up.", name ? `Name: ${name}` : ""].filter(Boolean).join("\n");
 }
 function renderSheet() {
-  $("#lines").innerHTML = Object.entries(qty).map(([n, q]) => `<li><span>${q} × ${n}</span><span>${rs(q * items[n].p)}</span></li>`).join("");
+  $("#lines").innerHTML = Object.entries(qty).map(([n, q]) => `<li><span class="ln">${n}<small>${rs(q * items[n].p)}</small></span><span class="ctl"><span class="step" aria-label="${n} quantity"><button type="button" data-minus="${n}" aria-label="One less ${n}">−</button><span>${q}</span><button type="button" data-plus="${n}" aria-label="One more ${n}">+</button></span><button type="button" class="rm" data-remove="${n}" aria-label="Remove ${n}">✕</button></span></li>`).join("");
   $("#total").textContent = rs(totals().sum); $("#addr-wrap").hidden = !$("#how-del").checked;
   const m = message(); $("#msg").textContent = m; $("#wa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(m)}`;
 }
@@ -485,6 +501,9 @@ document.addEventListener("click", e => {
   const p = e.target.closest("[data-plus]"), m = e.target.closest("[data-minus]");
   if (p) { const n = p.dataset.plus; qty[n] = (qty[n] || 0) + 1; refreshItem(n); renderBar(); renderSheet(); }
   if (m) { const n = m.dataset.minus; qty[n] = Math.max(0, (qty[n] || 0) - 1); if (!qty[n]) delete qty[n]; refreshItem(n); renderBar(); renderSheet(); if (!totals().count) closeSheet(); }
+  const r = e.target.closest("[data-remove]");
+  if (r) { const n = r.dataset.remove; delete qty[n]; refreshItem(n); renderBar(); renderSheet(); if (!totals().count) closeSheet(); }
+  if (p || m || r) renderSpecial();
   const d = e.target.closest("[data-pickday]"); if (d) { tday = d.dataset.pickday; renderDays(); renderTimes(); renderTable(); }
 });
 $("#open-order").addEventListener("click", () => { renderSheet(); $("#sheet").hidden = false; $("#o-name").focus(); });

@@ -180,6 +180,12 @@ footer{padding-block:28px 120px;color:var(--muted);font-size:14px;text-align:cen
 .panel h2{font-family:var(--display);font-weight:400;font-size:28px;margin:0 0 8px;color:var(--chili)}
 .lines{list-style:none;margin:0 0 12px;padding:0}
 .lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.lines li{align-items:center}
+.lines .ln{display:flex;flex-direction:column;min-width:0}
+.lines .ln small{color:var(--muted);font-size:13.5px}
+.lines .ctl{display:inline-flex;align-items:center;gap:8px;flex:none}
+.lines .step button{width:38px;height:38px}
+.lines .rm{width:38px;height:38px;border-radius:10px;border:1px solid var(--line);background:transparent;color:inherit;font-size:16px;cursor:pointer}
 .total{display:flex;justify-content:space-between;font-weight:800;font-size:18px;margin-bottom:14px}
 .seg{display:flex;gap:8px;margin-bottom:10px}
 .seg label{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;border:2px solid var(--line);border-radius:10px;font-weight:800;cursor:pointer}
@@ -415,6 +421,8 @@ document.addEventListener("click", e => {
   const p = e.target.closest("[data-plus]"), m = e.target.closest("[data-minus]");
   if (p) { const n = p.dataset.plus; if (!items[n] || items[n].sold) return; qty[n] = (qty[n] || 0) + 1; refreshItem(n); renderBar(); renderSheet(); }
   if (m) { const n = m.dataset.minus; qty[n] = Math.max(0, (qty[n] || 0) - 1); if (!qty[n]) delete qty[n]; refreshItem(n); renderBar(); renderSheet(); if (!totals().count) closeSheet(); }
+  const r = e.target.closest("[data-remove]");
+  if (r) { const n = r.dataset.remove; delete qty[n]; refreshItem(n); renderBar(); renderSheet(); if (!totals().count) closeSheet(); }
 });
 
 /* order sheet */
@@ -428,7 +436,7 @@ function message() {
     name ? `Name: ${name}` : "", note ? `Note: ${note}` : ""].filter(Boolean).join("\n");
 }
 function renderSheet() {
-  $("#lines").innerHTML = Object.entries(qty).map(([id, q]) => `<li><span>${q} × ${esc(items[id].n)}</span><span>${rs(q * items[id].p)}</span></li>`).join("");
+  $("#lines").innerHTML = Object.entries(qty).map(([id, q]) => `<li><span class="ln">${esc(items[id].n)}<small>${rs(q * items[id].p)}</small></span><span class="ctl"><span class="step" aria-label="${esc(items[id].n)} quantity"><button type="button" data-minus="${id}" aria-label="One less ${esc(items[id].n)}">−</button><span>${q}</span><button type="button" data-plus="${id}" aria-label="One more ${esc(items[id].n)}">+</button></span><button type="button" class="rm" data-remove="${id}" aria-label="Remove ${esc(items[id].n)}">✕</button></span></li>`).join("");
   $("#total").textContent = rs(totals().sum);
   $("#addr-wrap").hidden = !$("#how-del").checked;
   const msg = message();
