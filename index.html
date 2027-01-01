@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="si">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -33,9 +33,9 @@
   --paper:#F7F8F3; --surface:#FFFFFF; --ink:#0F221C; --ink-2:#465950; --line:#D9E0D6;
   --accent:#0C7558; --accent-ink:#FFFFFF; --label:#F2C230; --label-ink:#1C1A10; --soft:#E6EFEA;
   --band:#12202B; --band-ink:#F2F5F2;
-  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --display:"Archivo","Noto Sans Sinhala",system-ui,sans-serif;
   --body:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-  --si:"Noto Sans Sinhala","Iskoola Pota",sans-serif;
+  --si:"Archivo","Noto Sans Sinhala","Iskoola Pota",sans-serif;
   /* mini demo colours (fixed: they are pictures of the client sites) */
   --kopi-red:#C93A27; --kopi-teal:#0A7F7B; --kopi-mango:#F4B52C; --geo-green:#2B7A4C; --geo-brown:#B4672A;
 }
@@ -898,6 +898,7 @@ body{overflow-x:clip}
 .hang .plan.pick{border:0;background:linear-gradient(165deg,#12805D,#0A4A37);color:#fff;margin-block:-22px;padding-block:56px 58px;border-bottom:4px solid var(--gold);border-radius:var(--r);position:relative;z-index:1}
 .hang .plan.pick .kind,.hang .plan.pick .price small{color:#D3E8DE}.hang .plan.pick li.plus{color:#FFD774}
 .hang .plan h3{font-family:var(--cut);font-weight:400;font-size:29px}
+.hang .plan .price small{letter-spacing:.01em}
 .hang .plan .price{font-size:40px;letter-spacing:-.02em;font-stretch:100%;font-weight:800}
 @media (max-width:1000px){.hang .prices{grid-template-columns:minmax(0,1fr)}.hang .plan,.hang .plan:first-child{border-left:0;border-radius:var(--r);padding:26px 24px}.hang .plan.pick{margin:0;padding-block:30px 32px}}
 .hang .p2{grid-template-columns:1fr 1fr 1fr}
@@ -909,14 +910,14 @@ body{overflow-x:clip}
 
 /* steps in a line */
 .tl{list-style:none;margin:46px 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 26px;counter-reset:t;position:relative}
-.tl::before,.tl::after{content:"";position:absolute;left:0;right:0;top:92px;height:2px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
+.tl::before,.tl::after{content:"";position:absolute;left:0;right:calc((100% - 104px)/5 - 6px);top:92px;height:2px;background:color-mix(in srgb,var(--ink) 20%,transparent)}
 .tl::after{background:var(--tan);transform:scaleX(var(--p,1));transform-origin:left}
 .tl li{counter-increment:t;position:relative}
 .tl li::before{content:counter(t);display:block;font-family:var(--cut);font-size:76px;line-height:78px;height:92px;color:var(--tan)}
 .tl li::after{content:"";position:absolute;top:87px;left:0;width:12px;height:12px;border-radius:50%;background:var(--tan);z-index:1}
 .tl h3{margin:24px 0 0;font-family:var(--si);font-size:19px;line-height:1.4}
 .tl p{margin:6px 0 0;font-family:var(--si);color:var(--ink-2);font-size:15.5px}
-@media (max-width:900px){.tl{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:0}.tl::before,.tl::after{left:31px;right:auto;top:10px;bottom:10px;width:2px;height:auto}.tl::after{transform:scaleY(var(--p,1));transform-origin:top}.tl li{padding-left:88px;min-height:64px}.tl li::before{position:absolute;left:0;top:-4px;width:64px;height:64px;line-height:64px;text-align:center;font-size:40px;background:var(--sec,var(--paper));border:2px solid var(--tan);border-radius:50%;z-index:1;box-sizing:border-box;line-height:58px}.tl li::after{display:none}.tl h3{margin-top:4px}}
+@media (max-width:900px){.tl{grid-template-columns:minmax(0,1fr);gap:26px;padding-left:0}.tl::before,.tl::after{display:none}.tl li{padding-left:88px;min-height:64px}.tl li::before{position:absolute;left:0;top:-4px;width:64px;height:64px;line-height:64px;text-align:center;font-size:40px;background:var(--sec,var(--paper));border:2px solid var(--tan);border-radius:50%;z-index:1;box-sizing:border-box;line-height:58px}.tl li::after{left:31px;top:60px;bottom:-26px;width:2px;height:auto;border-radius:0}.tl li:last-child::after{display:none}.tl h3{margin-top:4px}}
 
 /* monthly work list under the page care photo */
 .mo{background:var(--surface);box-shadow:0 26px 60px rgba(8,20,17,.18);border-radius:var(--r);padding:34px 36px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 36px}
@@ -997,19 +998,19 @@ body{overflow-x:clip}
     <nav aria-label="Main">
       <button class="ham" type="button" aria-expanded="false" aria-controls="mega"><i aria-hidden="true"></i>Menu</button>
       <button class="wide" type="button" aria-expanded="false" aria-controls="mega">Demo sites<span class="car" aria-hidden="true"></span></button>
-      <a class="wide" href="#prices">ගණන්</a>
+      <a class="wide" href="#prices">Prices</a>
       <a class="wide" href="#page-care">Page care</a>
     </nav>
     <a class="badge logo" href="#top" aria-label="Rodrigo's Studio, home"><svg xmlns="http://www.w3.org/2000/svg" class="rs-mark" aria-hidden="true" viewBox="86 116 342 282"><defs><linearGradient id="hdrg" gradientUnits="userSpaceOnUse" x1="100" y1="130" x2="420" y2="390"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFF5E4"/></linearGradient></defs><g fill="none" stroke="url(#hdrg)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" transform="translate(-12 0)"><path d="M122 368 V150 H214 A58 58 0 0 1 214 266 H122"/><path d="M186 266 L292 350 C 322 374, 404 368, 404 308 C 404 248, 312 258, 312 204 C 312 146, 392 140, 414 178"/></g></svg>RODRIGO'S STUDIO</a>
     <nav class="r" aria-label="More">
-      <a class="wide" href="#how">වැඩේ වෙන විදිය</a>
-      <a class="wide" href="#faq">ප්‍රශ්න</a>
+      <a class="wide" href="#how">How it works</a>
+      <a class="wide" href="#faq">Questions</a>
       <a class="call" href="#contact"><small>WhatsApp / call</small><b>072 499 6667</b></a>
     </nav>
   </div>
   <div class="mega" id="mega" hidden><div class="w">
-    <a class="feat" href="solar/" target="_blank" rel="noopener"><img src="assets/solar/hero_team_carry_panel.webp" alt="" loading="lazy"><span><small>අලුත්ම demo එක</small>SunPeak Solar</span></a>
-    <div class="mnav"><a href="#work">Demo sites</a><a href="#prices">Website ගණන්</a><a href="#page-care">Facebook page care</a><a href="#pc-packages">Page care ගණන්</a><a href="#faq">ප්‍රශ්න</a><a href="#contact">කතා කරමු</a></div>
+    <a class="feat" href="solar/" target="_blank" rel="noopener"><img src="assets/solar/hero_team_carry_panel.webp" alt="" loading="lazy"><span><small>Newest demo</small>SunPeak Solar</span></a>
+    <div class="mnav"><a href="#work">Demo sites</a><a href="#prices">Website prices</a><a href="#page-care">Facebook page care</a><a href="#pc-packages">Page care prices</a><a href="#faq">Questions</a><a href="#contact">Contact</a></div>
     <div class="cats"><div><h3>Food &amp; café</h3><ul><li><a href="fish/" target="_blank" rel="noopener">Fish shop</a></li><li><a href="bakery/" target="_blank" rel="noopener">Bakery</a></li><li><a href="ice-cream/" target="_blank" rel="noopener">Ice cream</a></li><li><a href="athal-kade/" target="_blank" rel="noopener">Restaurant</a></li><li><a href="cafe/" target="_blank" rel="noopener">Café</a></li><li><a href="cakes/" target="_blank" rel="noopener">Cake shop</a></li><li><a href="night/" target="_blank" rel="noopener">Night restaurant</a></li></ul></div><div><h3>Fashion &amp; beauty</h3><ul><li><a href="sarees/" target="_blank" rel="noopener">Saree shop</a></li><li><a href="jewellers/" target="_blank" rel="noopener">Jeweller</a></li><li><a href="optical/" target="_blank" rel="noopener">Optical shop</a></li><li><a href="tailor/" target="_blank" rel="noopener">Tailor</a></li><li><a href="salon/" target="_blank" rel="noopener">Salon</a></li></ul></div><div><h3>Home &amp; repair</h3><ul><li><a href="solar/" target="_blank" rel="noopener">Solar installer</a></li><li><a href="printers/" target="_blank" rel="noopener">Print shop</a></li><li><a href="furniture/" target="_blank" rel="noopener">Furniture</a></li><li><a href="laundry/" target="_blank" rel="noopener">Laundry</a></li><li><a href="hardware/" target="_blank" rel="noopener">Hardware</a></li><li><a href="car-wash/" target="_blank" rel="noopener">Car wash</a></li><li><a href="phone-repair/" target="_blank" rel="noopener">Phone repair</a></li></ul></div><div><h3>Health &amp; fitness</h3><ul><li><a href="pets/" target="_blank" rel="noopener">Pet clinic</a></li><li><a href="dental/" target="_blank" rel="noopener">Dental clinic</a></li><li><a href="ayurveda/" target="_blank" rel="noopener">Ayurveda</a></li><li><a href="pharmacy/" target="_blank" rel="noopener">Pharmacy</a></li><li><a href="gym/" target="_blank" rel="noopener">Gym</a></li></ul></div><div><h3>Travel &amp; classes</h3><ul><li><a href="airport/" target="_blank" rel="noopener">Airport taxi</a></li><li><a href="villa/" target="_blank" rel="noopener">Guest house</a></li><li><a href="driving/" target="_blank" rel="noopener">Driving school</a></li><li><a href="kids-english/" target="_blank" rel="noopener">Kids English</a></li><li><a href="books/" target="_blank" rel="noopener">Bookshop</a></li><li><a href="tuition/" target="_blank" rel="noopener">Tuition</a></li></ul></div><div><h3>Gifts &amp; events</h3><ul><li><a href="party/" target="_blank" rel="noopener">Event decor</a></li><li><a href="florist/" target="_blank" rel="noopener">Gift florist</a></li><li><a href="flowers/" target="_blank" rel="noopener">Flower shop</a></li><li><a href="studio/" target="_blank" rel="noopener">Photo studio</a></li></ul></div></div>
   </div></div>
 </header>
@@ -1024,17 +1025,17 @@ body{overflow-x:clip}
       <p class="up" aria-hidden="true">Sri Lanka</p>
       <div class="w in">
         <div>
-          <h1><span>ඔබේ shop එක</span><span><em>online</em> ගෙනියමු</span></h1>
+          <h1 lang="si"><span>ඔබේ shop එක</span><span><em>online</em> ගෙනියමු</span></h1>
           <p class="en">Websites, WhatsApp orders, Facebook page care and Google Maps for shops in Sri Lanka.</p>
-          <p class="lede">ඔයා කතා කරන්නේ වැඩේ කරන කෙනා එක්කමයි. Site එක හදන්නෙත් page එක බලාගන්නෙත් මම.</p>
-          <div class="cta"><a class="btn btn-gold" href="#work">Demo sites 34 බලන්න</a><p class="from">Website <b>Rs 35,000</b> සිට<br>Page care <b>Rs 15,000</b> සිට මාසෙකට</p></div>
+          <p class="lede">You talk straight to the person doing the work. I build the site and I look after the page.</p>
+          <div class="cta"><a class="btn btn-gold" href="#work">See 34 demo sites</a><p class="from">Website from <b>Rs 35,000</b><br>Page care from <b>Rs 15,000</b> a month</p></div>
         </div>
         <div class="glass">
           <div>
-            <a class="gc on" href="athal-kade/" target="_blank" rel="noopener"><p class="tp">අලුත් ඕඩර් එකක්<i>Sample</i></p><div class="big">Rs 3,350<small>Kottu × 2, devilled chicken × 1</small></div><div class="gb" aria-hidden="true"><b style="--h:18%;--i:0"></b><b style="--h:26%;--i:1"></b><b style="--h:22%;--i:2"></b><b style="--h:38%;--i:3"></b><b style="--h:48%;--i:4"></b><b style="--h:44%;--i:5"></b><b style="--h:66%;--i:6"></b><b class=hi style="--h:100%;--i:7"></b><b style="--h:82%;--i:8"></b><b style="--h:40%;--i:9"></b></div><span class="go">Restaurant demo එක →</span></a>
-            <a class="gc" href="tailor/" target="_blank" rel="noopener"><p class="tp">Fitting booking<i>Sample</i></p><div class="big">10.30 am<small>සෙනසුරාදා · saree blouse fitting</small></div><div class="gw" aria-hidden="true"><span>M<b>11</b></span><span>T<b>12</b></span><span>W<b>13</b></span><span>T<b>14</b></span><span>F<b>15</b></span><span class=hi>S<b>16</b></span><span>S<b>17</b></span></div><span class="go">Tailor demo එක →</span></a>
-            <a class="gc" href="fish/" target="_blank" rel="noopener"><p class="tp">අද මාළු<i>Sample</i></p><div class="big">NF-2814<small>Curry කෑලි · 4–6 pm delivery</small></div><div class="gl2" aria-hidden="true"><div style="--h:80%;--i:0"><span>තෝරා</span><u></u><span>12 kg</span></div><div style="--h:52%;--i:1"><span>බලයා</span><u></u><span>8 kg</span></div><div style="--h:20%;--i:2"><span>ඉස්සෝ</span><u></u><span>3 kg</span></div></div><span class="go">Fish shop demo එක →</span></a>
-            <a class="gc" href="jewellers/" target="_blank" rel="noopener"><p class="tp">Shop visit එකක්<i>Sample</i></p><div class="big">22K · 8 g<small>මාලය · RJ-3150</small></div><div class="gl2" aria-hidden="true"><div style="--h:86%;--i:0"><span>රත්තරන්</span><u></u><span>86%</span></div><div style="--h:14%;--i:1"><span>Making</span><u></u><span>14%</span></div></div><span class="go">Jeweller demo එක →</span></a>
+            <a class="gc on" href="athal-kade/" target="_blank" rel="noopener"><p class="tp">New order<i>Sample</i></p><div class="big">Rs 3,350<small>Kottu × 2, devilled chicken × 1</small></div><div class="gb" aria-hidden="true"><b style="--h:18%;--i:0"></b><b style="--h:26%;--i:1"></b><b style="--h:22%;--i:2"></b><b style="--h:38%;--i:3"></b><b style="--h:48%;--i:4"></b><b style="--h:44%;--i:5"></b><b style="--h:66%;--i:6"></b><b class=hi style="--h:100%;--i:7"></b><b style="--h:82%;--i:8"></b><b style="--h:40%;--i:9"></b></div><span class="go">Restaurant demo →</span></a>
+            <a class="gc" href="tailor/" target="_blank" rel="noopener"><p class="tp">Fitting booking<i>Sample</i></p><div class="big">10.30 am<small>Saturday · saree blouse fitting</small></div><div class="gw" aria-hidden="true"><span>M<b>11</b></span><span>T<b>12</b></span><span>W<b>13</b></span><span>T<b>14</b></span><span>F<b>15</b></span><span class=hi>S<b>16</b></span><span>S<b>17</b></span></div><span class="go">Tailor demo →</span></a>
+            <a class="gc" href="fish/" target="_blank" rel="noopener"><p class="tp">Today's fish<i>Sample</i></p><div class="big">NF-2814<small>Curry cut · 4–6 pm delivery</small></div><div class="gl2" aria-hidden="true"><div style="--h:80%;--i:0"><span>Seer fish</span><u></u><span>12 kg</span></div><div style="--h:52%;--i:1"><span>Skipjack</span><u></u><span>8 kg</span></div><div style="--h:20%;--i:2"><span>Prawns</span><u></u><span>3 kg</span></div></div><span class="go">Fish shop demo →</span></a>
+            <a class="gc" href="jewellers/" target="_blank" rel="noopener"><p class="tp">Shop visit<i>Sample</i></p><div class="big">22K · 8 g<small>Necklace · RJ-3150</small></div><div class="gl2" aria-hidden="true"><div style="--h:86%;--i:0"><span>Gold</span><u></u><span>86%</span></div><div style="--h:14%;--i:1"><span>Making</span><u></u><span>14%</span></div></div><span class="go">Jeweller demo →</span></a>
           </div>
           <div class="dotsx" role="group" aria-label="Shop examples"><button type="button" class="on" aria-label="Restaurant" aria-pressed="true"></button><button type="button" aria-label="Tailor" aria-pressed="false"></button><button type="button" aria-label="Fish shop" aria-pressed="false"></button><button type="button" aria-label="Jeweller" aria-pressed="false"></button></div>
         </div>
@@ -1043,16 +1044,16 @@ body{overflow-x:clip}
     <div class="w bookw">
       <div class="fxw" aria-hidden="true"><canvas class="fx"></canvas></div>
       <div class="bird" id="bird">
-          <button class="bird-btn" type="button" aria-label="RS කුරුල්ලා. Tap කරලා බලන්න."><canvas width="1" height="1"></canvas></button>
+          <button class="bird-btn" type="button" aria-label="RS bird. Tap him."><canvas width="1" height="1"></canvas></button>
           <p class="bubble" aria-live="polite" hidden></p>
           <span class="bird-hint" aria-hidden="true"><i></i><span class="h-tap">Tap me</span><span class="h-click">Click me</span></span>
         </div>
       <form class="book" id="book" autocomplete="on">
         <h2>නොමිලේ sample එකක් ගන්න</h2>
-        <label>Shop එකේ නම<input name="n" required maxlength="60" autocomplete="organization"></label>
-        <label>මොන වගේ shop එකක්ද?<select name="t"><option>Restaurant / café</option><option>Bakery / cakes</option><option>Saree / clothes</option><option>Salon / beauty</option><option>Jewellery</option><option>Hardware / repair</option><option>Clinic / pharmacy</option><option>Class / tuition</option><option>Hotel / guest house</option><option>වෙන එකක්</option></select></label>
-        <label>ඕනේ මොකක්ද?<select name="w"><option>Website එකක්</option><option>Facebook page care</option><option>දෙකම</option><option>Video විතරක්</option></select></label>
-        <button class="btn btn-main" type="submit">WhatsApp කරන්න</button>
+        <label>Shop name<input name="n" required maxlength="60" autocomplete="organization"></label>
+        <label>Type of shop<select name="t"><option>Restaurant / café</option><option>Bakery / cakes</option><option>Saree / clothes</option><option>Salon / beauty</option><option>Jewellery</option><option>Hardware / repair</option><option>Clinic / pharmacy</option><option>Class / tuition</option><option>Hotel / guest house</option><option>Something else</option></select></label>
+        <label>What do you need?<select name="w"><option>A website</option><option>Facebook page care</option><option>Both</option><option>Videos only</option></select></label>
+        <button class="btn btn-main" type="submit">Send on WhatsApp</button>
       </form>
     </div>
   </section>
@@ -1061,8 +1062,8 @@ body{overflow-x:clip}
     <div class="w side">
       <p class="up" aria-hidden="true">What I do</p>
       <div class="duo">
-        <a href="#prices"><img class="bg" src="assets/c27/c_hills.webp" alt="" loading="lazy"><img class="ph" src="assets/hero/salon.webp" alt="" loading="lazy" width="360" height="640"><img class="ph" src="assets/hero/cafe.webp" alt="" loading="lazy" width="360" height="640"><img class="ph" src="assets/hero/navo.webp" alt="" loading="lazy" width="360" height="640"><div class="tx"><h2>Shop එකට website එකක්</h2><p>Menu, ගණන්, WhatsApp ඕඩර් සහ booking, Google Maps. Phone එකට ගැලපෙන විදියට.</p><span class="pr"><b>Rs 35,000</b> සිට · එක පාරක් ගෙවන්නේ · දවස් 7න් ready</span></div></a>
-        <a href="#page-care"><img class="bg" src="assets/c27/flame.webp" alt="" loading="lazy"><img class="po" src="assets/rf/kottu_weekend.webp" alt="" loading="lazy"><img class="po" src="assets/rf/combo.webp" alt="" loading="lazy"><div class="tx"><h2>Page එක මම බලාගන්නම්</h2><p>Posts 8ක්, reels 2ක්, comments වලට reply, shop එකට ඇවිත් photos.</p><span class="pr"><b>Rs 15,000</b> සිට · මාසෙට ගෙවන්නේ</span></div></a>
+        <a href="#prices"><img class="bg" src="assets/c27/c_hills.webp" alt="" loading="lazy"><img class="ph" src="assets/hero/salon.webp" alt="" loading="lazy" width="360" height="640"><img class="ph" src="assets/hero/cafe.webp" alt="" loading="lazy" width="360" height="640"><img class="ph" src="assets/hero/navo.webp" alt="" loading="lazy" width="360" height="640"><div class="tx"><h2>Shop එකට website එකක්</h2><p>Menu, prices, WhatsApp orders, booking and Google Maps.</p><span class="pr">From <b>Rs 35,000</b> one payment · ready in 7 days</span></div></a>
+        <a href="#page-care"><img class="bg" src="assets/c27/flame.webp" alt="" loading="lazy"><img class="po" src="assets/rf/kottu_weekend.webp" alt="" loading="lazy"><img class="po" src="assets/rf/combo.webp" alt="" loading="lazy"><div class="tx"><h2>Page එක මම බලාගන්නම්</h2><p>8 posts, 2 reels, replies to comments and photos at your shop.</p><span class="pr">From <b>Rs 15,000</b> a month</span></div></a>
       </div>
     </div>
   </section>
@@ -1071,230 +1072,230 @@ body{overflow-x:clip}
 
   <section class="x demos" id="work" aria-labelledby="work-h" style="--cx:0%;--ca:245deg">
     <div class="w">
-      <div class="hdr2"><div><h2 id="work-h"><em>Demo sites</em> 34ක්</h2><span class="en">Thirty-four demo sites you can try</span></div><p class="sub">හැම එකම වැඩ කරන demo. Phone එකෙන් open කරලා ඕඩර් එකක් හරි booking එකක් හරි දාලා බලන්න.</p></div>
+      <div class="hdr2"><div><h2 id="work-h">34 <em>demo sites</em></h2></div><p class="sub">Every one works. Open it on your phone and try an order or a booking.</p></div>
       <!-- newest demo only. When a new demo is added, move this article to the top of #work-grid (without "wide") -->
       <div id="work-new"><article class="case wide">
           <div class="shot so" style="--ph:url(assets/solar/bg_orange_roof_panels.webp)" aria-hidden="true">
-            <div class="nv"><div class="t">SunPeak Solar Solutions<small>SOLAR INSTALLERS · GAMPAHA</small></div><div class="s">Bill එක දාන්න,<br>system එකයි ගාණයි එවෙලේම.</div><span class="ok">6.5 kW · panels 12 · payback 4.3</span></div>
+            <div class="nv"><div class="t">SunPeak Solar Solutions<small>SOLAR INSTALLERS · GAMPAHA</small></div><div class="s">Put your bill in,<br>see the system and price.</div><span class="ok">6.5 kW · panels 12 · payback 4.3</span></div>
             <div class="ph2 p1"><img src="assets/hero/so_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/so.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <span class="new">අලුත්ම demo එක</span>
-            <h3>SunPeak Solar · Solar installer කෙනෙක්</h3>
-            <p>මාසෙ කරන්ට් bill එක දාපු ගමන් ගෙදරට ඕන system size එක (kW), panels ගාණ, වියදම, මාසෙට ඉතුරු වෙන ගාණ, net metering credit එක, සල්ලි ආපහු එන අවුරුදු ගාණ එවෙලේම පේනවා. ඉස්සරහට AC එකක් හරි EV එකක් හරි එනවා නම් ඒකත් එකතු කරලා බලන්න පුළුවන්. වහලේ වර්ගය photo එකකින් තෝරලා free site visit එකට දවසයි වෙලාවයි දාලා reference number එකක් එක්ක WhatsApp එකට යවනවා.</p>
+            <span class="new">Newest demo</span>
+            <h3>SunPeak Solar · Solar installer</h3>
+            <p>Type the monthly bill. It shows the system size, cost, savings and payback years, then books a free site visit.</p>
             <ul><li>Savings calculator</li><li>System size + panels</li><li>Payback years</li><li>Roof type picker</li><li>Site visit → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="solar/" target="_blank" rel="noopener">Solar installer demo එක</a>
+            <a class="btn btn-line" href="solar/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article></div>
       <div class="acc"><div class="pn on"><img src="assets/c27/a_food.webp" alt="" loading="lazy" style="--op:50% 60%"><button class="pn-b" type="button" aria-expanded="true" aria-label="Food &amp; café: demo sites 7"><span aria-hidden="true">Food &amp; café</span></button><div class="pn-c"><small>Demo sites 7</small><h3>Food &amp; café</h3><ul><li><a href="fish/" target="_blank" rel="noopener">Fish shop</a></li><li><a href="bakery/" target="_blank" rel="noopener">Bakery</a></li><li><a href="ice-cream/" target="_blank" rel="noopener">Ice cream</a></li><li><a href="athal-kade/" target="_blank" rel="noopener">Restaurant</a></li><li><a href="cafe/" target="_blank" rel="noopener">Café</a></li><li><a href="cakes/" target="_blank" rel="noopener">Cake shop</a></li><li><a href="night/" target="_blank" rel="noopener">Night restaurant</a></li></ul></div></div><div class="pn"><img src="assets/c27/a_fashion.webp" alt="" loading="lazy" style="--op:50% 40%"><button class="pn-b" type="button" aria-expanded="false" aria-label="Fashion &amp; beauty: demo sites 5"><span aria-hidden="true">Fashion &amp; beauty</span></button><div class="pn-c"><small>Demo sites 5</small><h3>Fashion &amp; beauty</h3><ul><li><a href="sarees/" target="_blank" rel="noopener">Saree shop</a></li><li><a href="jewellers/" target="_blank" rel="noopener">Jeweller</a></li><li><a href="optical/" target="_blank" rel="noopener">Optical shop</a></li><li><a href="tailor/" target="_blank" rel="noopener">Tailor</a></li><li><a href="salon/" target="_blank" rel="noopener">Salon</a></li></ul></div></div><div class="pn"><img src="assets/c27/a_home.webp" alt="" loading="lazy" style="--op:60% 50%"><button class="pn-b" type="button" aria-expanded="false" aria-label="Home &amp; repair: demo sites 7"><span aria-hidden="true">Home &amp; repair</span></button><div class="pn-c"><small>Demo sites 7</small><h3>Home &amp; repair</h3><ul><li><a href="solar/" target="_blank" rel="noopener">Solar installer</a></li><li><a href="printers/" target="_blank" rel="noopener">Print shop</a></li><li><a href="furniture/" target="_blank" rel="noopener">Furniture</a></li><li><a href="laundry/" target="_blank" rel="noopener">Laundry</a></li><li><a href="hardware/" target="_blank" rel="noopener">Hardware</a></li><li><a href="car-wash/" target="_blank" rel="noopener">Car wash</a></li><li><a href="phone-repair/" target="_blank" rel="noopener">Phone repair</a></li></ul></div></div><div class="pn"><img src="assets/c27/a_health.webp" alt="" loading="lazy" style="--op:55% 40%"><button class="pn-b" type="button" aria-expanded="false" aria-label="Health &amp; fitness: demo sites 5"><span aria-hidden="true">Health &amp; fitness</span></button><div class="pn-c"><small>Demo sites 5</small><h3>Health &amp; fitness</h3><ul><li><a href="pets/" target="_blank" rel="noopener">Pet clinic</a></li><li><a href="dental/" target="_blank" rel="noopener">Dental clinic</a></li><li><a href="ayurveda/" target="_blank" rel="noopener">Ayurveda</a></li><li><a href="pharmacy/" target="_blank" rel="noopener">Pharmacy</a></li><li><a href="gym/" target="_blank" rel="noopener">Gym</a></li></ul></div></div><div class="pn"><img src="assets/c27/a_travel.webp" alt="" loading="lazy" style="--op:50% 50%"><button class="pn-b" type="button" aria-expanded="false" aria-label="Travel &amp; classes: demo sites 6"><span aria-hidden="true">Travel &amp; classes</span></button><div class="pn-c"><small>Demo sites 6</small><h3>Travel &amp; classes</h3><ul><li><a href="airport/" target="_blank" rel="noopener">Airport taxi</a></li><li><a href="villa/" target="_blank" rel="noopener">Guest house</a></li><li><a href="driving/" target="_blank" rel="noopener">Driving school</a></li><li><a href="kids-english/" target="_blank" rel="noopener">Kids English</a></li><li><a href="books/" target="_blank" rel="noopener">Bookshop</a></li><li><a href="tuition/" target="_blank" rel="noopener">Tuition</a></li></ul></div></div><div class="pn"><img src="assets/c27/a_gifts.webp" alt="" loading="lazy" style="--op:50% 50%"><button class="pn-b" type="button" aria-expanded="false" aria-label="Gifts &amp; events: demo sites 4"><span aria-hidden="true">Gifts &amp; events</span></button><div class="pn-c"><small>Demo sites 4</small><h3>Gifts &amp; events</h3><ul><li><a href="party/" target="_blank" rel="noopener">Event decor</a></li><li><a href="florist/" target="_blank" rel="noopener">Gift florist</a></li><li><a href="flowers/" target="_blank" rel="noopener">Flower shop</a></li><li><a href="studio/" target="_blank" rel="noopener">Photo studio</a></li></ul></div></div></div>
       <div class="work clip" id="work-grid">
         <article class="case">
           <div class="shot ap" aria-hidden="true">
-            <div class="nv"><div class="t">Island Ride Airport Transfers<small>AIRPORT TAXI · KATUNAYAKE</small></div><div class="s">යන තැන ඔබලා,<br>ගාණ එවෙලේම.</div><span class="ok">IR-3012 · Kandy · Van</span></div>
+            <div class="nv"><div class="t">Island Ride Airport Transfers<small>AIRPORT TAXI · KATUNAYAKE</small></div><div class="s">Pick the place,<br>see the price.</div><span class="ok">IR-3012 · Kandy · Van</span></div>
             <div class="ph2 p1"><img src="assets/hero/ap_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/ap.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Island Ride · Airport taxi service එකක්</h3>
-            <p>Airport එකේ ඉඳන් යන තැනයි car ද van ද කියලයි, one way ද return ද කියලයි ඔබනකොටම fixed price එක, දුරයි වෙලාවයි එක්ක පේනවා. Flight number එකයි land වෙන වෙලාවයි නමයි දැම්මම driver අරන් එන name board එක එවෙලේම පේනවා. Kandy, Sigiriya, Ella tours booking එකට එකතු කරලා reference number එකක් එක්ක WhatsApp එකට යවන්න පුළුවන්.</p>
+            <h3>Island Ride · Airport taxi</h3>
+            <p>Pick the place and the vehicle for a fixed price. The flight number makes a name board.</p>
             <ul><li>Fare calculator</li><li>Flight + landing time</li><li>Name board preview</li><li>Hill-country tours</li><li>Booking → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="airport/" target="_blank" rel="noopener">Airport taxi demo එක</a>
+            <a class="btn btn-line" href="airport/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot sr" aria-hidden="true">
-            <div class="nv"><div class="t">Sanduni Saree House<small>SAREES · NUGEGODA</small></div><div class="s">Occasion එක කියලා,<br>ගැලපෙන සාරිය හොයන්න.</div><span class="ok">SS-2812 · Kanchi silk + blouse</span></div>
+            <div class="nv"><div class="t">Sanduni Saree House<small>SAREES · NUGEGODA</small></div><div class="s">Tell the occasion,<br>find the saree.</div><span class="ok">SS-2812 · Kanchi silk + blouse</span></div>
             <div class="ph2 p1"><img src="assets/hero/sr_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/sr.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Sanduni Saree House · Saree shop එකක්</h3>
-            <p>Wedding, office, party, homecoming වලින් එකක් තෝරලා රෙදි ජාතියයි පාටයි ඔබද්දී ගැලපෙන සාරි විතරක් ගාණත් එක්ක පේනවා. Blouse එකත් මහන්න ඕන නම් පපුව, ඉණ, උරහිස, දිග slider වලින් දාලා අතේ විදිය තෝරන්න පුළුවන්. මුළු ගාණයි ලෑස්ති වෙන දවසයි එවෙලේම වෙනස් වෙනවා. Reference number එකක් එක්ක WhatsApp එකට order එක යනවා.</p>
+            <h3>Sanduni Saree House · Saree shop</h3>
+            <p>Filter sarees by occasion, fabric and colour. Add blouse measurements and see the total.</p>
             <ul><li>Saree finder</li><li>Colour swatches</li><li>Blouse measurements</li><li>Total + ready date</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="sarees/" target="_blank" rel="noopener">Saree shop demo එක</a>
+            <a class="btn btn-line" href="sarees/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot ip" aria-hidden="true">
-            <div class="nv"><div class="t">Inkwell Printers<small>PRINT SHOP · MARADANA</small></div><div class="s">Card එක තෝරලා,<br>ගාණයි දවසයි එවෙලේම.</div><span class="ok">IW-7204 · Wedding cards × 100</span></div>
+            <div class="nv"><div class="t">Inkwell Printers<small>PRINT SHOP · MARADANA</small></div><div class="s">Pick a card,<br>see price and date.</div><span class="ok">IW-7204 · Wedding cards × 100</span></div>
             <div class="ph2 p1"><img src="assets/hero/ip_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/ip.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Inkwell Printers · Print shop එකක්</h3>
-            <p>Wedding cards, business cards, flyers, banners වලින් එකක් තෝරලා size, paper, ගාණ, gold foil වගේ දේවල් ඔබද්දී මුළු මුදල, එකකට කීයද, හම්බෙන දවස එවෙලේම පේනවා. Design එක upload කරන්න හරි shop එකෙන් හදාගන්න හරි පුළුවන්. Card එකේ නම් ලියලා proof එක බලලා OK කළාට පස්සේ තමයි reference number එකක් එක්ක WhatsApp එකට order එක යන්නේ.</p>
+            <h3>Inkwell Printers · Print shop</h3>
+            <p>Pick size, paper and quantity. Price and ready date show at once, and you OK the proof first.</p>
             <ul><li>Instant price quote</li><li>Ready date</li><li>Design upload</li><li>Proof approval</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="printers/" target="_blank" rel="noopener">Print shop demo එක</a>
+            <a class="btn btn-line" href="printers/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot rj" aria-hidden="true">
-            <div class="nv"><div class="t">Ranmali Jewellers<small>JEWELLERY · GAMPAHA</small></div><div class="s">අද rate එකට ගාණ බලලා,<br>shop එකට එන්න වෙලාවක් ගන්න.</div><span class="ok">RJ-3150 · 22K මාලය · 8 g</span></div>
+            <div class="nv"><div class="t">Ranmali Jewellers<small>JEWELLERY · GAMPAHA</small></div><div class="s">Today's rate,<br>then book a visit.</div><span class="ok">RJ-3150 · 22K necklace · 8 g</span></div>
             <div class="ph2 p1"><img src="assets/hero/rj_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/rj.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Ranmali Jewellers · Jewellery shop එකක්</h3>
-            <p>අද 22K, 24K gold rate එක උඩම පේනවා. වළලු, මාල, මුදු, wedding set වලින් එකක් තෝරලා karat එකයි බරයි දැම්මම making charge එක වෙනම පෙන්නලා මුළු ගාණ එනවා. Ring size එක mm වලින් මැනගන්න slider එකක් තියෙනවා. Collection එකේ ගාණවලුත් ඒ rate එකෙන්මයි. Shop එකට එන දවසයි වෙලාවයි reference number එකක් එක්ක WhatsApp එකෙන් වෙන් කරගන්න පුළුවන්. (Rates උදාහරණ විතරයි.)</p>
+            <h3>Ranmali Jewellers · Jewellery shop</h3>
+            <p>Today's gold rate, a price calculator and a ring size guide. Rates are samples.</p>
             <ul><li>Today's gold rate</li><li>Price calculator</li><li>Ring size guide</li><li>Collections filter</li><li>Visit booking → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="jewellers/" target="_blank" rel="noopener">Jewellery shop demo එක</a>
+            <a class="btn btn-line" href="jewellers/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot nf" aria-hidden="true">
-            <div class="nv"><div class="t">Negombo Fresh Catch<small>FISH SHOP · NEGOMBO</small></div><div class="s">අද මාළු බලලා,<br>ඕන විදියට කපලා ගන්න.</div><span class="ok">NF-2814 · Curry කෑලි · 4–6 pm</span></div>
+            <div class="nv"><div class="t">Negombo Fresh Catch<small>FISH SHOP · NEGOMBO</small></div><div class="s">See today's fish,<br>cut your way.</div><span class="ok">NF-2814 · Curry cut · 4–6 pm</span></div>
             <div class="ph2 p1"><img src="assets/hero/nf_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/nf.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Negombo Fresh Catch · Fish shop එකක්</h3>
-            <p>අද ආපු මාළු ටිකයි, කිලෝ එකක ගාණයි, තව කොච්චර ඉතුරුද කියලයි එක තැනම පේනවා. මාළුවා තෝරලා බර 250 g ඉඳන් 5 kg වෙනකම් දාලා, සම්පූර්ණ එකම ද curry කෑලි ද slices ද fillet ද කියලා තෝරපු ගමන් ගාණ මාරු වෙනවා. Items කීපයක් එක order එකකට දාලා delivery වෙලාවයි ප්‍රදේශයයි තෝරලා reference number එකක් එක්ක WhatsApp එකට යවන්න පුළුවන්.</p>
+            <h3>Negombo Fresh Catch · Fish shop</h3>
+            <p>Today's catch with price per kg and stock left. Pick the weight and the cut.</p>
             <ul><li>Today's catch board</li><li>Price per kg + stock</li><li>Weight slider</li><li>Cutting options</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="fish/" target="_blank" rel="noopener">Fish shop demo එක</a>
+            <a class="btn btn-line" href="fish/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot pp" aria-hidden="true">
-            <div class="nv"><div class="t">Paws &amp; Purrs<small>PET CLINIC · BATTARAMULLA</small></div><div class="s">ඊළඟ vaccine එක බලලා,<br>grooming එක book කරන්න.</div><span class="ok">PP-6509 · Full grooming · 11:00 am</span></div>
+            <div class="nv"><div class="t">Paws &amp; Purrs<small>PET CLINIC · BATTARAMULLA</small></div><div class="s">Check the next vaccine,<br>book grooming.</div><span class="ok">PP-6509 · Full grooming · 11:00 am</span></div>
             <div class="ph2 p1"><img src="assets/hero/pp_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/pp.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Paws &amp; Purrs · Pet clinic + pet shop එකක්</h3>
-            <p>බල්ලෙක්ද පූසෙක්ද කියලා තෝරලා උපන් දවස දැම්මම ඉවර වුණ vaccines, ඊළඟ එක කවදද, තව දවස් කීයද කියලා පේනවා. Check-up, vaccination, bath, full grooming වගේ service එකක් තෝරලා සුරතලාගේ නම, breed එක, බර දාලා (grooming ගාණ size එකට අනුව) දවසක් වෙලාවක් ගන්න පුළුවන්. Pet shop එකේ cart එකයි delivery ගාණයි එතනම පේනවා. Booking එකයි order එකයි reference number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Paws &amp; Purrs · Pet clinic + pet shop</h3>
+            <p>Enter the birthday to see which vaccines are due. Book a service and shop in one place.</p>
             <ul><li>Vaccine date calculator</li><li>Pet profile card</li><li>Check-up / grooming booking</li><li>Pet shop cart</li><li>Booking → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="pets/" target="_blank" rel="noopener">Pet clinic demo එක</a>
+            <a class="btn btn-line" href="pets/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot dg" aria-hidden="true">
-            <div class="nv"><div class="t">Green Light<small>DRIVING SCHOOL · MAHARAGAMA</small></div><div class="s">Package එක තෝරලා,<br>lesson එක book කරන්න.</div><span class="ok">GL-4172 · Dec 23 · 4:00 pm</span></div>
+            <div class="nv"><div class="t">Green Light<small>DRIVING SCHOOL · MAHARAGAMA</small></div><div class="s">Pick a package,<br>book a lesson.</div><span class="ok">GL-4172 · Dec 23 · 4:00 pm</span></div>
             <div class="ph2 p1"><img src="assets/hero/gl_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/gl.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Green Light · Driving school එකක්</h3>
-            <p>Manual ද auto ද, lessons 10ද 20ද 30ද කියලා තෝරපු ගමන් ගාණ එතනම පේනවා. Medical එකේ ඉඳන් trial එක වෙනකම් license වැඩත් package එකට දාන්න පුළුවන්. Written exam එකට road signs 5ක quiz එකක් තියෙනවා. Instructor කෙනෙක්ව තෝරලා සතියේ calendar එකෙන් free වෙලාවක් අරන්, booking එක reference number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Green Light · Driving school</h3>
+            <p>Manual or auto, 10 to 30 lessons. Road sign quiz and a live lesson calendar.</p>
             <ul><li>Lesson packages + price</li><li>Licence help option</li><li>Road sign quiz</li><li>Instructor + week calendar</li><li>Licence steps</li><li>Booking → WhatsApp</li></ul>
-            <a class="btn btn-line" href="driving/" target="_blank" rel="noopener">Driving school demo එක</a>
+            <a class="btn btn-line" href="driving/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot pd" aria-hidden="true">
-            <div class="nv"><div class="t">Pearl Dental<small>DENTIST · NUGEGODA</small></div><div class="s">ගාණ කලින්ම බලලා,<br>free වෙලාවක් book කරන්න.</div><span class="ok">PD-2035 · Dec 18 · 7:20 pm</span></div>
+            <div class="nv"><div class="t">Pearl Dental<small>DENTIST · NUGEGODA</small></div><div class="s">See the price first,<br>book a free time.</div><span class="ok">PD-2035 · Dec 18 · 7:20 pm</span></div>
             <div class="ph2 p1"><img src="assets/hero/pd_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/pd.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Pearl Dental Care · Dental clinic එකක්</h3>
-            <p>Check-up, cleaning, filling, whitening, braces, implant වගේ treatment එක තෝරපු ගමන් ගාණ කීයක් විතර යනවද, clinic එකට කී දවසක් එන්න ඕනද කියලා එතනම පේනවා. Dentist කෙනෙක්ව තෝරලා සතියේ calendar එකෙන් උදේ හරි හවස හරි free වෙලාවක් ගන්න පුළුවන්. December වලට පළවෙනි check-up එක free. Booking එක reference number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Pearl Dental Care · Dental clinic</h3>
+            <p>Shows the likely cost and number of visits, then a free time with the dentist you pick.</p>
             <ul><li>Treatment price + visits</li><li>Dentist picker</li><li>Week calendar with free times</li><li>December free check-up</li><li>Booking → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="dental/" target="_blank" rel="noopener">Dental clinic demo එක</a>
+            <a class="btn btn-line" href="dental/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot kh" aria-hidden="true">
-            <div class="nv"><div class="t">Kumbuk Home<small>FURNITURE · MAHARAGAMA</small></div><div class="s">Sofa එක තෝරලා,<br>කාමරේට fit වෙනවද බලන්න.</div><span class="ok">✓ 15×12 ft · fit වෙනවා</span></div>
+            <div class="nv"><div class="t">Kumbuk Home<small>FURNITURE · MAHARAGAMA</small></div><div class="s">Pick a sofa,<br>see if it fits.</div><span class="ok">✓ 15×12 ft · fits</span></div>
             <div class="ph2 p1"><img src="assets/hero/kh_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/kh.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Kumbuk Home · Furniture shop එකක්</h3>
-            <p>Photos බලලා sofa එකක් තෝරලා fabric එක තෝරන්න පුළුවන්. Coffee table, armchair, rug, lamp ඕන නම් tap කරලා එකතු කරන්න. කාමරේ දිගයි පළලයි දැම්මම මුළු set එකම කාමරේට fit වෙනවද කියලා scale එකට ඇඳපු floor plan එකකින් පේනවා. ලොකු වැඩි ඒවා රතු පාටින් පේනවා. මාස 3/6/12 වාරික plan එකකුයි delivery දවසකුයි තෝරලා order එක WhatsApp එකට යවනවා.</p>
+            <h3>Kumbuk Home · Furniture shop</h3>
+            <p>Pick a sofa and fabric, enter the room size, and a floor plan shows if it all fits.</p>
             <ul><li>Living room set builder</li><li>Room-fit floor plan</li><li>Fabric options</li><li>Instalment plans</li><li>Delivery days with slots</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="furniture/" target="_blank" rel="noopener">Furniture demo එක</a>
+            <a class="btn btn-line" href="furniture/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot sb" aria-hidden="true">
-            <div class="nv"><div class="t">Snowberry Bakehouse<small>BAKERY · CHRISTMAS CAKES</small></div><div class="s">Cake එක තෝරලා,<br>gift box එක පුරවන්න.</div><span class="ok">SB-1309 · Dec 18</span></div>
+            <div class="nv"><div class="t">Snowberry Bakehouse<small>BAKERY · CHRISTMAS CAKES</small></div><div class="s">Pick a cake,<br>fill the gift box.</div><span class="ok">SB-1309 · Dec 18</span></div>
             <div class="ph2 p1"><img src="assets/hero/sb_2.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/sb.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Snowberry Bakehouse · Christmas bakery එකක්</h3>
-            <p>Rich cake, orange wreath cake, stollen, yule log අතරින් cake එකයි size එකයි තෝරලා, gift tag එකේ ලියන දේ එතනම බලන්න පුළුවන්. Cookies, brownies, cupcakes, truffles ඔබනකොට ඒවා gift box එකට වැටෙනවා. Pickup දවස් වලට තව orders කීයක් ගන්න පුළුවන්ද කියලා පේනවා, පිරුණු දවස් තෝරන්න බෑ. Order එක reference number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Snowberry Bakehouse · Christmas bakery</h3>
+            <p>Pick the cake and size, write the gift tag and fill a box. Full days are blocked.</p>
             <ul><li>Cake + size picker</li><li>Live gift tag</li><li>Gift box builder</li><li>Pickup days with slots</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="bakery/" target="_blank" rel="noopener">Bakery demo එක</a>
+            <a class="btn btn-line" href="bakery/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot lp" aria-hidden="true">
-            <div class="nv"><div class="t">Lumi Party Decor<small>PARTY · EVENT DECOR</small></div><div class="s">Theme එක තෝරලා,<br>party එක book කරන්න.</div><span class="ok">LP-1812 · Dec 18</span></div>
+            <div class="nv"><div class="t">Lumi Party Decor<small>PARTY · EVENT DECOR</small></div><div class="s">Pick a theme,<br>book the party.</div><span class="ok">LP-1812 · Dec 18</span></div>
             <div class="ph2 p1"><img src="assets/hero/lp.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/lp_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Lumi Party Decor · Party &amp; event decor එකක්</h3>
-            <p>Christmas, New Year, Birthday, Baby shower theme එකක් තෝරලා, guests ගාණ දාලා, balloon arch, lights, photo corner වගේ decorations photos එක්කම tick කරන්න පුළුවන්. Party එක කොහොම පේනවද කියලා mood board එකකින් පෙන්නනවා, ගාණ එතනම හැදෙනවා. December calendar එකෙන් දවස තෝරලා booking එක WhatsApp එකට යවනවා.</p>
+            <h3>Lumi Party Decor · Party &amp; event decor</h3>
+            <p>Pick a theme and decorations by photo. A mood board and the price build as you go.</p>
             <ul><li>Theme picker</li><li>Guest slider</li><li>Decor add-ons with photos</li><li>Live mood board + price</li><li>Booking calendar</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="party/" target="_blank" rel="noopener">Party decor demo එක</a>
+            <a class="btn btn-line" href="party/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot akb" aria-hidden="true">
-            <div class="nv"><div class="t">Akura Books<small>BOOKS · STATIONERY</small></div><div class="s">Grade එක තෝරලා,<br>school pack එක order කරන්න.</div><span class="ok">AK-3107 · A/L Science · Dec 29</span></div>
+            <div class="nv"><div class="t">Akura Books<small>BOOKS · STATIONERY</small></div><div class="s">Pick the grade,<br>order the school pack.</div><span class="ok">AK-3107 · A/L Science · Dec 29</span></div>
             <div class="ph2 p1"><img src="assets/hero/akb.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/akb_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Akura Books · Bookshop / stationery එකක්</h3>
-            <p>Grade 1 ඉඳන් A/L (Science, Maths, Commerce, Arts, Technology) වෙනකම් grade එක තෝරනකොට school list එක photos එක්කම එනවා. හැම item එකකටම − / + ගහලා ඕනේ ගාණ තෝරන්න පුළුවන්, ගාණ එතනම හැදෙනවා. Pack එක ගන්න දවස තෝරලා order එක WhatsApp එකට යවනවා.</p>
+            <h3>Akura Books · Bookshop / stationery</h3>
+            <p>Pick the grade and the whole school list comes with photos and prices.</p>
             <ul><li>School pack builder</li><li>Grade 1 – A/L streams</li><li>Quantity + live total</li><li>Pick-up date</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="books/" target="_blank" rel="noopener">Bookshop demo එක</a>
+            <a class="btn btn-line" href="books/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot opt" aria-hidden="true">
-            <div class="nv"><div class="t">Nayana Optics<small>OPTICIAN · EYE TESTS</small></div><div class="s">Lens එකෙන් බලලා,<br>eye test එක book කරන්න.</div><span class="ok">NO-2412 · Dec 22 · 11:00</span></div>
+            <div class="nv"><div class="t">Nayana Optics<small>OPTICIAN · EYE TESTS</small></div><div class="s">Look through the lens,<br>book an eye test.</div><span class="ok">NO-2412 · Dec 22 · 11:00</span></div>
             <div class="ph2 p1"><img src="assets/hero/opt.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/opt_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Nayana Optics · Optical shop එකක්</h3>
-            <p>Blur වෙච්ච eye chart එකක් උඩින් glasses එක ඇදලා lens එකෙන් පැහැදිලිව බලන්න පුළුවන්. Lens වර්ගය මාරු කරනකොට (Blue-cut, Photochromic, Sun tint) පේන විදිය වෙනස් වෙනවා. Frame එකයි lens එකයි තෝරනකොට ගාණ එතනම හැදෙනවා. Christmas නිවාඩුවේ eye test එකක් book කරලා WhatsApp එකට යවන්න පුළුවන්.</p>
+            <h3>Nayana Optics · Optical shop</h3>
+            <p>Drag glasses over a blurry eye chart to try each lens. Then book an eye test.</p>
             <ul><li>Try-the-lens view</li><li>Lens types</li><li>Glasses price builder</li><li>Eye test booking</li><li>Booking → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="optical/" target="_blank" rel="noopener">Optical demo එක</a>
+            <a class="btn btn-line" href="optical/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot flo" aria-hidden="true">
-            <div class="nv"><div class="t">Bloom &amp; Bow<small>FLORIST · CHRISTMAS GIFTS</small></div><div class="s">මල් තෝරලා, card එක ලියලා,<br>Dec 24 slot එක book කරන්න.</div><span class="ok">BB-2412 · Rs 10,600</span></div>
+            <div class="nv"><div class="t">Bloom &amp; Bow<small>FLORIST · CHRISTMAS GIFTS</small></div><div class="s">Pick the flowers,<br>write the card.</div><span class="ok">BB-2412 · Rs 10,600</span></div>
             <div class="ph2 p1"><img src="assets/hero/flo.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/flo_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Bloom &amp; Bow · Florist / gift shop එකක්</h3>
-            <p>මල් වර්ගය, ප්‍රමාණය, wrap පාට තෝරනකොට ඇත්ත bouquet photo එක මාරු වෙනවා. Card එකට ලියන message එක bouquet එක උඩම පේනවා. Christmas gift box එකක් එකතු කරලා, Dec 24 delivery slot එකක් තෝරලා, order එක WhatsApp එකට යවන්න පුළුවන්.</p>
+            <h3>Bloom &amp; Bow · Florist / gift shop</h3>
+            <p>The real bouquet photo changes with the flowers, size and wrap you pick.</p>
             <ul><li>Bouquet builder</li><li>Live card preview</li><li>Gift box add-on</li><li>Delivery slots</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="florist/" target="_blank" rel="noopener">Florist demo එක</a>
+            <a class="btn btn-line" href="florist/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot ayu" aria-hidden="true">
-            <div class="nv"><div class="t">Osu Gedara<small>AYURVEDA · HERBAL SHOP</small></div><div class="s">Shelf එකේ හැම product එකක්ම<br>ළඟින් බලන්න.</div><span class="ok">OG-2412 · Gift box Rs 2,655</span></div>
+            <div class="nv"><div class="t">Osu Gedara<small>AYURVEDA · HERBAL SHOP</small></div><div class="s">Look closely at<br>every product.</div><span class="ok">OG-2412 · Gift box Rs 2,655</span></div>
             <div class="ph2 p1"><img src="assets/hero/ayu.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/ayu_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Osu Gedara · Ayurveda / herbal shop එකක්</h3>
-            <p>ඇත්ත shop shelf එකක photo එකක්. Product එකක් tap කරපු ගමන් camera එක ඒකට ළං වෙලා නමයි ගාණයි විස්තරයි පෙන්නනවා. Christmas gift box එකට ඕනම products 3ක් දැම්මම 10% off වෙනවා. Order එක number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Osu Gedara · Ayurveda shop</h3>
+            <p>A real shop shelf. Tap a product and it zooms in with the price.</p>
             <ul><li>Tap-to-zoom shelf tour</li><li>Product cards + prices</li><li>Christmas gift box</li><li>Live total + 10% off</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="ayurveda/" target="_blank" rel="noopener">Herbal shop demo එක</a>
+            <a class="btn btn-line" href="ayurveda/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot ice" aria-hidden="true">
-            <div class="nv"><div class="t">Swirl &amp; Scoop<small>ICE CREAM · DESSERTS</small></div><div class="s">Scroll කරන්න.<br>Cup එක හැදෙනවා.</div><span class="ok">SS-5965 · Rs 1,320</span></div>
+            <div class="nv"><div class="t">Swirl &amp; Scoop<small>ICE CREAM · DESSERTS</small></div><div class="s">Scroll down.<br>The cup fills up.</div><span class="ok">SS-5965 · Rs 1,320</span></div>
             <div class="ph2 p1"><img src="assets/hero/ice.webp" alt="" width="360" height="640" loading="lazy"></div>
             <div class="ph2 p2"><img src="assets/hero/ice_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Swirl &amp; Scoop · ice cream shop එකක්</h3>
-            <p>Scroll කරද්දී scoops cup එකට වැටෙනවා, chocolate sauce වක්කරනවා, pink milk glass එක පිරෙනවා. Flavours menu එක, cone/cup, scoops, topping තෝරලා තමන්ගේ cup එක හදන්න පුළුවන්. Order එක number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Swirl &amp; Scoop · Ice cream shop</h3>
+            <p>Scoops drop into the cup as you scroll. Then build your own and order.</p>
             <ul><li>Scroll animations</li><li>Flavour menu + prices</li><li>Build your cup</li><li>Live total</li><li>Order → WhatsApp</li><li>Light + dark mode</li></ul>
-            <a class="btn btn-line" href="ice-cream/" target="_blank" rel="noopener">Ice cream demo එක</a>
+            <a class="btn btn-line" href="ice-cream/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1304,10 +1305,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/kids_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Little Lions · kids English class එකක්</h3>
-            <p>දරුවාගේ වයස ඔබපු ගමන් ගැළපෙන group එක, class වෙලාව, ඉතුරු seats ගණන පේනවා. සතියක් class එකේ කරන දේවල්, දෙමාපියන්ට හැම මාසෙම එන progress card එක, ගාස්තු calculator එක. Free trial class එක දවස තෝරලා booking number එකක් එක්ක WhatsApp එකට යනවා.</p>
+            <h3>Little Lions · Kids English class</h3>
+            <p>Tap the child's age to see the group, class time and seats left. Book a free trial.</p>
             <ul><li>Age → group finder</li><li>Seats left per class</li><li>Weekly lesson plan</li><li>Monthly progress card</li><li>Fee calculator</li><li>Free trial → WhatsApp</li></ul>
-            <a class="btn btn-line" href="kids-english/" target="_blank" rel="noopener">Kids English demo එක</a>
+            <a class="btn btn-line" href="kids-english/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1317,10 +1318,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/villa_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Tea Ridge · guest house එකක්</h3>
-            <p>Rooms 3ම රෑට ගාණ එක්කම. Calendar එකේ book වෙච්ච රෑ කපලා පේනවා. ආව දවසයි යන දවසයි තෝරලා tuk-tuk tours දැම්මම total එකයි 30% advance එකයි එවෙලෙම පේනවා, booking එක booking number එකක් එක්ක WhatsApp එකට යනවා. Booking number එකෙන් booking එක check කරන්නත් පුළුවන්.</p>
+            <h3>Tea Ridge · Guest house</h3>
+            <p>See free nights, add tuk-tuk tours, and get the total and the advance at once.</p>
             <ul><li>Rooms + nightly prices</li><li>Free-night calendar</li><li>Tour add-ons</li><li>Live total + advance</li><li>Booking number → WhatsApp</li><li>Booking tracker</li></ul>
-            <a class="btn btn-line" href="villa/" target="_blank" rel="noopener">Guest house demo එක</a>
+            <a class="btn btn-line" href="villa/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1330,10 +1331,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/studio_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Frame 47 · photo studio එකක්</h3>
-            <p>Wedding, pre-shoot, baby, family, graduation, passport packages ගාණ එක්කම. Calendar එකේ book වෙච්ච දවස් කපලා පේනවා. දවසයි වෙලාවයි extras ටිකයි තෝරපු ගමන් ගාණයි advance එකයි පේනවා, booking එක booking number එකක් එක්ක studio එකේ WhatsApp එකට යනවා. "Photos ලෑස්තිද?" කියලා booking number එකෙන් බලන්නත් පුළුවන්.</p>
+            <h3>Frame 47 · Photo studio</h3>
+            <p>Packages with prices, a calendar of free dates, and a way to check if photos are ready.</p>
             <ul><li>Packages + prices</li><li>Filtered gallery</li><li>Free-date calendar</li><li>Live quote + advance</li><li>Booking number → WhatsApp</li><li>Photo-ready tracker</li></ul>
-            <a class="btn btn-line" href="studio/" target="_blank" rel="noopener">Photo studio demo එක</a>
+            <a class="btn btn-line" href="studio/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1343,10 +1344,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/flowers_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Piyumi Flowers · flower shop එකක්</h3>
-            <p>Bouquet එකයි size එකයි තෝරලා, card එකේ message එක ලියලා, delivery දවසයි වෙලාවයි දාන්න. Order එක order number එකක් එක්කම shop එකේ WhatsApp එකට යනවා. දවල් 2න් පස්සේ "අදම delivery" තෝරන්න බෑ. Wedding decoration quote එකකුත් ඉල්ලන්න පුළුවන්.</p>
+            <h3>Piyumi Flowers · Flower shop</h3>
+            <p>Pick a bouquet, write the card and choose the delivery day and time.</p>
             <ul><li>Bouquet + size + add-ons</li><li>Card message preview</li><li>Same-day cut-off</li><li>Order number → WhatsApp</li><li>Wedding quote</li><li>Open / Closed</li></ul>
-            <a class="btn btn-line" href="flowers/" target="_blank" rel="noopener">Flower shop demo එක</a>
+            <a class="btn btn-line" href="flowers/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1356,10 +1357,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/pharmacy_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Thilini Pharmacy · pharmacy එකක්</h3>
-            <p>Customer prescription එකේ photo එක phone එකෙන්ම ගන්නවා. Order number එකක් එක්කම photo එකයි order එකයි කෙලින්ම pharmacy එකේ WhatsApp එකට යනවා. හැමදාම බොන බෙහෙත් ඉවර වෙන දවස මතක් කරන refill reminder එකකුත් තියෙනවා.</p>
-            <ul><li>Prescription photo → WhatsApp</li><li>Order number</li><li>Pickup / Delivery</li><li>Refill reminder</li><li>Items + ගාන</li><li>Open / Closed</li></ul>
-            <a class="btn btn-line" href="pharmacy/" target="_blank" rel="noopener">Pharmacy demo එක</a>
+            <h3>Thilini Pharmacy · Pharmacy</h3>
+            <p>Customers send a photo of the prescription. Refill reminders for daily medicine.</p>
+            <ul><li>Prescription photo → WhatsApp</li><li>Order number</li><li>Pickup / Delivery</li><li>Refill reminder</li><li>Items + total</li><li>Open / Closed</li></ul>
+            <a class="btn btn-line" href="pharmacy/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1369,10 +1370,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/tailor_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Sithmi Tailors · tailor shop එකක්</h3>
-            <p>Customer phone එකෙන්ම order එක දානවා, order number එකක් ලැබෙනවා. Order එක shop owner ගේ Google Sheet එකට එවෙලෙම යනවා. Owner Sheet එකේ status එක මාරු කරනකොට customer ට website එකේ "කපනවා, මහනවා, ready" කියලා පේනවා.</p>
-            <ul><li>Online order form</li><li>Google Sheet එකට කෙලින්ම</li><li>Order tracking</li><li>Measurements</li><li>ගණන් list එක</li><li>Ready වෙන දවස</li></ul>
-            <a class="btn btn-line" href="tailor/" target="_blank" rel="noopener">Tailor demo එක</a>
+            <h3>Sithmi Tailors · Tailor shop</h3>
+            <p>Customers order online and check if it is ready. The owner works from a Google Sheet.</p>
+            <ul><li>Online order form</li><li>Straight to Google Sheet</li><li>Order tracking</li><li>Measurements</li><li>Price list</li><li>Ready date</li></ul>
+            <a class="btn btn-line" href="tailor/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1382,10 +1383,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/laundry_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Pirisidu Laundry · laundry shop එකක්</h3>
-            <p>රෙදි ගාණ දාපු ගමන් මුළු ගාණයි, ready වෙන දවසයි පේනවා. Pickup එකට දවසයි වෙලාවයි තෝරලා WhatsApp කරනවා. Bill එකේ order number එක දාලා "රෙදි ready ද?" කියලා call නොකර බලන්න පුළුවන්.</p>
-            <ul><li>Price calculator</li><li>Ready වෙන දවස</li><li>Pickup booking</li><li>Order tracking</li><li>Express පැය 24</li><li>සුවඳ තෝරන්න</li></ul>
-            <a class="btn btn-line" href="laundry/" target="_blank" rel="noopener">Laundry demo එක</a>
+            <h3>Pirisidu Laundry · Laundry shop</h3>
+            <p>See the total and the ready day first, then book a pickup.</p>
+            <ul><li>Price calculator</li><li>Ready date</li><li>Pickup booking</li><li>Order tracking</li><li>24-hour express</li><li>Pick the scent</li></ul>
+            <a class="btn btn-line" href="laundry/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1395,10 +1396,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/hardware_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Saviya Hardware · hardware shop එකක්</h3>
-            <p>Cement, වැලි, යකඩ, තීන්ත වල අද ගණන් උඩින්ම පේනවා. Customer ට ඕන items list එකට දාලා, shop එකෙන් ගන්නවද delivery ද කියලා තෝරලා, එක tap එකෙන් WhatsApp කරන්න පුළුවන්. කාමරේ size එක දැම්මම තීන්ත ලීටර් කීයද, ටින් කීයද, ගාණ කීයද කියලා එවෙලෙම පේනවා.</p>
-            <ul><li>අද ගණන්</li><li>WhatsApp item list</li><li>Paint calculator</li><li>Delivery areas</li><li>Stock පේනවා</li><li>පෝය දවස් වහලා</li></ul>
-            <a class="btn btn-line" href="hardware/" target="_blank" rel="noopener">Hardware demo එක</a>
+            <h3>Saviya Hardware · Hardware shop</h3>
+            <p>Today's prices, an items list, and a calculator for how much paint a room needs.</p>
+            <ul><li>Today's prices</li><li>WhatsApp item list</li><li>Paint calculator</li><li>Delivery areas</li><li>Stock shown</li><li>Closed on Poya days</li></ul>
+            <a class="btn btn-line" href="hardware/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1408,10 +1409,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/gym_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Wiru Fitness · gym එකක්</h3>
-            <p>Gym එකේ දැන් සෙනඟ කොහොමද කියලා පැය අනුව පේනවා. Membership plan එකයි කාලෙයි තෝරපු ගමන් ගාණ මාරු වෙනවා. සතියේ classes වලට seat එකක් හරි free trial day එකක් හරි WhatsApp එකෙන් book කරනවා.</p>
-            <ul><li>Crowd meter</li><li>Plan + කාලය අනුව ගණන්</li><li>Class timetable</li><li>Free trial booking</li><li>Goal අනුව plan එකක්</li><li>Ladies-only වෙලාවල්</li></ul>
-            <a class="btn btn-line" href="gym/" target="_blank" rel="noopener">Gym demo එක</a>
+            <h3>Wiru Fitness · Gym</h3>
+            <p>See how busy the gym is by the hour. Book a class or a free trial day.</p>
+            <ul><li>Crowd meter</li><li>Price by plan</li><li>Class timetable</li><li>Free trial booking</li><li>Plan by goal</li><li>Ladies-only hours</li></ul>
+            <a class="btn btn-line" href="gym/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1421,10 +1422,10 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/carwash_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Diya Auto Spa · car wash එකක්</h3>
-            <p>Customer වාහනයයි wash එකයි තෝරපු ගමන් ගාණ පේනවා. Free වෙලාවක් තෝරලා WhatsApp එකෙන් book කරනවා, එතකොට shop එකට ආව ගමන් වාහනේ bay එකට යනවා. Before / after එකයි, 6 වෙනි wash එක free කියන loyalty card එකයි තියෙනවා.</p>
-            <ul><li>වාහනය අනුව ගණන්</li><li>Free වෙලාවල්</li><li>WhatsApp booking</li><li>Before / after</li><li>Loyalty stamps</li><li>Pick-up</li></ul>
-            <a class="btn btn-line" href="car-wash/" target="_blank" rel="noopener">Car wash demo එක</a>
+            <h3>Diya Auto Spa · Car wash</h3>
+            <p>Pick the vehicle and wash, see the price, book a free time. Loyalty card included.</p>
+            <ul><li>Price by vehicle</li><li>Free times</li><li>WhatsApp booking</li><li>Before / after</li><li>Loyalty stamps</li><li>Pick-up</li></ul>
+            <a class="btn btn-line" href="car-wash/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
@@ -1434,68 +1435,68 @@ body{overflow-x:clip}
             <div class="ph2 p2"><img src="assets/hero/navo_2.webp" alt="" width="360" height="640" loading="lazy"></div>
           </div>
           <div class="txt">
-            <h3>Navo Mobile · phone repair shop එකක්</h3>
-            <p>Customer phone එකයි, වෙලා තියෙන දේයි තෝරපු ගමන් repair ගාණ, ගතවෙන වෙලාව සහ warranty එක පේනවා. එතනින්ම WhatsApp එකෙන් book කරනවා. Accessories ගණන් සහ shop එක දැන් open ද කියලත් පෙන්නනවා.</p>
-            <ul><li>Repair ගණන්</li><li>Phone model තෝරන්න</li><li>WhatsApp booking</li><li>Accessories</li><li>Open ද කියලා</li></ul>
-            <a class="btn btn-line" href="phone-repair/" target="_blank" rel="noopener">Phone repair demo එක</a>
+            <h3>Navo Mobile · Phone repair shop</h3>
+            <p>Pick the phone and the fault to see the price, time and warranty.</p>
+            <ul><li>Repair prices</li><li>Pick the model</li><li>WhatsApp booking</li><li>Accessories</li><li>Open now?</li></ul>
+            <a class="btn btn-line" href="phone-repair/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
-          <div class="shot kopi" aria-hidden="true"><div><div class="t">Athal Kade</div><div class="s">ආතල් කඩේ</div></div><div class="tile"></div></div>
+          <div class="shot kopi" aria-hidden="true"><div><div class="t">Athal Kade</div><div class="s">Pick, add up,<br>send on WhatsApp.</div></div><div class="tile"></div></div>
           <div class="txt">
-            <h3>Athal Kade · restaurant එකක්</h3>
-            <p>ගණන් එක්ක menu එක. Customer කෑම තෝරලා, ඕඩර් එක total එකත් එක්කම shop එකේ WhatsApp එකට යවනවා. Shop එක දැන් open ද කියලා වෙලාව අනුව පෙන්නනවා.</p>
-            <ul><li>Menu + ගණන්</li><li>සිංහල + English</li><li>WhatsApp ඕඩර්</li><li>Pick-up / delivery</li><li>Google Maps</li></ul>
-            <a class="btn btn-line" href="athal-kade/" target="_blank" rel="noopener">Restaurant demo එක</a>
+            <h3>Athal Kade · Restaurant</h3>
+            <p>A menu with prices. The order goes to WhatsApp with the total.</p>
+            <ul><li>Menu + prices</li><li>Sinhala + English</li><li>WhatsApp orders</li><li>Pick-up / delivery</li><li>Google Maps</li></ul>
+            <a class="btn btn-line" href="athal-kade/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
-          <div class="shot salon" aria-hidden="true"><div class="arch"></div><div class="t">Ruhi</div><div class="s">Ladies salon &amp; bridal<br>ඇතුල් කෝට්ටේ</div></div>
+          <div class="shot salon" aria-hidden="true"><div class="arch"></div><div class="t">Ruhi</div><div class="s">Ladies salon &amp; bridal<br>Ethul Kotte</div></div>
           <div class="txt">
-            <h3>Ruhi · ladies salon එකක්</h3>
-            <p>කාන්තාවන්ට පමණක් කියලා පැහැදිලිව පෙන්නන salon site එකක්. Service list එක ගණන් සහ වෙලාව එක්ක. Customer service තෝරලා, දවසයි free වෙලාවකුයි තෝරලා WhatsApp එකෙන් booking එක යවනවා.</p>
-            <ul><li>Ladies only</li><li>Services + ගණන්</li><li>Free වෙලාවල්</li><li>Stylist තෝරන්න</li><li>Bridal enquiry</li><li>WhatsApp booking</li></ul>
-            <a class="btn btn-line" href="https://rodrigos-studio.github.io/salon/" target="_blank" rel="noopener">Salon demo එක</a>
+            <h3>Ruhi · Ladies salon</h3>
+            <p>Services with prices and times. Customers pick a free time and book.</p>
+            <ul><li>Ladies only</li><li>Services + prices</li><li>Free times</li><li>Pick the stylist</li><li>Bridal enquiry</li><li>WhatsApp booking</li></ul>
+            <a class="btn btn-line" href="https://rodrigos-studio.github.io/salon/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
-          <div class="shot cafe" aria-hidden="true"><div class="leaf"></div><div class="t">Nuga Sevana</div><div class="s">Garden café · පිටකෝට්ටේ</div></div>
+          <div class="shot cafe" aria-hidden="true"><div class="leaf"></div><div class="t">Nuga Sevana</div><div class="s">Garden café · Pitakotte</div></div>
           <div class="txt">
-            <h3>Nuga Sevana · garden café</h3>
-            <p>කොළ පාට, ස්වභාවික look එකක්. අද special එක දවස අනුව මාරු වෙනවා. Menu ඕඩර් සහ මේස booking දෙකම WhatsApp එකෙන්.</p>
-            <ul><li>අද special</li><li>Menu ඕඩර්</li><li>මේස booking</li><li>Garden / ඇතුළත</li></ul>
-            <a class="btn btn-line" href="https://rodrigos-studio.github.io/cafe/" target="_blank" rel="noopener">Café demo එක</a>
+            <h3>Nuga Sevana · Garden café</h3>
+            <p>A daily special, menu orders and table booking on WhatsApp.</p>
+            <ul><li>Today's special</li><li>Menu orders</li><li>Table booking</li><li>Garden / inside</li></ul>
+            <a class="btn btn-line" href="https://rodrigos-studio.github.io/cafe/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
-          <div class="shot cakes" aria-hidden="true"><svg viewBox="0 0 184 136"><ellipse cx="94" cy="110" rx="88" ry="20" fill="#FFFFFF" stroke="#EADBD0" stroke-width="1.5"/><polygon points="132,74 160,50 160,94 132,118" fill="#E6DCD0"/><polygon points="22,64 132,80 132,92 22,76" fill="#F2A7B5"/><polygon points="22,76 132,92 132,94 22,78" fill="#FFFDF8"/><polygon points="22,78 132,94 132,106 22,90" fill="#FBE7C6"/><polygon points="22,90 132,106 132,108 22,92" fill="#FFFDF8"/><polygon points="22,92 132,108 132,118 22,102" fill="#B9D39A"/><polygon points="22,58 132,74 132,80 22,64" fill="#FFF7EF"/><polygon points="22,58 132,74 160,50" fill="#FFF7EF"/><path d="M22,58 L132,74 L160,50 Z M22,58 V102 L132,118 L160,94 V50 M132,74 V118" fill="none" stroke="#3A241C" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/><circle cx="106" cy="56" r="5" fill="#C8374F"/></svg><div class="t">Mihiri <i>Cake</i><br>House</div><div class="s">Cake shop · නාවල</div></div>
+          <div class="shot cakes" aria-hidden="true"><svg viewBox="0 0 184 136"><ellipse cx="94" cy="110" rx="88" ry="20" fill="#FFFFFF" stroke="#EADBD0" stroke-width="1.5"/><polygon points="132,74 160,50 160,94 132,118" fill="#E6DCD0"/><polygon points="22,64 132,80 132,92 22,76" fill="#F2A7B5"/><polygon points="22,76 132,92 132,94 22,78" fill="#FFFDF8"/><polygon points="22,78 132,94 132,106 22,90" fill="#FBE7C6"/><polygon points="22,90 132,106 132,108 22,92" fill="#FFFDF8"/><polygon points="22,92 132,108 132,118 22,102" fill="#B9D39A"/><polygon points="22,58 132,74 132,80 22,64" fill="#FFF7EF"/><polygon points="22,58 132,74 160,50" fill="#FFF7EF"/><path d="M22,58 L132,74 L160,50 Z M22,58 V102 L132,118 L160,94 V50 M132,74 V118" fill="none" stroke="#3A241C" stroke-opacity=".28" stroke-width="1.2" stroke-linejoin="round"/><circle cx="106" cy="56" r="5" fill="#C8374F"/></svg><div class="t">Mihiri <i>Cake</i><br>House</div><div class="s">Cake shop · Nawala</div></div>
           <div class="txt">
-            <h3>Mihiri · cake shop එකක්</h3>
-            <p>Customer cake එක, kg ගාණ, shape එක සහ cake එක උඩ ලියන දේ තෝරනවා. ගාණ එතනම පෙන්නනවා, ඕඩර් එක WhatsApp එකට යනවා.</p>
-            <ul><li>Cake builder</li><li>kg අනුව ගාණ</li><li>Advance 50%</li><li>දවස තෝරන්න</li></ul>
-            <a class="btn btn-line" href="https://rodrigos-studio.github.io/cakes/" target="_blank" rel="noopener">Cake demo එක</a>
+            <h3>Mihiri · Cake shop</h3>
+            <p>Pick the cake, weight, shape and the words on top. The price shows at once.</p>
+            <ul><li>Cake builder</li><li>Price by kg</li><li>Advance 50%</li><li>Pick the day</li></ul>
+            <a class="btn btn-line" href="https://rodrigos-studio.github.io/cakes/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot night" aria-hidden="true"><div class="lamp"></div><div class="felt"></div><div class="t">Pahana<br>Night Kitchen<br><em>Till late</em></div></div>
           <div class="txt">
-            <h3>Pahana · night restaurant</h3>
-            <p>රෑට open වෙන restaurants වලට dark look එකක්. Kitchen වහන්න තියෙන වෙලාව, සතියේ special රෑවල්, සැර තෝරලා ඕඩර්, big screen ළඟ මේස booking.</p>
-            <ul><li>Dark style</li><li>සැර තෝරන්න</li><li>සතියේ specials</li><li>මේස booking</li></ul>
-            <a class="btn btn-line" href="https://rodrigos-studio.github.io/night/" target="_blank" rel="noopener">Restaurant demo එක</a>
+            <h3>Pahana · Night restaurant</h3>
+            <p>A dark look for a late kitchen: closing time, spice levels and special nights.</p>
+            <ul><li>Dark style</li><li>Spice level</li><li>Weekly specials</li><li>Table booking</li></ul>
+            <a class="btn btn-line" href="https://rodrigos-studio.github.io/night/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
         <article class="case">
           <div class="shot geo" aria-hidden="true">
             <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke="#B4672A" stroke-opacity=".35">
               <ellipse cx="330" cy="40" rx="40" ry="26"/><ellipse cx="330" cy="40" rx="76" ry="50"/><ellipse cx="330" cy="40" rx="112" ry="74"/><ellipse cx="330" cy="40" rx="150" ry="100"/><ellipse cx="330" cy="40" rx="190" ry="128"/></g></svg>
-            <div class="t">උසස් පෙළ භූගෝල විද්‍යාව</div><div class="s">A/L Geography class</div>
+            <div class="t">A/L Geography</div><div class="s">A/L Geography class</div>
           </div>
           <div class="txt">
-            <h3>Bhoomi · tuition පන්තියක්</h3>
-            <p>පන්ති කාලසටහන, ගාස්තු, ගුරුතුමා සහ ප්‍රතිඵල, විෂය නිර්දේශය. ළමයා form එක පුරවලා WhatsApp එකෙන් ලියාපදිංචි වෙනවා.</p>
-            <ul><li>සිංහල + English</li><li>කාලසටහන</li><li>ගුරුතුමා සහ ප්‍රතිඵල</li><li>WhatsApp ලියාපදිංචිය</li></ul>
-            <a class="btn btn-line" href="tuition/" target="_blank" rel="noopener">Tuition demo එක</a>
+            <h3>Bhoomi · Tuition class</h3>
+            <p>Timetable, fees, results and syllabus. Students register by WhatsApp.</p>
+            <ul><li>Sinhala + English</li><li>Timetable</li><li>Teacher + results</li><li>Register on WhatsApp</li></ul>
+            <a class="btn btn-line" href="tuition/" target="_blank" rel="noopener">Open the demo</a>
           </div>
         </article>
       </div>
@@ -1506,67 +1507,67 @@ body{overflow-x:clip}
   <section class="x" aria-labelledby="svc-h">
     <div class="w sv">
       <div class="sv-l"><h2 id="svc-h">මම කරන <em>දේවල්</em></h2><span class="en">What I do</span><div class="sv-p" aria-hidden="true"><img class=on src="assets/c27/s_web.webp" alt="" loading="lazy"><img src="assets/c27/s_order.webp" alt="" loading="lazy"><img src="assets/c27/s_maps.webp" alt="" loading="lazy"><img src="assets/c27/s_video.webp" alt="" loading="lazy"><img src="assets/c27/s_print.webp" alt="" loading="lazy"><img src="assets/c27/s_page.webp" alt="" loading="lazy"></div></div>
-      <ul class="sv-r"><li><img src="assets/c27/s_web.webp" alt="" loading="lazy"><h3>Website</h3><p>Phone එකට ගැලපෙන site එකක්, සිංහල, English හරි දෙකම. Menu, price list, photos.</p></li><li><img src="assets/c27/s_order.webp" alt="" loading="lazy"><h3>WhatsApp ඕඩර් සහ booking</h3><p>Customer කෑම හරි වෙලාවක් හරි තෝරනවා. ඕඩර් එක ලියවිලාම ඔයාගේ WhatsApp එකට එනවා.</p></li><li><img src="assets/c27/s_maps.webp" alt="" loading="lazy"><h3>Google Maps listing</h3><p>ඔයාගේ shop එකේ වෙලාවල්, photos, call button එක්ක Map එකේ. ළඟ පාත අයට හොයාගන්න ලේසියි.</p></li><li><img src="assets/c27/s_video.webp" alt="" loading="lazy"><h3>කෙටි video</h3><p>Shop එකට ඇවිත් shoot කරලා, Facebook, Instagram, TikTok වලට edit කරලා දෙනවා.</p></li><li><img src="assets/c27/s_print.webp" alt="" loading="lazy"><h3>Logo සහ menu board</h3><p>Shop එකේ board එකට, menu එකට, price list එකට සරල design.</p></li><li><img src="assets/c27/s_page.webp" alt="" loading="lazy"><h3>Facebook + TikTok page care</h3><p>Posts 8ක්, reels 2ක්, comments වලට reply, shop එකට ඇවිත් photos. Rs 15,000 සිට මාසෙකට. <a href="#page-care">විස්තර බලන්න</a></p></li></ul>
+      <ul class="sv-r"><li><img src="assets/c27/s_web.webp" alt="" loading="lazy"><h3>Website</h3><p>Fits any phone. Sinhala, English or both.</p></li><li><img src="assets/c27/s_order.webp" alt="" loading="lazy"><h3>WhatsApp orders and booking</h3><p>Customers pick the food or the time. The full order lands on your WhatsApp.</p></li><li><img src="assets/c27/s_maps.webp" alt="" loading="lazy"><h3>Google Maps listing</h3><p>Hours, photos and a call button, so people nearby can find you.</p></li><li><img src="assets/c27/s_video.webp" alt="" loading="lazy"><h3>Short videos</h3><p>I shoot at your shop and edit for Facebook, Instagram and TikTok.</p></li><li><img src="assets/c27/s_print.webp" alt="" loading="lazy"><h3>Logo and menu board</h3><p>Simple designs for your board, menu and price list.</p></li><li><img src="assets/c27/s_page.webp" alt="" loading="lazy"><h3>Facebook + TikTok page care</h3><p>8 posts, 2 reels and replies to comments. From Rs 15,000 a month. <a href="#page-care">See details</a></p></li></ul>
     </div>
   </section>
 
   <section id="prices" aria-labelledby="price-h" style="padding:0">
     <div class="pband"><img class="pbg" data-par src="assets/c27/p_price.webp" alt="" loading="lazy"><p class="up" aria-hidden="true">Prices</p>
-      <div class="w"><h2 id="price-h"><em>Website</em> ගණන්</h2><span class="en">Website prices</span><p>Site එකට එක පාරක් ගෙවනවා. මාසික plan එක ඕනේ නම් විතරයි. Sample එක මුලින්ම නොමිලේ.</p></div></div>
+      <div class="w"><h2 id="price-h"><em>Website</em> prices</h2><p>Pay once. The monthly plan is optional. The first sample is free.</p></div></div>
     <div class="x under"><div class="w"><div class="hang tkw"><img class="tk" src="assets/bird/trinkets/wink.webp" alt="" width="242" height="320" loading="lazy" aria-hidden="true"><div class="prices top1">
         <div class="plan">
-          <span class="kind">එක පාරක්</span><h3>Starter site</h3>
-          <div class="price">Rs 35,000<small>එක පාරක් ගෙවන්නේ</small></div>
-          <ul><li>Page 1ක site එකක්</li><li>WhatsApp + Call buttons</li><li>Menu හරි price list එක</li><li>Google Maps listing</li><li>එක වටයක වෙනස්කම්</li><li>දවස් 7න් ready</li></ul>
+          <span class="kind">One time</span><h3>Starter site</h3>
+          <div class="price">Rs 35,000<small>one payment</small></div>
+          <ul><li>1-page site</li><li>WhatsApp + Call buttons</li><li>Menu or price list</li><li>Google Maps listing</li><li>1 round of changes</li><li>Ready in 7 days</li></ul>
         </div>
         <div class="plan pick">
-          <span class="kind">එක පාරක්</span><h3>Business site</h3>
-          <div class="price">Rs 65,000<small>එක පාරක් ගෙවන්නේ</small></div>
-          <ul><li class="plus">Starter එකේ ඔක්කොම, ඊට අමතරව:</li><li>Page 5ක් දක්වා</li><li>WhatsApp ඕඩර් system එක</li><li>සිංහල + English</li><li>ඔයාගේ photos edit කරලා</li><li>වටයන් දෙකක වෙනස්කම්</li><li>දවස් 10න් ready</li></ul>
+          <span class="kind">One time</span><h3>Business site</h3>
+          <div class="price">Rs 65,000<small>one payment</small></div>
+          <ul><li class="plus">Everything in Starter, plus:</li><li>Up to 5 pages</li><li>WhatsApp order system</li><li>Sinhala + English</li><li>Your photos edited</li><li>2 rounds of changes</li><li>Ready in 10 days</li></ul>
         </div>
         <div class="plan">
-          <span class="kind">මාසෙට, ඕනේ නම් විතරයි</span><h3>Website care</h3>
-          <div class="price">Rs 5,000<small>මාසෙකට</small></div>
-          <ul><li>Hosting මම බලාගන්නවා</li><li>Menu, ගණන්, වෙලාවල් වෙනස් කරනවා</li><li>මාසෙකට check කරලා backup</li><li>WhatsApp එකෙන් උදව්</li></ul>
+          <span class="kind">Monthly, optional</span><h3>Website care</h3>
+          <div class="price">Rs 5,000<small>a month</small></div>
+          <ul><li>Hosting looked after</li><li>Menu, prices and hours updated</li><li>Monthly check and backup</li><li>Help on WhatsApp</li></ul>
         </div></div></div>
-      <p class="terms">භාගයක් මුලින්, ඉතුරු භාගය site එක live වුණාම, bank transfer එකකින්. Ready වෙන දවස් ගණන් පටන් ගන්නේ photos, ගණන් එව්වාට පස්සේ. Domain එක (web ලිපිනය) ඔයාගේ නමින්ම register කරනවා, ඒ නිසා site එක හැමදාම ඔයාගේ. Plan එකක් නැතුව වෙනසක් ඕනේ නම් එක පාරකට Rs 1,000යි. <a href="packages.pdf">සම්පූර්ණ විස්තර PDF එක</a></p></div></div>
+      <p class="terms">Half first, half when the site is live, by bank transfer. The days count from when you send your photos and prices. The web address is registered in your name, so the site is always yours. Without a plan, a change is Rs 1,000. <a href="packages.pdf">Full details (PDF)</a></p></div></div>
   </section>
 
   <section class="x" id="how" aria-labelledby="how-h" style="--sec:var(--wash-2)">
-    <div class="w"><h2 id="how-h">Website එක හැදෙන <em>විදිය</em></h2><span class="en">How a website gets made</span><ol class="tl">
-        <li><h3>නොමිලේ sample එකක්</h3><p>ඔයාගේ shop එකේ නමින්ම sample එකක් හදලා ගෙනත් පෙන්නනවා.</p></li>
-        <li><h3>එකඟ වෙලා භාගය ගෙවනවා</h3><p>Package එක තෝරලා මුල් භාගය bank transfer කරනවා.</p></li>
-        <li><h3>විස්තර එවනවා</h3><p>Photos, menu, වෙලාවල් WhatsApp කරනවා.</p></li>
-        <li><h3>Site එක බලලා වෙනස්කම් කියනවා</h3><p>Starter දවස් 7න්, Business දවස් 10න් ready.</p></li>
-        <li><h3>Live!</h3><p>Site එකයි Google Maps එකයි online. ඉතුරු භාගය ගෙවනවා.</p></li>
+    <div class="w"><h2 id="how-h">How your <em>website</em> gets made</h2><ol class="tl">
+        <li><h3>Free sample</h3><p>I make one with your shop's name and show you.</p></li>
+        <li><h3>Pay half</h3><p>Pick a package and pay half by bank transfer.</p></li>
+        <li><h3>Send the details</h3><p>WhatsApp me your photos, menu and hours.</p></li>
+        <li><h3>Check it</h3><p>Tell me what to change. Starter takes 7 days, Business 10.</p></li>
+        <li><h3>Live!</h3><p>Your site and Google Maps are online. Pay the other half.</p></li>
       </ol></div>
   </section>
 
   <div id="page-care">
   <section aria-labelledby="pc-h" style="padding:0">
     <div class="pband"><img class="pbg" data-par src="assets/c27/p_cam.webp" alt="" loading="lazy" style="--op:50% 40%"><p class="up" aria-hidden="true">Page care</p>
-      <div class="w"><h2 id="pc-h"><em>Facebook</em> page එක<br>මම බලාගන්නම්</h2><span class="en">Monthly Facebook and TikTok page care for shops in Sri Lanka</span><p>ඔයා shop එක බලාගන්න. Posts, comments, photos, reels මම බලාගන්නම්. එක මාසයකින් පටන් ගන්න පුළුවන්.</p><div class="cta"><a class="btn btn-gold" href="#pc-packages">Packages බලන්න</a></div></div></div>
-    <div class="x under" style="padding-bottom:clamp(60px,7vw,100px)"><div class="w"><div class="hang mo"><div><h2>මාසෙ ගානේ<br>මම කරන දේවල්</h2></div>
-        <div><h3>Posts design කරනවා</h3><p>කෑම, බඩු, ගණන්, offers. සිංහල + English කෙටි විස්තරයක් එක්ක.</p></div>
-        <div><h3>Shop එකට ඇවිත් photos</h3><p>මාසෙකට එක පාරක් ඇවිත් ඔයාගේම කෑම, බඩු photos ගන්නවා. Internet photos දාන්නේ නෑ.</p></div>
-        <div><h3>හොඳ වෙලාවට schedule</h3><p>Customers Facebook බලන වෙලාවට posts යනවා.</p></div>
-        <div><h3>Comments සහ auto-reply</h3><p>Comments වලට දිනපතා reply. Inbox එකට message එකක් ආවොත් වෙලාවල්, location, WhatsApp number auto යනවා.</p></div>
-        <div><h3>කෙටි reels 2ක්</h3><p>Shop එකට ඇවිත් shoot කරලා edit කරපු තත්පර 15–30 reels. කෑම, බඩු, වැඩ කරන හැටි.</p></div></div></div></div>
+      <div class="w"><h2 id="pc-h"><em>Facebook</em> page එක<br>මම බලාගන්නම්</h2><span class="en">Monthly Facebook and TikTok page care for shops in Sri Lanka</span><p>You run the shop. I handle the posts, comments, photos and reels. Start with just one month.</p><div class="cta"><a class="btn btn-gold" href="#pc-packages">See packages</a></div></div></div>
+    <div class="x under" style="padding-bottom:clamp(60px,7vw,100px)"><div class="w"><div class="hang mo"><div><h2>Every month<br>I do this</h2></div>
+        <div><h3>Design the posts</h3><p>Food, products, prices and offers, with a short caption.</p></div>
+        <div><h3>Photos at your shop</h3><p>One visit a month. Your own food and products, no internet photos.</p></div>
+        <div><h3>Post at the right time</h3><p>Posts go up when your customers are on Facebook.</p></div>
+        <div><h3>Comments and auto-reply</h3><p>Comments answered daily. Inbox sends your hours, location and WhatsApp number by itself.</p></div>
+        <div><h3>2 short reels</h3><p>15–30 seconds each, shot at your shop.</p></div></div></div></div>
   </section>
 
   <section class="x rfx" id="pc-client" aria-labelledby="pcc-h">
     <div class="w side">
       <p class="up" aria-hidden="true">Royal Feast</p>
       <div>
-        <h2 id="pcc-h">දැනට බලාගන්න page එකක්</h2><span class="en">A real client: Royal Feast</span>
-        <p class="sub">Pitakotte සහ Nugegoda වල restaurant එකක්. නොවැම්බර් 9 ඉඳන් මම ඒ page එකේ posts, reels, offers සහ boosts බලාගන්නවා.</p>
+        <h2 id="pcc-h">A page I look after now</h2>
+        <p class="sub">A restaurant with branches in Pitakotte and Nugegoda. I have run the posts, reels, offers and boosts since 9 November.</p>
         <div class="rfg">
         <figure><img src="assets/rf/combo.webp" alt="Royal Feast Devilled Chicken Rice combo post" loading="lazy" decoding="async"><figcaption>Office lunch combo</figcaption></figure>
-        <figure><div class="rf-vid"><video src="assets/rf/kottu_clip.mp4" poster="assets/rf/kottu_clip_poster.webp" muted autoplay loop playsinline preload="metadata" aria-label="Royal Feast kottu reel clip"></video><span class="tag">▶ Reel</span></div><figcaption>Kottu reel (අපි shoot කරලා edit කළා)</figcaption></figure>
+        <figure><div class="rf-vid"><video src="assets/rf/kottu_clip.mp4" poster="assets/rf/kottu_clip_poster.webp" muted autoplay loop playsinline preload="metadata" aria-label="Royal Feast kottu reel clip"></video><span class="tag">▶ Reel</span></div><figcaption>Kottu reel (we shot and edited it)</figcaption></figure>
         <figure><img src="assets/rf/kottu_weekend.webp" alt="Royal Feast weekend kottu offer post" loading="lazy" decoding="async"><figcaption>Weekend kottu offer</figcaption></figure>
         <figure><img src="assets/rf/offer_1111.webp" alt="Royal Feast 11.11 offer post" loading="lazy" decoding="async"><figcaption>11.11 offer</figcaption></figure>
         <figure><img src="assets/rf/noodles.webp" alt="Royal Feast noodles post" loading="lazy" decoding="async"><figcaption>Noodles post</figcaption></figure>
-          <div class="nums"><dl><div><dd>Page views, දවස් 30ක (කලින් මාසෙට වඩා 46×)</dd><dt>22,138</dt></div><div><dd>Kottu reel ad එකෙන් ආපු messages</dd><dt>13</dt></div><div><dd>අලුත් followers</dd><dt>+26</dt></div></dl><p>නොවැම්බර් 28 Facebook Insights වලින්. දෙසැම්බර් වල posts දැකලා shop එකට ආපු customers ගණන් කරලා මෙතන update කරනවා.</p><a href="https://www.facebook.com/share/1HkihHQYqc/" target="_blank" rel="noopener">Royal Feast Facebook page එක බලන්න →</a></div>
+          <div class="nums"><dl><div><dd>page views in 30 days (46× the month before)</dd><dt>22,138</dt></div><div><dd>messages from the kottu reel ad</dd><dt>13</dt></div><div><dd>new followers</dd><dt>+26</dt></div></dl><p>From Facebook Insights, 28 November.</p><a href="https://www.facebook.com/share/1HkihHQYqc/" target="_blank" rel="noopener">See the Royal Feast page →</a></div>
         </div>
       </div>
     </div>
@@ -1574,115 +1575,114 @@ body{overflow-x:clip}
 
   <section class="x" id="pc-packages" aria-labelledby="pcp-h" style="--sec:var(--wash)">
     <div class="w">
-      <div class="hdr2"><div><h2 id="pcp-h"><em>Page care</em> ගණන්</h2><span class="en">Page care packages</span><p class="sub">මාසෙට ගෙවනවා. එක මාසයකින් පටන් අරන් බලන්න පුළුවන්.</p></div></div>
+      <div class="hdr2"><div><h2 id="pcp-h"><em>Page care</em> prices</h2><p class="sub">Paid monthly. Try one month first.</p></div></div>
       <div class="hang tkw" style="margin-top:64px"><img class="tk" src="assets/bird/trinkets/clap.webp" alt="" width="195" height="320" loading="lazy" aria-hidden="true"><div class="prices p2 top1">
         <div class="plan">
-          <span class="kind">මාසෙට</span><h3>Page Care</h3>
-          <div class="price">Rs 15,000<small>මාසෙකට</small></div>
-          <ul><li>Posts 8ක් (සතියට 2ක්)</li><li>Reels 2ක් (තත්පර 15–30)</li><li>මාසෙකට photo shoot එකක්</li><li>හොඳ වෙලාවට schedule කිරීම</li><li>Comments + inbox auto-reply</li><li>Page setup Rs 5,000 (එක පාරයි)</li></ul>
+          <span class="kind">Monthly</span><h3>Page Care</h3>
+          <div class="price">Rs 15,000<small>a month</small></div>
+          <ul><li>8 posts (2 a week)</li><li>2 reels (15–30 sec)</li><li>1 photo shoot a month</li><li>Posted at the right time</li><li>Comments + inbox auto-reply</li><li>Page setup Rs 5,000 (once)</li></ul>
         </div>
         <div class="plan pick">
-          <span class="kind">මාසෙට</span><h3>Page Growth</h3>
-          <div class="price">Rs 30,000<small>මාසෙකට</small></div>
-          <ul><li class="plus">Page Care එකේ ඔක්කොම, ඊට අමතරව:</li><li>Posts 12ක් (සතියට 3ක්), 8 වෙනුවට</li><li>Reels 4ක් (තත්පර 15–30), 2 වෙනුවට</li><li>Boosts run කරනවා (shop එක වටේ අයට)</li><li>TikTok එකටත් ඒ posts</li><li>Report + ඊළඟ මාසේ plan</li><li>Page setup නොමිලේ</li></ul>
+          <span class="kind">Monthly</span><h3>Page Growth</h3>
+          <div class="price">Rs 30,000<small>a month</small></div>
+          <ul><li class="plus">Everything in Page Care, plus:</li><li>12 posts (3 a week), not 8</li><li>4 reels (15–30 sec), not 2</li><li>Boosts to people near your shop</li><li>Same posts on TikTok</li><li>Report + next month plan</li><li>Page setup free</li></ul>
         </div>
-        <div class="plan ex"><span class="kind">ඕනේ නම් විතරයි</span><h3>අමතර දේවල්</h3><ul>
-        <li><span>තව post එකක්</span><b>Rs 1,200</b></li>
-        <li><span>Posts 4ක් එකට</span><b>Rs 4,000</b></li>
-        <li><span>තව reel එකක් · ඔයා video එවනවා</span><b>Rs 2,000</b></li>
-        <li><span>තව reel එකක් · මම ඇවිත් shoot කරනවා</span><b>Rs 3,250</b></li>
-        <li class="lw"><span>Shoutout එකක් arrange කරන්න</span><b>Rs 2,000 + ඒ page එකේ ගාණ</b></li>
-      </ul><small>Shoot එකට Kotte / Nugegoda වලින් එහාට යනවා නම් travel වෙනම.</small></div></div></div>
-      <p class="terms">Boost සල්ලි මගේ fee එකට අයිති නෑ. Boost එකකට කලින් ඔයා OK කරන budget එකටම (උදා. දවසට $1 × දවස් 7 = $7) Ads Manager එකේ end date එකක් සහ spending limit එකක් දානවා, ඒ නිසා ඊට වඩා යන්නේ නෑ. Meta charge කරන්නේ USD වලින්. ඕන නම් ඔයාගේම card එකෙනුත් ගෙවන්න පුළුවන්.</p>
+        <div class="plan ex"><span class="kind">Only if you want</span><h3>Extras</h3><ul>
+        <li><span>1 more post</span><b>Rs 800</b></li>
+        <li><span>4 more posts</span><b>Rs 2,400</b></li>
+        <li><span>1 more reel · you send the video</span><b>Rs 1,500</b></li>
+        <li><span>1 more reel · I come and shoot</span><b>Rs 2,500</b></li>
+        <li class="lw"><span>Arrange a shoutout</span><b>Rs 2,000 + that page's fee</b></li>
+      </ul><small>Travel is extra for shoots outside Kotte / Nugegoda.</small></div></div></div>
+      <p class="terms">Boost money is not part of my fee. You OK the budget first (for example $1 a day × 7 days = $7) and I set an end date and a spending limit, so it never goes over. Meta charges in USD. You can also pay with your own card.</p>
     </div>
   </section>
 
   <section class="x" id="pc-how" aria-labelledby="pch-h">
-    <div class="w"><h2 id="pch-h"><em>Page care</em> වැඩේ වෙන විදිය</h2><span class="en">How page care works</span><ol class="tl">
-        <li><h3>කතා කරමු</h3><p>WhatsApp එකෙන් හරි call එකකින් හරි. ඔයාගේ page එක බලලා මොනවද කරන්න පුළුවන් කියලා කියනවා.</p></li>
-        <li><h3>Page එක setup කරනවා</h3><p>Profile photo, cover, වෙලාවල්, location, WhatsApp button හරියට හදනවා. Shop එකට ඇවිත් photos ගන්නවා.</p></li>
-        <li><h3>හැම ඉරිදාම posts එවනවා</h3><p>ඊළඟ සතියේ posts WhatsApp එකට එවනවා. ඔයා OK කළාම විතරයි දාන්නේ.</p></li>
-        <li><h3>Posts යනවා, comments බලාගන්නවා</h3><p>හොඳ වෙලාවට posts යනවා. Comments වලට දිනපතා reply.</p></li>
-        <li><h3>Page Growth එකට report එක</h3><p>Page Growth එකේ මාසෙ අන්තිමට මොකද වුණේ කියලා report එකක් සහ ඊළඟ මාසේ plan එක.</p></li>
+    <div class="w"><h2 id="pch-h">How <em>page care</em> works</h2><ol class="tl">
+        <li><h3>Let's talk</h3><p>WhatsApp or call. I look at your page and tell you what I can do.</p></li>
+        <li><h3>Page setup</h3><p>Profile photo, cover, hours, location and WhatsApp button. I come and take photos.</p></li>
+        <li><h3>Posts every Sunday</h3><p>I send next week's posts on WhatsApp. Nothing goes up without your OK.</p></li>
+        <li><h3>Posts go up</h3><p>At the right time, with comments answered daily.</p></li>
+        <li><h3>Monthly report</h3><p>With Page Growth you get a report and the next month plan.</p></li>
       </ol></div>
   </section>
   </div>
 
   <section class="x ab" aria-labelledby="about-h" style="--cx:0%;--ca:245deg;--sec:var(--wash-2)">
     <div class="w side"><p class="up" aria-hidden="true">Rodrigo</p><div>
-      <h2 id="about-h" class="en" style="margin:0 0 14px">මම ගැන · About me</h2>
-      <p class="fill">මම Rodrigo, කෝට්ටේ. හැම site එකක්ම <b>මම තනියම</b> හදනවා. ඔයා කතා කරන්නේ මා එක්කමයි, ඕනේ නම් මම <b>shop එකටම එනවා.</b></p>
-      <div class="about"><div><p class="si-p">මගේ රැකියාවේ හැම දෙයක්ම හරියට check කරලා තමයි අවසන් කරන්නේ. Website හදද්දීත් මම ඒ විදියමයි.</p>
-        <p class="en-p">I'm Rodrigo, from Kotte. I build every site myself, so you always deal with me. In my day job nothing is signed off until it has been checked, and I build websites the same way.</p></div><div class="checks" aria-labelledby="chk-h">
-        <h3 id="chk-h">Site එක live කරන්න කලින් මම බලනවා</h3>
+      <h2 id="about-h" class="en" style="margin:0 0 14px">About me</h2>
+      <p class="fill">I'm Rodrigo, from Kotte. I build <b>every site myself.</b> You always talk to me, and if you like, <b>I'll come to your shop.</b></p>
+      <div class="about"><div><p class="si-p">In my day job, nothing is signed off until it has been checked. I build websites the same way.</p></div><div class="checks" aria-labelledby="chk-h">
+        <h3 id="chk-h">What I check before a site goes live</h3>
         <ul>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>පොඩි, ලොකු phone දෙකේම හරියට පේනවා</span></li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Mobile data වලින් ඉක්මනට load වෙනවා</span></li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>සිංහල අකුරු හරියට පේනවා</span></li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WhatsApp සහ call buttons වැඩ කරනවා</span></li>
-          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Google Maps එකේ shop එක පේනවා</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Looks right on small and big phones</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Loads fast on mobile data</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Sinhala letters show correctly</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WhatsApp and call buttons work</span></li>
+          <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Your shop shows on Google Maps</span></li>
         </ul></div></div>
       <div class="speed" id="speed" role="group" aria-labelledby="speed-h">
-        <h3 id="speed-h">මේ site එකේ speed score එක</h3>
+        <h3 id="speed-h">This site's speed score</h3>
         <span class="src">Google Lighthouse · phone test · 7 Nov 2026</span>
         <div class="meters">
-          <div class="meter" data-to="98"><b class="num">98</b><span class="bars" aria-hidden="true"></span><span class="lbl">Performance<span>වේගය</span></span></div>
-          <div class="meter" data-to="100"><b class="num">100</b><span class="bars" aria-hidden="true"></span><span class="lbl">Accessibility<span>හැමෝටම පාවිච්චියට ලේසි</span></span></div>
-          <div class="meter" data-to="100"><b class="num">100</b><span class="bars" aria-hidden="true"></span><span class="lbl">Best practices<span>හරි ක්‍රමයට හදලා</span></span></div>
-          <div class="meter" data-to="100"><b class="num">100</b><span class="bars" aria-hidden="true"></span><span class="lbl">SEO<span>Google එකේ හොයාගන්න</span></span></div>
+          <div class="meter" data-to="98"><b class="num">98</b><span class="bars" aria-hidden="true"></span><span class="lbl">Performance<span>how fast it loads</span></span></div>
+          <div class="meter" data-to="100"><b class="num">100</b><span class="bars" aria-hidden="true"></span><span class="lbl">Accessibility<span>easy for everyone to use</span></span></div>
+          <div class="meter" data-to="100"><b class="num">100</b><span class="bars" aria-hidden="true"></span><span class="lbl">Best practices<span>built the right way</span></span></div>
+          <div class="meter" data-to="100"><b class="num">100</b><span class="bars" aria-hidden="true"></span><span class="lbl">SEO<span>easy to find on Google</span></span></div>
         </div>
-        <p class="note">ලකුණු 100න්. Google එකේ Lighthouse tool එකෙන් phone එකකට වගේ test කළා.</p>
+        <p class="note">Out of 100. Tested with Google Lighthouse, set to a phone.</p>
       </div></div></div>
   </section>
 
   <section class="x qa" id="faq" aria-labelledby="faq-h">
-    <div class="w qg"><div><h2 id="faq-h">අයිතිකාරයෝ අහන <em>ප්‍රශ්න</em></h2><span class="en">Questions owners ask</span></div><div class="faq">
+    <div class="w qg"><div><h2 id="faq-h">Questions <em>owners</em> ask</h2></div><div class="faq">
         <h3>Website</h3>
-        <details><summary>Website එක අයිති කාටද?</summary><p>ඔයාට. Web ලිපිනය ඔයාගේ නමින්ම register කරනවා. මා එක්ක වැඩ නැවැත්තුවත් site එක ඔයාගේමයි.</p></details>
-        <details><summary>මට computer පාවිච්චි කරන්න බෑ. ප්‍රශ්නයක්ද?</summary><p>නෑ. අලුත් ගාණක් හරි photo එකක් හරි WhatsApp කරන්න, මම site එක update කරනවා.</p></details>
-        <details><summary>Customers ඕඩර් කරන්නේ කොහොමද?</summary><p>Site එකේ කෑම තෝරලා එක button එකක් ඔබුවාම, ඕඩර් එක නමයි ලිපිනයයි total එකයි එක්කම ඔයාගේ WhatsApp එකට එනවා. App එකක් ඕනේ නෑ, commission නෑ.</p></details>
-        <details><summary>Site එක සිංහලෙන් කරන්න පුළුවන්ද?</summary><p>ඔව්. සිංහල, English හරි දෙකම.</p></details>
-        <details><summary>Site එක hack වුණොත්?</summary><p>Site එකේ login එකක් නෑ, customers ලාගේ card විස්තර, සල්ලි කිසිවක් save වෙන්නේ නෑ. Account වලට two-step verification තියෙනවා, backup එකක් හැමතිස්සෙම මං ළඟ. මොකක් හරි වුණොත් ආපහු දානවා.</p></details>
-        <details><summary>මට video විතරක් ඕනේ නම්?</summary><p>ප්‍රශ්නයක් නෑ. Website එකක් නැතුවත් Facebook, Instagram, TikTok වලට video shoot කරලා edit කරලා දෙන්නම්.</p></details>
+        <details><summary>Who owns the website?</summary><p>You do. The web address is registered in your name. If you stop working with me, the site is still yours.</p></details>
+        <details><summary>I can't use a computer. Is that a problem?</summary><p>No. WhatsApp me the new price or photo and I update the site.</p></details>
+        <details><summary>How do customers order?</summary><p>They pick the food and press one button. The order comes to your WhatsApp with the name, address and total. No app, no commission.</p></details>
+        <details><summary>Can the site be in Sinhala?</summary><p>Yes. Sinhala, English or both.</p></details>
+        <details><summary>What if the site gets hacked?</summary><p>There is no login on the site, and no card details or money are saved on it. My accounts use two-step verification and I always keep a backup, so I can put it back.</p></details>
+        <details><summary>What if I only want videos?</summary><p>No problem. I can shoot and edit videos for Facebook, Instagram and TikTok without a website.</p></details>
         <h3>Facebook page care</h3>
-        <details><summary>Page එක අයිති කාටද?</summary><p>ඔයාට, හැමදාම. මට දෙන්නේ Meta Business Suite එකෙන් සීමිත access එකක් විතරයි. Password ඕනේ නෑ, ඕනෑම වෙලාවක ඒ access එක අයින් කරන්න පුළුවන්.</p></details>
-        <details><summary>මගේ OK එක නැතුව මොනවා හරි post වෙනවද?</summary><p>නෑ. හැම ඉරිදාම ඊළඟ සතියේ posts WhatsApp කරනවා. ඔයා OK කරපු ඒවා විතරයි දාන්නේ. ගණන් සහ offers ඔයා කියන ඒවා විතරයි.</p></details>
-        <details><summary>Orders සහ inbox messages වලට reply කරන්නේ කවුද?</summary><p>Orders සහ customer messages වලට shop එකෙන්. Comments මම බලාගන්නවා. Inbox එකට message එකක් ආපු ගමන් වෙලාවල්, location, WhatsApp number auto යන්න setup කරනවා.</p></details>
-        <details><summary>Boost කරන්නම ඕනෙද?</summary><p>නෑ. Page Care එකේ boosts නෑ. Page Growth එකේ boost කරනවා, ඒත් boost සල්ලි කීයද කියලා තීරණය කරන්නේ ඔයා. ඔයා OK කරපු budget එකට cap එකක් දාලා තමයි run කරන්නේ, ඊට වඩා යන්නේ නෑ.</p></details>
-        <details><summary>කොච්චර කාලයකට ගන්න ඕනෙද?</summary><p>එක මාසයකින් පටන් ගන්න පුළුවන්. බලලා දිගටම කරගෙන යමු.</p></details>
-        <details><summary>Page care එකට website එකකුත් ගන්න ඕනෙද?</summary><p>නෑ. දෙක වෙන වෙනම ගන්න පුළුවන්. දෙකම ගත්තොත් page එකේ posts වලින් customers ලා කෙලින්ම website එකේ menu එකට එනවා.</p></details>
+        <details><summary>Who owns the page?</summary><p>You do, always. I only get limited access through Meta Business Suite. I never need your password, and you can remove my access any time.</p></details>
+        <details><summary>Can anything go up without my OK?</summary><p>No. I send you the posts every Sunday and only post what you OK. Prices and offers come from you.</p></details>
+        <details><summary>Who answers orders and messages?</summary><p>Your shop answers orders and customer messages. I answer the comments, and I set the inbox to send your hours, location and WhatsApp number by itself.</p></details>
+        <details><summary>Do I have to boost?</summary><p>No. Page Care has no boosts. With Page Growth I run them, but you decide the budget, and a cap stops it going over.</p></details>
+        <details><summary>How long do I have to sign up for?</summary><p>One month is enough to start. Carry on if you like it.</p></details>
+        <details><summary>Do I need a website for page care?</summary><p>No, you can take either one. With both, your posts send customers straight to your website menu.</p></details>
       </div></div>
   </section>
 
   <section class="ct" id="contact" aria-labelledby="c-h"><img class="pbg" data-par src="assets/c27/c_hills.webp" alt="" loading="lazy">
     <div class="w ctg">
       <div><h2 id="c-h">කතා කරමු</h2><span class="en">Let's talk</span>
-        <p>ඔයාගේ shop එකේ නමයි, විකුණන දේයි, Facebook page එක තියෙනවා නම් ඒ link එකයි WhatsApp කරන්න. මම එදාම reply කරනවා. ඕනේ නම් shop එකට ඇවිත් කතා කරන්නම්.</p>
-        <div class="cta"><a class="btn btn-gold" id="wa" href="#contact" target="_blank" rel="noopener">WhatsApp කරන්න</a></div></div>
+        <p>WhatsApp me your shop's name, what you sell and your Facebook page link if you have one. I reply the same day, and I can come to your shop.</p>
+        <div class="cta"><a class="btn btn-gold" id="wa" href="#contact" target="_blank" rel="noopener">Send a WhatsApp</a></div></div>
       <div class="tkw"><img class="tk" src="assets/bird/trinkets/hooray.webp" alt="" width="320" height="299" loading="lazy" aria-hidden="true"><div class="top1"><div class="lines">
           <div class="line"><span class="lbl">WhatsApp / phone</span><div class="val"><span id="phone">072 499 6667</span><button class="chip" type="button" data-copy="phone">Copy</button></div></div>
           <div class="line"><span class="lbl">Email</span><div class="val"><span id="email">alex789rodrigo@gmail.com</span><button class="chip" type="button" data-copy="email">Copy</button></div></div>
           <div class="line"><span class="lbl">Social</span><div class="soc"><a href="https://www.facebook.com/profile.php?id=61595712033625" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/rodrigos.studio.lk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@rodrigoz.studio" target="_blank" rel="noopener">TikTok</a></div></div>
-          <div class="line"><span class="lbl">සේවා ප්‍රදේශය</span><div class="val"><span class="si">දිවයින පුරා</span></div></div>
+          <div class="line"><span class="lbl">Area</span><div class="val"><span class="si">All over Sri Lanka</span></div></div>
 </div></div></div>
     </div>
   </section>
 </main>
-<button class="totop" type="button" aria-label="Back to top · උඩට යන්න"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="25.5"/><circle class="fg" cx="28" cy="28" r="25.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+<button class="totop" type="button" aria-label="Back to top"><svg class="ring" viewBox="0 0 56 56" aria-hidden="true"><circle class="bg" cx="28" cy="28" r="25.5"/><circle class="fg" cx="28" cy="28" r="25.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/></svg><svg class="arr" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 16V4M4.5 9.5L10 4l5.5 5.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 
 <footer class="ft"><a class="badge" href="#top" aria-label="Rodrigo's Studio, back to the top"><svg xmlns="http://www.w3.org/2000/svg" class="rs-mark" aria-hidden="true" viewBox="86 116 342 282"><defs><linearGradient id="ftrg" gradientUnits="userSpaceOnUse" x1="100" y1="130" x2="420" y2="390"><stop offset="0" stop-color="#FFE08A"/><stop offset=".5" stop-color="#FFFFFF"/><stop offset="1" stop-color="#CFF5E4"/></linearGradient></defs><g fill="none" stroke="url(#ftrg)" stroke-width="40" stroke-linecap="round" stroke-linejoin="round" transform="translate(-12 0)"><path d="M122 368 V150 H214 A58 58 0 0 1 214 266 H122"/><path d="M186 266 L292 350 C 322 374, 404 368, 404 308 C 404 248, 312 258, 312 204 C 312 146, 392 140, 414 178"/></g></svg>RODRIGO'S STUDIO</a>
   <div class="w"><div class="cols">
-    <div><h3>Websites</h3><a href="#work">Demo sites</a><a href="#prices">ගණන්</a><a href="#how">හැදෙන විදිය</a><a href="packages.pdf">Packages PDF</a></div>
-    <div><h3>Page care</h3><a href="#page-care">මම කරන දේවල්</a><a href="#pc-client">Royal Feast</a><a href="#pc-packages">Packages</a></div>
+    <div><h3>Websites</h3><a href="#work">Demo sites</a><a href="#prices">Prices</a><a href="#how">How it works</a><a href="packages.pdf">Packages PDF</a></div>
+    <div><h3>Page care</h3><a href="#page-care">What I do</a><a href="#pc-client">Royal Feast</a><a href="#pc-packages">Packages</a></div>
     <div><h3>Social</h3><a href="https://www.facebook.com/profile.php?id=61595712033625" target="_blank" rel="noopener">Facebook</a><a href="https://www.instagram.com/rodrigos.studio.lk/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@rodrigoz.studio" target="_blank" rel="noopener">TikTok</a></div>
-    <div><h3>කෝට්ටේ</h3><a href="#contact">072 499 6667</a><a href="#contact">alex789rodrigo@gmail.com</a><a href="#faq">ප්‍රශ්න</a></div>
-  </div><div class="bt">© Rodrigo's Studio · කෝට්ටේ</div></div>
+    <div><h3>Kotte</h3><a href="#contact">072 499 6667</a><a href="#contact">alex789rodrigo@gmail.com</a><a href="#faq">Questions</a></div>
+  </div><div class="bt">© Rodrigo's Studio · Kotte</div></div>
 </footer>
 
 <script>
 (() => {
 const WA_NUMBER = "94724996667";   // 072 499 6667
-const text = "ආයුබෝවන් Rodrigo, මම Rodrigo's Studio website එක බැලුවා.\nමගේ shop එක: \nවිකුණන්නේ: \nමට ඕනේ: website / Facebook page care / video";
+const text = "Hi Rodrigo, I saw your website.\nMy shop: \nWhat I sell: \nI need: website / Facebook page care / video";
 document.getElementById("wa").href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(text)}`;
 document.querySelectorAll("[data-copy]").forEach(btn => btn.addEventListener("click", async () => {
   const el = document.getElementById(btn.dataset.copy);
@@ -2063,7 +2063,7 @@ const gl=$('.glass');['pointerenter','focusin'].forEach(n=>gl.addEventListener(n
 ['pointerleave','focusout'].forEach(n=>gl.addEventListener(n,()=>{if(live)run(true)}));
 /* free sample bar: opens WhatsApp with the message written */
 $('#book').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
- const t=`ආයුබෝවන් Rodrigo, නොමිලේ sample එකක් බලන්න කැමතියි.\nShop එක: ${f.get('n')}\nවර්ගය: ${f.get('t')}\nඕනේ: ${f.get('w')}`;
+ const t=`Hi Rodrigo, I'd like a free sample.\nShop: ${f.get('n')}\nType: ${f.get('t')}\nI need: ${f.get('w')}`;
  const a=document.createElement('a');a.href='https://wa.me/94724996667?text='+encodeURIComponent(t);a.target='_blank';a.rel='noopener';document.body.appendChild(a);a.click();a.remove()});
 /* photo panels */
 const pn=$$('.pn');const open=p=>pn.forEach(q=>{const on=q===p;q.classList.toggle('on',on);$('.pn-b',q).setAttribute('aria-expanded',on)});
@@ -2072,7 +2072,7 @@ pn.forEach(p=>{let h=0;$('.pn-b',p).addEventListener('click',()=>open(p));
  p.addEventListener('pointerenter',()=>{if(fine.matches)h=setTimeout(()=>open(p),160)});p.addEventListener('pointerleave',()=>clearTimeout(h))});
 /* all demos */
 const g=$('#work-grid'),b=$('#moreb'),n=g.children.length;
-const set=o=>{g.classList.toggle('clip',!o);b.setAttribute('aria-expanded',o);b.innerHTML=o?'අඩුවෙන් පෙන්නන්න ↑':`හැම demo එකක්ම විස්තර එක්ක <b>${n}</b> ↓`};
+const set=o=>{g.classList.toggle('clip',!o);b.setAttribute('aria-expanded',o);b.innerHTML=o?'Show less ↑':`See all the others <b>${n}</b> ↓`};
 set(false);b.addEventListener('click',()=>{const o=g.classList.contains('clip');set(o);if(!o)b.scrollIntoView({block:'center',behavior:RM?'auto':'smooth'})});
 /* services: the row in the middle of the screen picks the picture */
 const sv=$('.sv'),rows=$$('.sv-r li'),pics=$$('.sv-p img');sv.classList.add('js');
