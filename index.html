@@ -960,6 +960,20 @@ body{overflow-x:clip}
 .qa .faq h3{font-family:var(--cut);font-weight:400;font-size:25px;color:var(--tan);margin:34px 0 4px}.qa .faq h3:first-child{margin-top:0}
 .qa .faq details p{max-width:62ch}
 
+/* ask card beside the questions: the bird stands on it and points at them */
+.ask{position:relative;margin-top:132px}
+.ask-b{position:absolute;right:22px;bottom:calc(100% - 7px);width:118px;height:auto;z-index:2;transform-origin:50% 100%;animation:sway27 4s ease-in-out infinite alternate}
+@keyframes sway27{from{rotate:-2.5deg}to{rotate:2.5deg}}
+.ask-c{position:relative;overflow:hidden;border-radius:var(--r);min-height:330px;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;padding:26px 28px 28px;color:#fff;isolation:isolate;background:#14100d;box-shadow:0 26px 60px rgba(8,20,17,.2)}
+.ask-p{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;animation:zoom27 16s ease-in-out infinite alternate}
+@keyframes zoom27{from{scale:1}to{scale:1.1}}
+.ask-c::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(8,14,12,0) 20%,rgba(8,14,12,.9) 74%)}
+.ask h3{margin:0;font-family:var(--si);font-size:25px;line-height:1.3;color:#fff}
+.ask p{margin:6px 0 18px;font-family:var(--si);font-size:16px;color:#DCE6E0}
+@media (max-height:740px) and (min-width:861px){.qg>div:first-child{position:static}}
+@media (max-width:860px){.ql{display:contents}.ask{order:3;margin-top:96px}.ask-c{min-height:300px;padding:22px}}
+@media (prefers-reduced-motion:reduce){.ask-b,.ask-p{animation:none}}
+
 /* contact */
 .ct{position:relative;background:var(--night);color:#fff;isolation:isolate;overflow:hidden;padding-block:clamp(90px,11vw,160px)}
 .ct>.pbg{position:absolute;inset:-6% 0;width:100%;height:112%;object-fit:cover;z-index:-2}
@@ -1636,16 +1650,17 @@ body{overflow-x:clip}
   </section>
 
   <section class="x qa" id="faq" aria-labelledby="faq-h">
-    <div class="w qg"><div><h2 id="faq-h">Questions <em>owners</em> ask</h2></div><div class="faq">
+    <div class="w qg"><div class="ql"><h2 id="faq-h">Questions <em>owners</em> ask</h2>
+      <div class="ask"><img class="ask-b" src="assets/bird/trinkets/point.webp" alt="" width="272" height="320" loading="lazy" aria-hidden="true"><div class="ask-c"><img class="ask-p" src="assets/c27/q_window.webp" alt="" loading="lazy"><h3>Your question not here?</h3><p>Send it to me. I reply the same day.</p><a class="btn btn-gold" id="askwa" href="https://wa.me/94724996667?text=Hi%20Rodrigo%2C%20I%20have%20a%20question%3A%20" target="_blank" rel="noopener">Ask on WhatsApp</a></div></div></div><div class="faq">
         <h3>Website</h3>
-        <details><summary>Who owns the website?</summary><p>You do. The web address is registered in your name. If you stop working with me, the site is still yours.</p></details>
+        <details open><summary>Who owns the website?</summary><p>You do. The web address is registered in your name. If you stop working with me, the site is still yours.</p></details>
         <details><summary>I can't use a computer. Is that a problem?</summary><p>No. WhatsApp me the new price or photo and I update the site.</p></details>
         <details><summary>How do customers order?</summary><p>They pick the food and press one button. The order comes to your WhatsApp with the name, address and total. No app, no commission.</p></details>
         <details><summary>Can the site be in Sinhala?</summary><p>Yes. Sinhala, English or both.</p></details>
         <details><summary>What if the site gets hacked?</summary><p>There is no login on the site, and no card details or money are saved on it. My accounts use two-step verification and I always keep a backup, so I can put it back.</p></details>
         <details><summary>What if I only want videos?</summary><p>No problem. I can shoot and edit videos for Facebook, Instagram and TikTok without a website.</p></details>
         <h3>Facebook page care</h3>
-        <details><summary>Who owns the page?</summary><p>You do, always. I only get limited access through Meta Business Suite. I never need your password, and you can remove my access any time.</p></details>
+        <details open><summary>Who owns the page?</summary><p>You do, always. I only get limited access through Meta Business Suite. I never need your password, and you can remove my access any time.</p></details>
         <details><summary>Can anything go up without my OK?</summary><p>No. I send you the posts every Sunday and only post what you OK. Prices and offers come from you.</p></details>
         <details><summary>Who answers orders and messages?</summary><p>Your shop answers orders and customer messages. I answer the comments, and I set the inbox to send your hours, location and WhatsApp number by itself.</p></details>
         <details><summary>Do I have to boost?</summary><p>No. Page Care has no boosts. With Page Growth I run them, but you decide the budget, and a cap stops it going over.</p></details>
