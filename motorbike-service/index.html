@@ -1,0 +1,249 @@
+<!doctype html><html lang="si"><head><meta charset="utf-8"><meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://www.rodrigos-studio.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; script-src 'self' 'unsafe-inline'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Ride Right Motorbike Service · demo</title>
+<meta name="description" content="Demo website for a motorbike service centre: service package picker with price and time, next-service reminder by km, pickup &amp; drop, slot booking, WhatsApp booking with a reference.">
+<meta property="og:type" content="website"><meta property="og:title" content="Ride Right Motorbike Service · demo by Rodrigo&#x27;s Studio">
+<meta property="og:description" content="Motorbike service centre demo: service package picker, next-service km reminder, pickup &amp; drop, slot booking, WhatsApp booking.">
+<meta property="og:url" content="https://www.rodrigos-studio.com/motorbike-service/"><meta property="og:image" content="https://www.rodrigos-studio.com/og.png">
+<link rel="icon" type="image/png" href="https://www.rodrigos-studio.com/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Manrope:wght@500;700;800&family=Noto+Sans+Sinhala:wght@400;600;700;800&display=swap">
+<style>
+/* Ride Right Motorbike Service, Kadawatha: sample motorbike service centre (not real). Colours follow the day's junglefowl bird: golden hackle amber, comb red, glossy violet-black. Light by default, dark only when the device is dark.
+   Features: bike type -> service package picker (price + time) -> next-service reminder by km -> pickup & drop -> slot booking -> WhatsApp booking with a reference. Every section has a slowly moving real photo. Built with a Content-Security-Policy. */
+*{margin:0;box-sizing:border-box}
+:root{color-scheme:light dark;--bg:#FBF5EA;--bg2:#FFFFFF;--ink:#1E1430;--ink2:#43395A;--mut:#756C86;--ac:#B8321F;--on:#fff;--ac2:#1E1430;--am:#E8A21C;--ok:#1E7F52;--bl:#FBE7C4;--line:rgba(30,20,48,.15);--card:rgba(255,255,255,.95);--ov:rgba(251,245,234,.42);--ov2:rgba(251,245,234,.88);--wa:#1FAF5A;--sh:0 14px 30px rgba(22,27,44,.16);--bad:#B3261E}
+@media (prefers-color-scheme: dark){:root{--bg:#120C1C;--bg2:#1E1430;--ink:#FFF3DF;--ink2:#D8CFDF;--mut:#A39AB2;--ac:#F4B43A;--on:#241400;--ac2:#F4B43A;--am:#E8A21C;--ok:#5CD69C;--bl:#3A2A10;--line:rgba(255,255,255,.15);--card:rgba(30,20,48,.94);--ov:rgba(18,12,28,.5);--ov2:rgba(18,12,28,.88);--sh:0 14px 30px rgba(0,0,0,.5);--bad:#FF8A80}}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{background:var(--bg);color:var(--ink);font-family:"Manrope","Noto Sans Sinhala",system-ui,sans-serif;font-size:17px;line-height:1.65}
+a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}input,select{font:inherit;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+h1,h2{font-family:"Sora","Noto Sans Sinhala",sans-serif;font-weight:800;line-height:1.12;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(34px,5.2vw,60px)}h2{font-size:clamp(28px,3.8vw,42px)}
+h1 em,h2 em{font-style:normal;color:var(--ac)}
+.ey{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:8px}
+.lead{color:var(--ink2);max-width:600px;font-size:18px}
+.ribbon{background:#1E1430;color:#fff;font-family:"Noto Sans Sinhala","Manrope",sans-serif;font-size:13px;text-align:center;padding:6px 12px;font-weight:600}
+.ribbon a{text-decoration:underline;font-weight:800;color:#F4B43A}
+@media (prefers-color-scheme: dark){.ribbon{background:#07040C}}
+header{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+.logo{font-family:"Sora",sans-serif;font-weight:800;font-size:22px;white-space:nowrap;display:flex;align-items:center;gap:9px}.logo i{font-style:normal;color:var(--ac)}
+.logo svg{width:30px;height:30px;flex:none}
+nav{display:flex;gap:22px;font-weight:700;font-size:15px}nav a:hover{color:var(--ac)}@media(max-width:900px){nav{display:none}}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:14px;padding:13px 24px;font-weight:800;font-size:16px;transition:transform .15s}
+.btn:active{transform:scale(.97)}.btn.a{background:var(--ac);color:var(--on)}.btn.w{background:var(--wa);color:#fff}.btn.o{border:2px solid var(--line)}
+header .btn{padding:10px 18px;font-size:15px}@media(max-width:480px){.logo{font-size:18px}.logo i{display:none}header .btn{padding:9px 14px;font-size:14px}}
+.pb{position:relative;overflow:hidden;overflow:clip;isolation:isolate}
+.pb>.pbg{position:absolute;inset:-8%;z-index:-2;background:center/cover no-repeat;filter:blur(3px);animation:drift 38s ease-in-out infinite alternate;will-change:transform}
+.pb.d2>.pbg{animation-duration:46s;animation-direction:alternate-reverse}
+.pb>.pov{position:absolute;inset:0;z-index:-1;background:var(--ov)}.pb>.pov.o2{background:var(--ov2)}
+@keyframes drift{0%{transform:scale(1.06) translate(-2%,-1%)}100%{transform:scale(1.18) translate(2%,1.5%)}}
+section{padding:84px 0}@media(max-width:700px){section{padding:60px 0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:var(--sh);backdrop-filter:blur(6px)}
+.hero{min-height:calc(100svh - 92px);display:flex;align-items:flex-end;padding:40px 0 56px}
+.hero .wrap{width:100%}
+.hero .pbg{background-image:url(../assets/motorbike-service/hero_two_men_fix_bike.webp);filter:blur(.5px);background-position:65% 30%}
+.hero .pov{background:linear-gradient(90deg,var(--ov2) 0,var(--ov) 45%,rgba(0,0,0,0) 80%)}
+@media(max-width:700px){.hero{padding-top:300px}.hero .pov{background:linear-gradient(0deg,var(--ov2) 0,var(--ov) 45%,rgba(0,0,0,0) 75%)}}
+.hero .ic{max-width:580px;padding:26px 28px}.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.chips span{font-size:14px;font-weight:800;padding:6px 12px;border-radius:10px;background:var(--bl);color:var(--ac)}
+.chips span.g{background:color-mix(in srgb,var(--am) 22%,var(--bg2));color:var(--ink2)}
+.lab{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin:24px 0 10px}
+.lab:first-child{margin-top:0}.lab b{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--ac);color:var(--on);letter-spacing:0;font-size:13px}
+.chk{height:20px;background:conic-gradient(#1E1430 25%,#E8A21C 0 50%,#1E1430 0 75%,#E8A21C 0) 0 0/20px 20px}
+/* calculator */
+.fx{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.fx{grid-template-columns:minmax(0,1fr)}}
+.fx>.card{padding:22px}
+.bill{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.bill .bv{font-family:"Sora";font-weight:800;font-size:40px;color:var(--ink);line-height:1}
+.bill small{color:var(--mut);font-weight:700}
+input[type=range]{width:100%;margin:14px 0 6px;accent-color:var(--ac);height:30px}
+.qk{display:flex;gap:8px;flex-wrap:wrap}.qk button{padding:7px 13px;border-radius:10px;border:2px solid var(--line);background:var(--bg2);font-weight:800;font-size:14px}.qk button.on{border-color:var(--ac);color:var(--ac)}
+.sg{display:inline-flex;flex-wrap:wrap;padding:4px;border-radius:14px;background:color-mix(in srgb,var(--am) 14%,var(--bg2));border:1px solid var(--line)}
+.sg button{padding:9px 14px;border-radius:10px;font-weight:800;font-size:15px}.sg button.on{background:var(--ac);color:var(--on)}
+.rf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:560px){.rf{grid-template-columns:minmax(0,1fr)}}
+.rf button{position:relative;border-radius:16px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left}
+.rf img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}@media(max-width:560px){.rf button{display:flex;align-items:center}.rf img{width:120px;flex:none}}
+.rf .tx{display:block;padding:8px 12px 10px;line-height:1.25}.rf .tx b{display:block;font-size:15.5px}.rf .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut)}
+.rf button.on{border-color:var(--ac)}
+.rf button.on:after{content:"✓";position:absolute;right:9px;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on);font-weight:900}
+.fp{padding:22px;position:sticky;top:90px}
+.big{font-family:"Sora";font-weight:800;font-size:46px;color:var(--ac);line-height:1.05;margin:6px 0 2px}
+.mbt{font-size:13px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:6px}
+.note{font-size:13px;color:var(--mut);font-weight:700;margin-top:10px}
+.ln{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}.ln span{color:var(--ink2)}.ln b{white-space:nowrap;text-align:right}
+.pn{display:grid;grid-template-columns:repeat(10,1fr);gap:3px;margin:12px 0 4px}.pn i{aspect-ratio:1/1.5;border-radius:3px;background:linear-gradient(135deg,#2E3A60,#161B2C);box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.bar{height:12px;border-radius:8px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:6px 0 2px}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--ac),var(--am));border-radius:8px;transition:width .4s}
+.bt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.bt button{border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--bg2);text-align:left;line-height:1.25}.bt button b{display:block;font-size:15.5px}.bt button small{font-weight:700;color:var(--mut);font-size:12.5px}.bt button.on{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 20%,transparent)}
+@media(max-width:520px){.bt{grid-template-columns:minmax(0,1fr)}}
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}@media(max-width:700px){.pk{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pk button{position:relative;border-radius:16px;overflow:hidden;border:3px solid transparent;background:var(--bg2);box-shadow:var(--sh);text-align:left;display:flex;flex-direction:column}
+.pk img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}.pk .tx{display:block;padding:8px 12px 10px;line-height:1.25}.pk .tx b{display:block;font-size:15px}.pk .tx small{display:block;font-weight:700;font-size:12.5px;color:var(--mut)}.pk .tx em{display:block;font-style:normal;font-weight:800;color:var(--ac);font-size:14px;margin-top:3px}
+.pk button.on{border-color:var(--ac)}.pk button.on:after{content:"✓";position:absolute;right:9px;top:9px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--ac);color:var(--on);font-weight:900}
+.od{height:16px;border-radius:10px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:10px 0 4px;position:relative}.od i{display:block;height:100%;border-radius:10px;background:linear-gradient(90deg,var(--ok),var(--am) 70%,var(--ac))}
+.odo{display:inline-flex;gap:3px;font-family:"Sora";font-weight:800;font-size:30px}.odo span{background:#1E1430;color:#F4B43A;border-radius:6px;padding:2px 7px;min-width:28px;text-align:center}
+.tg{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;border:2px solid var(--line);background:var(--bg2);font-weight:800;width:100%;text-align:left}.tg.on{border-color:var(--ac)}.tg .sw{flex:none;width:46px;height:26px;border-radius:20px;background:color-mix(in srgb,var(--ink) 25%,transparent);position:relative;transition:background .2s}.tg .sw:after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;transition:left .2s}.tg.on .sw{background:var(--ac)}.tg.on .sw:after{left:23px}
+.sg button.full{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+/* steps */
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.st{grid-template-columns:minmax(0,1fr)}}
+.tc{border-radius:20px;overflow:hidden;background:var(--bg2);border:1px solid var(--line);box-shadow:var(--sh);display:flex;flex-direction:column}
+.tc img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.tc .tx{padding:14px 16px 16px;display:flex;flex-direction:column;gap:4px;flex:1}.tc b{font-family:"Sora","Noto Sans Sinhala";font-size:18px;line-height:1.3}.tc small{color:var(--mut);font-weight:700;font-size:14px}
+.tc .n{font-weight:800;color:var(--ac);font-size:13px;letter-spacing:.14em}
+/* visit */
+.mt{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin-top:26px}@media(max-width:900px){.mt{grid-template-columns:minmax(0,1fr)}}
+.mt>.card{padding:22px}
+.ff{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:480px){.ff{grid-template-columns:minmax(0,1fr)}}
+.ff label{display:block;font-size:13px;font-weight:800;color:var(--mut);margin-bottom:4px}
+.ff input,.ff select{width:100%;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg2);font-size:16px;min-height:50px}
+.ff input:focus,.ff select:focus{outline:none;border-color:var(--ac)}.ff .w2{grid-column:1/-1}
+.pt{display:flex;gap:12px;align-items:center;margin-top:18px;padding:12px 14px;border-radius:16px;background:var(--bl);font-weight:700;line-height:1.35}
+.pt i{font-style:normal;font-size:26px}.pt b{color:var(--ac)}
+.err{color:var(--bad);font-weight:800;font-size:14px;min-height:20px;margin:8px 0}
+.ok{text-align:center;padding:8px}.ok .ref{font-family:"Sora";font-weight:800;font-size:36px;color:var(--ok)}
+.wy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:26px}@media(max-width:900px){.wy{grid-template-columns:minmax(0,1fr)}}
+.wy .card{padding:22px}.wy b{display:block;font-family:"Sora","Noto Sans Sinhala";font-weight:800;font-size:19px;line-height:1.3;margin-bottom:6px}.wy p{color:var(--ink2)}
+footer{padding:30px 0 90px;text-align:center;color:var(--mut);font-size:14px;border-top:1px solid var(--line)}footer a{text-decoration:underline;font-weight:800}
+.wfab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:50;width:60px;height:60px;border-radius:50%;background:var(--wa);display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.wfab svg{width:32px;height:32px;fill:#fff}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.pb>.pbg{animation:none}.rv{opacity:1;transform:none}}
+</style><style id="rsg-css">
+.rsg{background:#12202B;color:#F2F5F2;font:600 15px/1.4 "Archivo","Noto Sans Sinhala",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center}
+.rsg .rsg-in{max-width:1120px;margin:0 auto;padding:10px max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px));display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:center}
+.rsg .rsg-q{font-family:"Noto Sans Sinhala","Archivo",system-ui,sans-serif;font-weight:500;opacity:.9}
+.rsg a.rsg-b{display:inline-flex;align-items:center;gap:8px;background:#F2C230;color:#1C1A10;text-decoration:none;font-weight:800;padding:9px 16px;border-radius:999px;box-shadow:0 2px 0 rgba(0,0,0,.25);white-space:nowrap}
+.rsg a.rsg-b:hover{background:#FFD54A}
+.rsg a.rsg-b:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rsg a.rsg-b svg{width:18px;height:18px;flex:none}
+.rsg-end{padding:6px 0}
+.rsg-end .rsg-in{padding-top:22px;padding-bottom:22px;flex-direction:column}
+.rsg-end .rsg-h{font-size:20px;font-weight:800;font-family:"Archivo","Noto Sans Sinhala",system-ui,sans-serif}
+.rsg-end .rsg-s{font-weight:500;opacity:.8;font-size:14px;font-family:"Noto Sans Sinhala","Archivo",system-ui,sans-serif}
+@media (max-width:520px){.rsg{font-size:14px}.rsg a.rsg-b{white-space:normal;text-align:center;justify-content:center}}
+</style></head><body>
+
+<div class="ribbon">මේක sample website එකක් (ඇත්ත business එකක් නෙවෙයි) · හැදුවේ <a href="https://www.rodrigos-studio.com/">Rodrigo's Studio</a></div><div class="rsg" id="rsg-top"><div class="rsg-in"><span class="rsg-q">ඔයාගේ shop එකටත් මේ වගේ website එකක් ඕනෙද?</span><a class="rsg-b" href="https://wa.me/94724996667?text=Hi%20Rodrigo%27s%20Studio%21%20%E0%B6%B8%E0%B6%B8%20%E0%B6%94%E0%B6%BA%E0%B7%8F%E0%B6%9C%E0%B7%9A%20Ride%20Right%20Motorbike%20Service%20demo%20website%20%E0%B6%91%E0%B6%9A%20%E0%B6%B6%E0%B7%90%E0%B6%BD%E0%B7%94%E0%B7%80%E0%B7%8F.%20%E0%B6%B8%E0%B6%9C%E0%B7%9A%20shop%20%E0%B6%91%E0%B6%9A%E0%B6%A7%E0%B6%AD%E0%B7%8A%20%E0%B6%B8%E0%B7%9A%20%E0%B7%80%E0%B6%9C%E0%B7%9A%20website%20%E0%B6%91%E0%B6%9A%E0%B6%9A%E0%B7%8A%20%E0%B6%95%E0%B6%B1.%20%28Starter%20Rs%2035%2C000%20/%20Business%20Rs%2065%2C000%29%20-%20%E0%B6%B8%E0%B6%9C%E0%B7%9A%20shop%20%E0%B6%91%E0%B6%9A%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Get this for your shop – from Rs 35,000</a></div></div>
+
+<header><div class="wrap"><a class="logo" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="15" fill="#1E1430"/><circle cx="9.5" cy="20" r="4.6" fill="none" stroke="#E8A21C" stroke-width="2.2"/><circle cx="22.5" cy="20" r="4.6" fill="none" stroke="#E8A21C" stroke-width="2.2"/><path d="M9.5 20l5-7h5l3 7M14 13h-3M19.5 13l1.5-3h2.5" stroke="#F4B43A" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="16" cy="16" r="15" fill="none" stroke="#B8321F" stroke-width="1.5"/></svg>Ride <i>Right</i></a><nav><a href="#pkg">Service packages</a><a href="#km">Next service</a><a href="#book">Book a slot</a><a href="#why">අපි ගැන</a></nav><a class="btn a" href="#pkg">Service එක තෝරන්න</a></div></header>
+<main id="top">
+<section class="pb hero"><div class="pbg"></div><div class="pov"></div>
+ <div class="wrap"><div class="card ic rv">
+  <span class="ey">Motorbike service centre · Kadawatha</span>
+  <h1>බයික් එක <em>හරියටම</em> service කරමු</h1>
+  <p class="lead" style="margin-top:10px">Service එක තෝරන්න, ගාණයි වෙලාවයි එවෙලේම පේනවා. ගෙදරින් අරන් ගිහින් ආපහු ගේනවත් පුළුවන්.</p>
+  <div class="row"><a class="btn a" href="#pkg">Packages බලන්න</a><a class="btn o" href="#book">Slot එකක් book කරන්න</a></div>
+  <div class="chips"><span>Pickup &amp; drop</span><span class="g">Genuine parts · bill එකත් එක්ක</span></div>
+ </div></div>
+</section>
+<div class="chk" aria-hidden="true"></div>
+<section class="pb d2" id="pkg"><div class="pbg" style="background-image:url(../assets/motorbike-service/bg_wrenches_wall.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Service packages</span><h2>මොනවද <em>කරන්න ඕන?</em></h2>
+  <div class="fx"><div class="card rv">
+    <div class="lab"><b>1</b>බයික් එකේ වර්ගය</div><div class="bt" id="bk"></div>
+    <div class="lab"><b>2</b>Service එක (එකකට වඩා තෝරන්න පුළුවන්)</div><div class="pk" id="pk"></div>
+   </div>
+   <div class="card fp rv" id="res"><div class="mbt">ඔයාගේ service එක</div><div class="big" id="tot">Rs 0</div><div id="tm" style="font-weight:800"></div><div id="rl" style="margin-top:8px"></div>
+    <p class="note">Sample ගාණන් විතරයි. Parts මාරු කරන්න ඕන නම් කලින්ම call කරලා කියනවා.</p><a class="btn a" href="#book" style="width:100%;margin-top:14px">ඊළඟට: slot එක book කරන්න</a></div>
+  </div></div>
+</section>
+<section class="pb" id="km"><div class="pbg" style="background-image:url(../assets/motorbike-service/bg_tool_bench.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">Next service reminder</span><h2>ඊළඟ service එක <em>කවදද?</em></h2><p class="lead">Meter එකේ km ගාණයි, අන්තිම service එක කරපු km ගාණයි දාන්න. Oil එක මාරු කරන්න ඕන දවස අපි කියන්නම්.</p>
+  <div class="mt"><div class="card rv">
+    <div class="ff"><div><label for="od">දැන් meter එකේ km</label><input type="number" id="od" value="18400" min="0" max="200000" step="100" inputmode="numeric"></div><div><label for="lsk">අන්තිම service එක (km)</label><input type="number" id="lsk" value="16900" min="0" max="200000" step="100" inputmode="numeric"></div>
+     <div class="w2"><label>දවසට යන km</label><div class="sg" id="dk"></div></div></div>
+   </div>
+   <div class="card rv" id="rem" style="padding:22px"><div class="mbt">Odometer</div><div class="odo" id="odo"></div><div class="od"><i id="odb"></i></div><div id="odt" style="font-weight:800"></div><p class="note" id="odn"></p></div>
+  </div></div>
+</section>
+<section class="pb d2" id="book"><div class="pbg" style="background-image:url(../assets/motorbike-service/bg_street_wash.webp)"></div><div class="pov o2"></div>
+ <div class="wrap">
+  <span class="ey">Book a slot</span><h2>වෙලාව තෝරන්න, <em>පෝලිම නෑ</em></h2>
+  <div class="mt"><div class="card rv">
+    <div class="ff"><div><label for="nm">ඔයාගේ නම</label><input type="text" id="nm" placeholder="Kasun Silva" autocomplete="off" maxlength="40"></div><div><label for="tl">Phone</label><input type="tel" id="tl" placeholder="077 123 4567" autocomplete="off" maxlength="14"></div>
+     <div><label for="bn">Bike number</label><input type="text" id="bn" placeholder="BCD-4521" autocomplete="off" maxlength="10"></div><div><label for="dt">දවස</label><input type="date" id="dt"></div>
+     <div class="w2"><label>වෙලාව</label><div class="sg" id="sl"></div></div>
+     <div class="w2"><button type="button" class="tg" id="pu"><span class="sw"></span><span>Pickup &amp; drop · ගෙදරින් අරන් ගිහින් ආපහු ගේනවා</span></button></div>
+     <div class="w2" id="pua" hidden><label for="ar">ප්‍රදේශය</label><select id="ar"></select></div></div>
+    <div class="pt" id="pt"></div>
+   </div>
+   <div class="card rv" id="sum" style="padding:22px"><div class="mbt">Booking එක</div><div id="ls"></div>
+    <form id="bf" novalidate><div class="err" id="er"></div><button class="btn w" type="submit" style="width:100%">WhatsApp එකෙන් book කරන්න</button></form></div>
+  </div></div>
+</section>
+<section class="pb" id="why"><div class="pbg" style="background-image:url(../assets/motorbike-service/hero_two_men_fix_bike.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි ගැන</span><h2>ඔයා බලන් ඉන්නකොටම <em>වැඩේ</em></h2><div class="wy"><div class="card"><b>Old parts ආපහු</b><p>මාරු කරපු parts ඔයාට පෙන්නලා ආපහු දෙනවා. Bill එකේ හැම part එකක්ම ලියලා.</p></div><div class="card"><b>Genuine parts</b><p>Honda, Bajaj, TVS, Yamaha, Hero වලට genuine / OEM parts විතරයි. Oil brand එක ඔයාට තෝරන්න පුළුවන්.</p></div><div class="card"><b>Test ride</b><p>Service එක ඉවර වුණාම mechanic කෙනෙක් test ride එකක් ගිහින් brakes, chain, lights check කරනවා.</p></div></div></div>
+</section>
+<section class="pb d2" id="contact"><div class="pbg" style="background-image:url(../assets/motorbike-service/t_spoke_wrench.webp)"></div><div class="pov o2"></div>
+ <div class="wrap"><span class="ey">අපි කොහෙද</span><h2>Garage එකට <em>එන්න</em></h2><div class="wy"><div class="card"><b>Address</b><p>No. 212, Kandy Road, Kadawatha (sample)</p></div><div class="card"><b>වෙලාව</b><p>සඳුදා – සෙනසුරාදා · 7.30 am – 6.00 pm<br>ඉරිදා වහලා</p></div><div class="card"><b>Contact</b><p>WhatsApp 072 499 6667<br>(demo එකේ Rodrigo's Studio number එක)</p></div></div></div>
+</section>
+</main>
+<div class="rsg rsg-end" id="rsg-end"><div class="rsg-in"><span class="rsg-h">Get this for your shop</span><span class="rsg-s">මේ demo එක ඔයාගේ shop නම, menu/prices, photos එක්ක හදලා දෙනවා · Starter Rs 35,000 · Business Rs 65,000</span><a class="rsg-b" href="https://wa.me/94724996667?text=Hi%20Rodrigo%27s%20Studio%21%20%E0%B6%B8%E0%B6%B8%20%E0%B6%94%E0%B6%BA%E0%B7%8F%E0%B6%9C%E0%B7%9A%20Ride%20Right%20Motorbike%20Service%20demo%20website%20%E0%B6%91%E0%B6%9A%20%E0%B6%B6%E0%B7%90%E0%B6%BD%E0%B7%94%E0%B7%80%E0%B7%8F.%20%E0%B6%B8%E0%B6%9C%E0%B7%9A%20shop%20%E0%B6%91%E0%B6%9A%E0%B6%A7%E0%B6%AD%E0%B7%8A%20%E0%B6%B8%E0%B7%9A%20%E0%B7%80%E0%B6%9C%E0%B7%9A%20website%20%E0%B6%91%E0%B6%9A%E0%B6%9A%E0%B7%8A%20%E0%B6%95%E0%B6%B1.%20%28Starter%20Rs%2035%2C000%20/%20Business%20Rs%2065%2C000%29%20-%20%E0%B6%B8%E0%B6%9C%E0%B7%9A%20shop%20%E0%B6%91%E0%B6%9A%3A%20" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7a2.8 2.8 0 0 0 1.8-1.3 2.3 2.3 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3Z"/></svg>Get this for your shop – from Rs 35,000</a></div></div><footer><div class="wrap">Ride Right Motorbike Service කියන්නේ sample business එකක්. ගාණන්, වෙලාවල් උදාහරණ විතරයි. ඔයාගේ business එකටත් මේ වගේ website එකක් ඕන නම්: <a href="https://www.rodrigos-studio.com/">Rodrigo's Studio</a> · WhatsApp 072 499 6667</div></footer>
+<a class="wfab" href="https://wa.me/94724996667" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-2c2 1.1 4.3 1.7 6.6 1.7 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2.1 0-4.1-.6-5.8-1.7l-.4-.3-3.8 1.2 1.2-3.7-.3-.4c-1.2-1.8-1.9-3.8-1.9-5.9C5 9.8 9.9 5.1 16 5.1s11 4.7 11 10.7-4.9 10.6-11 10.6zm6-8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.4.3-.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.8 5 2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<script>
+{
+const $=id=>document.getElementById(id),R=n=>'Rs '+Math.round(n).toLocaleString('en-US'),P='../assets/motorbike-service/';
+const WA='https://wa.me/94724996667?text=';
+const MN=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const today=new Date();today.setHours(0,0,0,0);
+const add=(d,n)=>{const x=new Date(d);x.setDate(x.getDate()+n);return x},iso=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`,dm=s=>{const d=new Date(s+'T00:00');return isNaN(d)?'-':`${d.getDate()} ${MN[d.getMonth()]}`};
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+function pop(el){if(!el)return;const r=el.getBoundingClientRect(),c=document.createElement('div');c.style.cssText='position:fixed;inset:0;pointer-events:none;z-index:60';
+ const C=['#B8321F','#E8A21C','#1E1430'];
+ c.innerHTML=Array.from({length:18},(_,k)=>{const a=Math.random()*6.28,d=40+Math.random()*80;return `<i style="position:absolute;left:${r.left+r.width/2}px;top:${r.top+r.height/2}px;width:9px;height:9px;border-radius:50%;background:${C[k%3]};transition:transform .9s cubic-bezier(.2,.8,.3,1),opacity .9s;opacity:1" data-x="${Math.cos(a)*d}" data-y="${Math.sin(a)*d}"></i>`}).join('');
+ document.body.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.querySelectorAll('i').forEach(i=>{i.style.transform=`translate(${i.dataset.x}px,${i.dataset.y}px)`;i.style.opacity=0})));setTimeout(()=>c.remove(),1000)}
+window.pop=pop;
+// sample prices only
+const BK=[['Scooter','110 – 125cc',1],['Commuter','100 – 150cc',1.1],['Sport','150 – 250cc',1.35]];
+const PK=[['Oil change','t_bike_parts','Engine oil + filter check',2800,30],['Full service','t_mechanic_focus','Oil, air filter, plugs, tuning, wash',6500,120],['Chain & sprocket','t_chain_sprocket','New kit + adjust + lube',9800,60],['Brake service','t_disc_brake','Pads / shoes, fluid, adjust',3200,45],['Wheels & tyres','t_spoke_wrench','Tyre fit, spokes, balance',8500,40],['Carburettor clean','t_carburettor','Clean + idle tune',2500,40]];
+const DK=[['20 km',20],['40 km',40],['70 km',70]],EVERY=2000;
+const SL=['8 – 10 am','10 – 12 noon','1 – 3 pm','3 – 5 pm'],FULL=[1];
+const AR=[['Kadawatha',0],['Ragama',750],['Kiribathgoda',750],['Ganemulla',750],['Mahara',750],['Kelaniya',1200],['Gampaha',1200],['Ja-Ela',1200]];
+let bk=1,sel=new Set([1]),dk=1,sl=0,pu=false;
+const hm=m=>m>=60?`පැය ${Math.floor(m/60)}${m%60?' විනාඩි '+m%60:''}`:`විනාඩි ${m}`;
+function calc(){let t=0,m=0;const L=[];[...sel].sort().forEach(i=>{const p=Math.round(PK[i][3]*BK[bk][2]/50)*50;t+=p;m+=PK[i][4];L.push([PK[i][0],p])});
+ if(sel.size>1)m=Math.round(m*.8/5)*5;const pf=pu?AR[+$('ar').value][1]:0;return {t,m,L,pf}}
+function draw(){const c=calc();
+ $('bk').innerHTML=BK.map((x,i)=>`<button type="button" data-i="${i}" class="${i===bk?'on':''}"><b>${x[0]}</b><small>${x[1]}</small></button>`).join('');
+ $('pk').innerHTML=PK.map((x,i)=>`<button type="button" data-i="${i}" class="${sel.has(i)?'on':''}"><img src="${P+x[1]}.webp" alt=""><span class="tx"><b>${x[0]}</b><small>${x[2]}</small><em>${R(Math.round(x[3]*BK[bk][2]/50)*50)} · ${hm(x[4])}</em></span></button>`).join('');
+ $('tot').textContent=R(c.t+c.pf);$('tm').textContent=sel.size?`⏱ ${hm(c.m)} විතර යනවා`:'Service එකක් තෝරන්න';
+ $('rl').innerHTML=c.L.map(l=>`<div class="ln"><span>${l[0]}</span><b>${R(l[1])}</b></div>`).join('')+(c.pf?`<div class="ln"><span>Pickup &amp; drop</span><b>${R(c.pf)}</b></div>`:'');
+ bill()}
+function km(){const o=+$('od').value||0,l=+$('lsk').value||0,d=DK[dk][1],due=l+EVERY,left=due-o,days=Math.ceil(Math.max(0,left)/d),nd=add(today,days);
+ $('dk').innerHTML=DK.map((x,i)=>`<button type="button" data-i="${i}" class="${i===dk?'on':''}">${x[0]}</button>`).join('');
+ $('odo').innerHTML=String(Math.max(0,Math.round(o))).padStart(6,'0').split('').map(x=>`<span>${x}</span>`).join('');
+ const u=Math.max(0,Math.min(1,(o-l)/EVERY));$('odb').style.width=(u*100)+'%';
+ if(l>o){$('odt').textContent='අන්තිම service km එක meter එකට වඩා වැඩියි.';$('odn').textContent='';return}
+ $('odt').innerHTML=left<=0?`Oil change එක <b style="color:var(--ac)">${-left} km</b> පරක්කුයි. අදම එන්න!`:`ඊළඟ service එක <b style="color:var(--ac)">${due.toLocaleString('en-US')} km</b> වලදී · තව km ${left.toLocaleString('en-US')}`;
+ $('odn').textContent=left<=0?'Engine oil එක පරණ වුණාම engine එක ඉක්මනට ගෙවෙනවා.':`දවසට km ${d} ගියොත් ${nd.getDate()} ${MN[nd.getMonth()]} විතර. ඊට දවස් 2කට කලින් අපි WhatsApp reminder එකක් එවනවා.`}
+function bill(){const c=calc(),d=$('dt').value;
+ $('sl').innerHTML=SL.map((x,i)=>`<button type="button" data-i="${i}" class="${i===sl?'on':''}${FULL.includes(i)?' full':''}"${FULL.includes(i)?' disabled title="Full"':''}>${x}</button>`).join('');
+ $('pu').classList.toggle('on',pu);$('pua').hidden=!pu;
+ $('pt').innerHTML=pu?`<i>🛵</i><span><b>${dm(d)}</b> <b>${SL[sl]}</b> අතර <b>${AR[+$('ar').value][0]}</b> ගෙදරින් බයික් එක අරන් යනවා, ඉවර වුණාම ආපහු ගේනවා.</span>`:`<i>🔧</i><span><b>${dm(d)}</b>, <b>${SL[sl]}</b> අතර garage එකට එන්න. ඔයාගේ bay එක ලෑස්තියි, පෝලිමේ ඉන්න ඕන නෑ.</span>`;
+ const L=[['Bike',`${$('bn').value.trim().toUpperCase()||'-'} · ${BK[bk][0]}`],['Service',c.L.map(l=>l[0]).join(', ')||'-'],['වෙලාව යන්නේ',hm(c.m)],['Slot',`${dm(d)} · ${SL[sl]}`],['Pickup & drop',pu?`${AR[+$('ar').value][0]} · ${c.pf?R(c.pf):'Free'}`:'නෑ, මම එන්නම්'],['එකතුව',R(c.t+c.pf)]];
+ $('ls').innerHTML=L.map(l=>`<div class="ln"><span>${l[0]}</span><b>${esc(l[1])}</b></div>`).join('');return [c,L]}
+$('ar').innerHTML=AR.map((a,i)=>`<option value="${i}">${a[0]}${a[1]?' · '+R(a[1]):' · Free'}</option>`).join('');
+const nx=d=>{let x=add(d,1);if(x.getDay()===0)x=add(x,1);return x};$('dt').value=iso(nx(today));$('dt').min=iso(add(today,1));
+$('bk').onclick=e=>{const b=e.target.closest('button');if(b){bk=+b.dataset.i;draw()}};
+$('pk').onclick=e=>{const b=e.target.closest('button');if(b){const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);draw()}};
+$('dk').onclick=e=>{const b=e.target.closest('button');if(b){dk=+b.dataset.i;km()}};
+$('sl').onclick=e=>{const b=e.target.closest('button');if(b&&!b.disabled){sl=+b.dataset.i;bill()}};
+$('pu').onclick=()=>{pu=!pu;draw()};
+['od','lsk'].forEach(id=>$(id).addEventListener('input',km));
+['nm','tl','bn','dt'].forEach(id=>$(id).addEventListener('input',()=>{$('er').textContent='';bill()}));$('ar').addEventListener('input',draw);
+$('bf').onsubmit=e=>{e.preventDefault();const [c,L]=bill(),n=$('nm').value.trim(),tl=$('tl').value.replace(/\s/g,''),d=$('dt').value;
+ if(!sel.size){$('er').textContent='Service එකක් තෝරන්න.';return}
+ if(!n){$('er').textContent='ඔයාගේ නම දාන්න.';return}
+ if(!/^(\+94|0)7\d{8}$/.test(tl)){$('er').textContent='Phone number එක හරියට දාන්න (උදා: 077 123 4567).';return}
+ if(!d||new Date(d+'T00:00')<=today){$('er').textContent='හෙට හරි ඊට පස්සේ දවසක් තෝරන්න.';return}
+ if(new Date(d+'T00:00').getDay()===0){$('er').textContent='ඉරිදට garage එක වහලා. වෙන දවසක් තෝරන්න.';return}
+ const ref='RR'+String(Date.now()).slice(-4),u=WA+encodeURIComponent(`Ride Right service booking ${ref}\nනම: ${n} (${tl})\n`+L.map(l=>`${l[0]}: ${l[1]}`).join('\n'));
+ $('bf').innerHTML=`<div class="ok"><p>${esc(n)}, slot එක book වුණා</p><div class="ref">${ref}</div><p class="note">WhatsApp open වුණේ නැත්නම් මේ button එක ඔබන්න.</p><a class="btn w" style="margin-top:12px;width:100%" href="${u}" target="_blank" rel="noopener">WhatsApp එකට යවන්න</a></div>`;pop($('sum'));window.open(u,'_blank','noopener')};
+draw();km();
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.05});document.querySelectorAll('.rv').forEach(x=>io.observe(x));
+}
+</script>
+</body></html>
